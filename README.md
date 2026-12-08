@@ -9,6 +9,7 @@
 | 模块 | 课次 | 主题 | 状态 |
 | --- | --- | --- | --- |
 | 基础架构 | 1 | [Actor 和 Component 到底是什么](lessons/foundations/001-actor-and-component.md) | 已补录 · 2026-12-08 |
+| 基础架构 | 2 | [UObject → Actor → Pawn → Character](lessons/foundations/002-uobject-actor-pawn-character.md) | 已补录 · 2026-12-08 |
 | 渲染 | 122 | RHI 与 Vulkan | 待发布 |
 
 文章发布后，表中的主题会链接到正文。按技术模块浏览，请打开[完整课程目录](lessons/README.md)。
