@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 1 | [Actor 和 Component 到底是什么](foundations/001-actor-and-component.md) | 已补录 · 2026-12-08 |
 | 2 | [UObject → Actor → Pawn → Character](foundations/002-uobject-actor-pawn-character.md) | 已补录 · 2026-12-08 |
+| 3 | [输入系统——为什么按下 W，角色会向前走？](foundations/003-enhanced-input-character-movement.md) | 已补录 · 2026-12-08 |
 
 ## 渲染
 
