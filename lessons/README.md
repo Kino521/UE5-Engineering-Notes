@@ -11,6 +11,7 @@
 | 1 | [Actor 和 Component 到底是什么](foundations/001-actor-and-component.md) | 已补录 · 2026-12-08 |
 | 2 | [UObject → Actor → Pawn → Character](foundations/002-uobject-actor-pawn-character.md) | 已补录 · 2026-12-08 |
 | 3 | [输入系统——为什么按下 W，角色会向前走？](foundations/003-enhanced-input-character-movement.md) | 已补录 · 2026-12-08 |
+| 4 | [GameMode——点击 Play 后，UE 为什么知道要生成哪个角色？](foundations/004-gamemode-default-pawn-player-start.md) · [Epic 图文教程](https://dev.epicgames.com/documentation/zh-cn/unreal-engine/setting-up-a-game-mode-in-unreal-engine) · [官方视频（UE 4.8）](https://www.youtube.com/watch?v=r2flZ-rqQ2k) | 已补录 · 2026-12-09 |
 
 ## 渲染
 
