@@ -12,6 +12,7 @@
 | 基础架构 | 2 | [UObject → Actor → Pawn → Character](lessons/foundations/002-uobject-actor-pawn-character.md) | 已补录 · 2026-12-08 |
 | 基础架构 | 3 | [输入系统——为什么按下 W，角色会向前走？](lessons/foundations/003-enhanced-input-character-movement.md) | 已补录 · 2026-12-08 |
 | 基础架构 | 4 | [GameMode——点击 Play 后，UE 为什么知道要生成哪个角色？](lessons/foundations/004-gamemode-default-pawn-player-start.md) · [Epic 图文教程](https://dev.epicgames.com/documentation/zh-cn/unreal-engine/setting-up-a-game-mode-in-unreal-engine) · [官方视频（UE 4.8）](https://www.youtube.com/watch?v=r2flZ-rqQ2k) | 已补录 · 2026-12-09 |
+| 基础架构 | 5 | [Class、Object、Reference——Blueprint 里最容易混淆的三个概念](lessons/foundations/005-blueprint-class-object-reference.md) · [Epic 图文教程](https://dev.epicgames.com/documentation/unreal-engine/blueprint-communications-in-unreal-engine?lang=zh-CN) · [官方视频（UE 4.2）](https://www.youtube.com/watch?v=xu7ymhN_7Lo) | 已补录 · 2026-12-09 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 
 文章发布后，表中的主题会链接到正文。按技术模块浏览，请打开[完整课程目录](lessons/README.md)。
