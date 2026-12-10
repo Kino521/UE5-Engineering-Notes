@@ -13,6 +13,7 @@
 | 3 | [输入系统——为什么按下 W，角色会向前走？](foundations/003-enhanced-input-character-movement.md) | 已补录 · 2026-12-08 |
 | 4 | [GameMode——点击 Play 后，UE 为什么知道要生成哪个角色？](foundations/004-gamemode-default-pawn-player-start.md) · [Epic 图文教程](https://dev.epicgames.com/documentation/zh-cn/unreal-engine/setting-up-a-game-mode-in-unreal-engine) · [官方视频（UE 4.8）](https://www.youtube.com/watch?v=r2flZ-rqQ2k) | 已补录 · 2026-12-09 |
 | 5 | [Class、Object、Reference——Blueprint 里最容易混淆的三个概念](foundations/005-blueprint-class-object-reference.md) · [Epic 图文教程](https://dev.epicgames.com/documentation/unreal-engine/blueprint-communications-in-unreal-engine?lang=zh-CN) · [官方视频（UE 4.2）](https://www.youtube.com/watch?v=xu7ymhN_7Lo) | 已补录 · 2026-12-09 |
+| 6 | [Hard Reference、Soft Reference 与 Reference Viewer](foundations/006-hard-soft-references-reference-viewer.md) · [Epic 图文教程](https://dev.epicgames.com/documentation/unreal-engine/reference-viewer-in-unreal-engine?lang=zh-CN) · [官方视频（UE 4.25）](https://www.youtube.com/watch?v=K0ENnLV19Cw&t=933s) | 已补录 · 2026-12-10 |
 
 ## 渲染
 
