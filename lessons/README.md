@@ -22,3 +22,4 @@
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
+| 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
