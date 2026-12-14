@@ -18,6 +18,7 @@
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
 | Pak 专项 | 125 | [PlatformFile 文件系统架构](lessons/packaging/125-platform-file.md) | 已发布 · 2026-12-14（预习版） |
+| Pak 专项 | 126 | [Pak 文件结构与索引](lessons/packaging/126-pak-format-index.md) | 已发布 · 2026-12-15 |
 
 文章发布后，表中的主题会链接到正文。按技术模块浏览，请打开[完整课程目录](lessons/README.md)。
 

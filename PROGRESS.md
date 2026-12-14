@@ -1,6 +1,6 @@
 # 学习进度与知识体系
 
-更新：2026-12-14。课程发布不等于学习完成或掌握；未收到用户验收结果的课程统一标记「未确认」。
+更新：2026-12-15。课程发布不等于学习完成或掌握；未收到用户验收结果的课程统一标记「未确认」。
 
 | 模块 | 已归档课程 | 知识点 | 学习完成 |
 | --- | --- | --- | --- |
@@ -9,7 +9,8 @@
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
 | 渲染 | [124](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | Upload、动态分配、数据版本与安全复用 | 未确认 |
 | Pak 专项 | [125](lessons/packaging/125-platform-file.md) | PlatformFile、文件系统链与 Pak 边界 | 未确认 |
+| Pak 专项 | [126](lessons/packaging/126-pak-format-index.md) | FPakInfo、FPakEntry、路径索引、压缩块、目录裁剪 | 未确认 |
 
-当前已发布进阶最新课号：125（预习版）。下一课计划：126，Pak 文件结构与索引。渲染专题暂缓。
+当前已发布进阶最新课号：126。下一课计划：127，FPakPlatformFile 与 Mount。渲染专题暂缓。
 
 后续知识体系方向：引擎工具与 C++ 所有权 → 模块及构建 → Android JNI、打包和启动集成 → Insights 与内存分析。具体课号以实际发布顺序为准。

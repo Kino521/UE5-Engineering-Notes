@@ -30,5 +30,6 @@
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
 | 125 | [PlatformFile 文件系统架构](packaging/125-platform-file.md) | 已发布 · 2026-12-14（预习版） |
+| 126 | [Pak 文件结构与索引](packaging/126-pak-format-index.md) | 已发布 · 2026-12-15 |
 
 [学习进度与知识体系](../PROGRESS.md)
