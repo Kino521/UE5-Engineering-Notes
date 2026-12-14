@@ -23,3 +23,6 @@
 | --- | --- | --- |
 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
+| 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
+
+[学习进度与知识体系](../PROGRESS.md)
