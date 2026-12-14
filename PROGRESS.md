@@ -8,7 +8,8 @@
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
 | 渲染 | [124](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | Upload、动态分配、数据版本与安全复用 | 未确认 |
+| Pak 专项 | [125](lessons/packaging/125-platform-file.md) | PlatformFile、文件系统链与 Pak 边界 | 未确认 |
 
-当前已发布进阶最新课号：124。下一课计划：125，RenderThread 与 GameThread 数据交接（Scene Proxy、快照及命令捕获）。
+当前已发布进阶最新课号：125（预习版）。下一课计划：126，Pak 文件结构与索引。渲染专题暂缓。
 
 后续知识体系方向：引擎工具与 C++ 所有权 → 模块及构建 → Android JNI、打包和启动集成 → Insights 与内存分析。具体课号以实际发布顺序为准。
