@@ -11,7 +11,8 @@
 | Pak 专项 | [125](lessons/packaging/125-platform-file.md) | PlatformFile、文件系统链与 Pak 边界 | 未确认 |
 | Pak 专项 | [126](lessons/packaging/126-pak-format-index.md) | FPakInfo、FPakEntry、路径索引、压缩块、目录裁剪 | 未确认 |
 | Pak 专项 | [127](lessons/packaging/127-pak-platform-file-mount.md) | FPakPlatformFile、MountPak 委托、挂载生命周期、查找与实读验证 | 未确认 |
+| Pak 专项 | [128](lessons/packaging/128-mount-point-path-pak-order.md) | MountPoint、Package 根映射、PakOrder/ReadOrder、覆盖与删除记录 | 未确认 |
 
-当前已发布进阶最新课号：127。下一课计划：128，MountPoint、路径映射与 PakOrder。渲染专题暂缓。
+当前已发布进阶最新课号：128。下一课计划：129，文件读取、压缩与解压。渲染专题暂缓。
 
 后续知识体系方向：引擎工具与 C++ 所有权 → 模块及构建 → Android JNI、打包和启动集成 → Insights 与内存分析。具体课号以实际发布顺序为准。
