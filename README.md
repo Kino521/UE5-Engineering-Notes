@@ -22,6 +22,7 @@
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
 | Pak 专项 | 125 | [PlatformFile 文件系统架构](lessons/packaging/125-platform-file.md) | 已发布 · 2026-12-14（预习版） |
 | Pak 专项 | 126 | [Pak 文件结构与索引](lessons/packaging/126-pak-format-index.md) | 已发布 · 2026-12-15 |
+| Pak 专项 | 127 | [FPakPlatformFile 与 Mount：为什么 Pak 下载成功却仍然读不到资源？](lessons/packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15（手动加课） |
 
 文章发布后，表中的主题会链接到正文。按技术模块浏览，请打开[完整课程目录](lessons/README.md)。
 
