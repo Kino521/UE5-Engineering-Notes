@@ -191,6 +191,16 @@ void ALabWorldProbe::BeginPlay()
 
 进阶对照（时间不足可留给 W04）：在 LabA 的传统 Levels 窗口添加一个 Blueprint Streaming 子关卡 LabForest，子关卡放探针。用 `Load Stream Level`（不阻塞、先不勾 Make Visible After Load）加载它；通过 `Get Streaming Level` 获取流送对象，再查看 Is Level Loaded 和 Is Level Visible。随后请求可见（可用流送对象的 Should Be Visible 设置），并观察 OnLevelShown 与探针日志；不要在第一条请求尚未完成时重复调用 Load Stream Level 期望立即修改状态。预期主 World 和 GI 不更换，但 Level 内容与显示状态改变。以本地 Step/日志核对实际触发时机。
 
+### UE 编辑器中如何使用（本节练习的 GUI 路线，2026-12-15 补充）
+
+1. 在 UE 的 File → New Level 选择 Basic（非 World Partition），另存为 Content/Maps/LabA；复制或再次创建 LabB，分别放置明显不同的网格、灯和 PlayerStart。Content Browser 中看到的是地图资产；Play 时编辑器才会建立对应的游戏 World。
+2. 在 World Settings 查看 GameMode Override，通过 Edit → Project Settings → Maps & Modes 选择 Game Default Map；创建 GameInstance 类型 Blueprint（例如 BP_LabGI），在 Project Settings 的 Game Instance Class 选择它，添加整数 SessionCounter。
+3. 在 LabA 的 Level Blueprint（工具栏 Blueprints → Open Level Blueprint）或一个专用 Actor Blueprint 中添加 Trigger Box 的 OnActorBeginOverlap → Do Once → Open Level (by Name)，将 Level Name 设置为 /Game/Maps/LabB。仅在确认是玩家触发后执行；也可使用 UMG 按钮。为 LabA 与 LabB 的 BeginPlay 分别添加 Print String，显示 Get Current Level Name。
+4. Play 下拉先选 Standalone Game 实验普通切关，再用 PIE 对照；打开 Window → Output Log 观察 Print String 与 C++ 探针输出。LabA 给 GI 的 SessionCounter 设 42，LabB 读取并打印。默认地图不代表每张目标图已被打包，移动端参见 W06。
+5. 若要在同一 World 中增加传统子关卡，打开 Window → Levels，选择 Add Existing，右键子关卡设 Blueprint streaming；详细使用步骤见 [W04](004-level-streaming-state-lifecycle.md)。若地图使用 World Partition，转入 [W05](005-world-partition-runtime-streaming.md) 的操作路线。
+   
+说明：这些菜单、节点和配置是教学操作路径，未在当前 UE 编辑器中实测或截屏；如 5.8 定制分支显示项不同，使用设置/Blueprint 搜索并以本地实际界面为准。Open Level 节点说明可查 [Epic 文档（实际可读 UE 5.9）](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Game/OpenLevel_byName)，C++ API 仍以本文 5.8 为准。
+
 ## 七、工程排错与性能：为什么地图加载成功，手机上仍然黑屏？（8 分钟）
 
 ### 7.1 官方公开工程场景
@@ -225,7 +235,7 @@ Unreal Fest Chicago 2026 的 Epic 讲座 The Player Was Here 讨论了一类生�
 
 验收标准：能不看代码画出 World—Level—Actor 与 WorldContext 的关系；能用一次切关前后观察验证会话作用域；区分资源进入内存、世界初始化、Actor 加入和业务 Ready 四个阶段。发表讲义不意味着用户完成练习。
 
-**下一课 W02**：LoadMap 与 OpenLevel 的生命周期，从普通单机 travel 请求到旧 World 清理、目标 GameMode 与 PlayerController/Pawn 启动；再逐步进入 W03 Seamless Travel、W04 Level Streaming、W05 World Partition、W06 Cook/Pak/IoStore 与 Android 地图加载。原 Pak 专项从第 129 课独立续写。
+**[下一课 W02](002-openlevel-loadmap-lifecycle.md)**：LoadMap 与 OpenLevel 的生命周期，从普通单机 travel 请求到旧 World 清理、目标 GameMode 与 PlayerController/Pawn 启动；再逐步进入 W03 Seamless Travel、W04 Level Streaming、W05 World Partition、W06 Cook/Pak/IoStore 与 Android 地图加载。原 Pak 专项从第 129 课独立续写。
 
 ## 九、Epic 官方学习资料（2026-12-15 核实）
 

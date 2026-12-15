@@ -13,9 +13,14 @@
 | Pak 专项 | [127](lessons/packaging/127-pak-platform-file-mount.md) | FPakPlatformFile、MountPak 委托、挂载生命周期、查找与实读验证 | 未确认 |
 | Pak 专项 | [128](lessons/packaging/128-mount-point-path-pak-order.md) | MountPoint、Package 根映射、PakOrder/ReadOrder、覆盖与删除记录 | 未确认 |
 | 关卡专题 | [W01](lessons/world/001-world-level-loading-architecture.md) | UWorld、ULevel、FWorldContext、地图加载与流送状态边界 | 未确认 |
+| 关卡专题 | [W02](lessons/world/002-openlevel-loadmap-lifecycle.md) | Travel 请求、World 清理、LoadMap、Actor 与 Gameplay Framework 初始化、加载屏 | 未确认 |
+| 关卡专题 | [W03](lessons/world/003-seamless-travel-network-lifecycle.md) | ServerTravel、TransitionMap、FSeamlessTravelHandler、Actor 保留约束、玩家重新初始化 | 未确认 |
+| 关卡专题 | [W04](lessons/world/004-level-streaming-state-lifecycle.md) | ULevelStreaming 状态、异步加载、AddToWorld、可见性、内存与卡顿 | 未确认 |
+| 关卡专题 | [W05](lessons/world/005-world-partition-runtime-streaming.md) | OFPA、Actor Descriptor、Runtime Hash/Cell、Streaming Source、Runtime Data Layer、HLOD | 未确认 |
+| 关卡专题 | [W06](lessons/world/006-map-cook-pak-iostore-android.md) | Cook 地图及依赖、Pak/IoStore 包访问边界、Mount 与 Package 可用性、Android 真机诊断 | 未确认 |
 
 当前已发布进阶最新课号：128。下一课计划：129，文件读取、压缩与解压。渲染专题暂缓。
 
-独立关卡专题：已发布 W01（UWorld、ULevel 与关卡加载架构）；下一课 W02，LoadMap / OpenLevel 生命周期。后续 W03 Seamless Travel、W04 Level Streaming、W05 World Partition、W06 Cook/Pak/IoStore 与 Android 地图加载。专题不占用进阶主线课号。
+独立关卡专题：W01–W06 六课讲义均已发布，均附 UE 编辑器操作路径与验证练习；用户实际完成及掌握尚未确认。建议按 W01 → W06 依次完成实验，后续回到 Pak 专项主线，不占用进阶主线课号。
 
 后续知识体系方向：引擎工具与 C++ 所有权 → 模块及构建 → Android JNI、打包和启动集成 → Insights 与内存分析。具体课号以实际发布顺序为准。
