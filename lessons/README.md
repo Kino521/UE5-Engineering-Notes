@@ -37,4 +37,12 @@
 | 127 | [FPakPlatformFile 与 Mount：为什么 Pak 下载成功却仍然读不到资源？](packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15（手动加课） |
 | 128 | [MountPoint、路径映射与 PakOrder：为什么新 Pak 挂载后还在读取旧资源？](packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15（手动加课） |
 
+## 关卡专题
+
+独立于每日进阶主线的 W01–W06 课程，先理解 World/Level，再研读切关、流式加载、World Partition 与移动端地图资源。
+
+| 课次 | 主题 | 状态 |
+| --- | --- | --- |
+| W01 | [UWorld、ULevel 与关卡加载架构：为什么打开地图不等于游戏已经开始？](world/001-world-level-loading-architecture.md) | 已发布 · 2026-12-15 |
+
 [学习进度与知识体系](../PROGRESS.md)
