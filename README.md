@@ -8,7 +8,9 @@
 
 [Pak 专项十课路线与实验记录](lessons/packaging/PAK_SERIES.md)
 
-Pak 第 134 课后接续[材质专项 M01–M12 · 从一枚徽章追到屏幕上的像素](lessons/materials/MATERIAL_SERIES.md)（课程计划）。
+[材质加课 EX01 · 我只改了左边的颜色，为什么右边也变了？](lessons/materials/EX01-two-cubes-one-material.md)（已发布，约 30 分钟）。
+
+Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座材质展厅](lessons/materials/MATERIAL_SERIES.md)（课程计划）。
 
 | 模块 | 课次 | 主题 | 状态 |
 | --- | --- | --- | --- |
