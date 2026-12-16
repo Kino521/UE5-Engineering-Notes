@@ -41,6 +41,10 @@
 | 128 | [两个 Version.txt，谁说了算？](packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15 · 连续案例版 |
 | 129 | [补丁变小了，进地图怎么反而更卡了？](packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 · 连续案例版 |
 
+## 材质专项
+
+[材质专项 M01–M12 · 从一枚徽章追到屏幕上的像素](materials/MATERIAL_SERIES.md)。计划在 Pak 第 134 课后连续讲授，预计主线 135–146。暂未发布讲义。
+
 ## 关卡专题
 
 独立于每日进阶主线的 W01–W06 课程，先理解 World/Level，再研读切关、流式加载、World Partition 与移动端地图资源。
