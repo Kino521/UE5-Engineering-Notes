@@ -23,11 +23,11 @@
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
-| Pak 专项 | 125 | [PlatformFile · 同一份配置，为什么换个读取入口就找不到了？](lessons/packaging/125-platform-file.md) | 已发布 · 2026-12-14 · 架构推导版 |
-| Pak 专项 | 126 | [Pak 文件结构与索引 · 容器有几 GiB，怎样只找出一条配置？](lessons/packaging/126-pak-format-index.md) | 已发布 · 2026-12-15 · 架构推导版 |
-| Pak 专项 | 127 | [FPakPlatformFile 与 Mount · 下载完成后，谁让文件进入运行时查找范围？](lessons/packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15 · 架构推导版 |
-| Pak 专项 | 128 | [MountPoint 与 PakOrder · 两个 Pak 都挂上了，为什么读到的还是旧版？](lessons/packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15 · 架构推导版 |
-| Pak 专项 | 129 | [读取、压缩与解压 · 同样读 4 KiB，为什么偏移一变就多解一块？](lessons/packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 · 架构推导版 |
+| Pak 专项 | 125 | [假如让你从零发明 Pak](lessons/packaging/125-platform-file.md) | 已发布 · 2026-12-14 · 连续案例版 |
+| Pak 专项 | 126 | [30 万个文件，怎么找到那 9 个字节？](lessons/packaging/126-pak-format-index.md) | 已发布 · 2026-12-15 · 连续案例版 |
+| Pak 专项 | 127 | [游戏没重启，新下载的文件怎么就能读了？](lessons/packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15 · 连续案例版 |
+| Pak 专项 | 128 | [两个 Version.txt，谁说了算？](lessons/packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15 · 连续案例版 |
+| Pak 专项 | 129 | [补丁变小了，进地图怎么反而更卡了？](lessons/packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 · 连续案例版 |
 | 关卡专题 | W01 | [UWorld、ULevel 与关卡加载架构：为什么打开地图不等于游戏已经开始？](lessons/world/001-world-level-loading-architecture.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W02 | [OpenLevel 与 LoadMap：为什么切关要重建游戏世界？](lessons/world/002-openlevel-loadmap-lifecycle.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W03 | [Seamless Travel：多人切关如何保留连接与状态？](lessons/world/003-seamless-travel-network-lifecycle.md) | 已发布 · 2026-12-15 |
