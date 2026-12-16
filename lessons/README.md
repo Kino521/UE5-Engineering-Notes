@@ -17,6 +17,7 @@
 | 7 | [从 StaticMesh 到屏幕像素——UE 到底是怎么把一个 Cube 画出来的？](foundations/007-static-mesh-to-screen.md) · [Epic 网格绘制管线（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/mesh-drawing-pipeline-in-unreal-engine?application_version=5.8) · [官方视频（UE 4.22）](https://www.youtube.com/watch?v=UJ6f1pm_sdU) | 已补录（重整理版） · 2026-12-15 |
 | 8 | [Vertex Shader、Pixel Shader、Draw Call 与 PSO](foundations/008-vertex-pixel-shader-draw-call-pso.md) · [Epic Shader Development（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/shader-development-in-unreal-engine?application_version=5.8) · [官方视频：Shader Stuttering](https://www.youtube.com/live/i35yf-wh3Bs) | 已补录（重整理版） · 2026-12-15 |
 | 9 | [Game Thread、Render Thread、RHI Thread、GPU 到底谁在干什么？](foundations/009-game-render-rhi-gpu-threads.md) · [Epic Threaded Rendering（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/threaded-rendering-in-unreal-engine?application_version=5.8) · [官方视频（UE 5.6/5.7）](https://www.youtube.com/watch?v=vnbARZHccpQ) | 已补录（重整理版） · 2026-12-15 |
+| 10 | [调试工具怎么选——Log、断点、check、ensure、Console、Unreal Insights](foundations/010-debugging-tools.md) · [Epic Asserts（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/asserts-in-unreal-engine?application_version=5.8) · [官方视频（UE 5.6/5.7）](https://www.youtube.com/watch?v=C-AjCqjKRSs) | 已补录（重整理版） · 2026-12-16 |
 
 ## 渲染
 
