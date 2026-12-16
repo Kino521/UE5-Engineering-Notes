@@ -1,20 +1,48 @@
-# 第129课 · 文件读取、压缩与解压：为什么读取 4 KiB 可能需要解压整个块？
+# 第 129 课 · 读取、压缩与解压 · 同样读 4 KiB，为什么偏移一变就多解一块？
 
-2026-12-16 · Pak 专项 05/10 · UE5.8 · 85 分钟
+[十课路线与实验记录](PAK_SERIES.md) · [上一课](128-mount-point-path-pak-order.md) · [下一课设计](PAK_SERIES.md)
 
-前置：[125 PlatformFile](125-platform-file.md) · [126 Pak 文件结构与索引](126-pak-format-index.md) · [127 Mount](127-pak-platform-file-mount.md) · [128 MountPoint 与 PakOrder](128-mount-point-path-pak-order.md)。结合 [W06 Android 地图打包](../world/006-map-cook-pak-iostore-android.md)。
+UE 5.8 · Pak 专项 05/10 · 80 分钟 · 初版 2026-12-16 · 2026-12-16 架构推导版
 
-> 核实范围：UE5.8 Epic 公开 API 的类、接口及注明的源码路径已核对；没有取得该版本完整私有函数体，图为教学职责链而非逐行调用栈。所有数据、代码、A/B 实验和菜单操作均为原创教学设计，未编译、未实际打包或真机测试。设计动机是工程解释，不是 Epic 内部历史记录。
+> 自建 Android 补丁案例。下文按工程约束推演设计，图示为职责和预期时序。官方资料与核实范围见第十节。未逐行验证项目分支实现，未编译示例或实测设备。各课实验项目相互独立。
 
-## 一、从工程问题出发（8 分钟）
+## 一、同样读 4 KiB，为什么偏移一变就多解一块？（5 分钟）
 
-假设 Android 副本补丁 Mount 正常、路径命中最新 Pak，但进入地图时卡顿。若把包压得更小，加载一定更快吗？
+假设一个文件按 64 KiB 独立压缩。读位置 60 KiB 开始的 4 KiB，再读位置 61 KiB 开始的 4 KiB。先猜两次分别碰到多少块。
 
-前四课解决的是找到哪个文件、在哪个容器、对应哪个 Entry。本课从已命中 Entry 往下追，直到调用者得到逻辑文件的字节。目标是解释物理 I/O、解压和业务加载为何是独立成本，掌握 UE 中的压缩配置，并能设计可复现的随机读取实验。
+先写下你的预测，再列出一个足以推翻它的观察结果。本课最终需要交出**相交块数、实际解码与读取耗时**。
 
-早期最朴素的方案是把所有文件原样拼接，随机读取简单但下载及磁盘成本高；另一种极端是将整包做成一条压缩流，则从中间随机取数据可能要从流前部解码。独立可寻址压缩块把压缩收益与随机访问折中：不必解压整包，但会产生块边界读取放大、块表、临时缓冲和解码调度成本。
+## 二、如果由你从零实现（5 分钟）
 
-## 二、从逻辑文件句柄到容器字节（15 分钟）
+整文件压成一个连续流时，随机读中间一小段可能需要从前面解码。把数据切成可独立解码的块，额外保存块表，就有了跳到局部解码的条件。
+
+## 三、让最小方案遇到反例（5 分钟）
+
+块小时，随机读可能少解一些无关数据，索引和调度成本却会上升。块大时，顺序访问可能受益，跨边界的小读也可能更贵。先算相交块数，再决定测什么。
+
+## 四、UE 把决定权交给谁？（8 分钟）
+
+调用者持有逻辑文件句柄，按文件内偏移提出请求。压缩条目携带块信息，读取策略负责将逻辑区间映射到所需存储范围。异步路径还需保证目标缓冲活到操作结束。下面只跟踪一次同步读取。
+
+## 五、核心类关系（5 分钟）
+
+```mermaid
+flowchart TD
+ A["IFileHandle"] -->|"读取策略参考条目元数据"| B["FPakEntry"]
+ B -->|"CompressionBlocks 描述压缩区间"| C
+ C["FPakCompressedBlock"]
+```
+
+## 六、源码精读（15 分钟）
+
+依次检索 `FPakEntry::CompressionBlockSize` 与 `FPakEntry::CompressionBlocks`。对有效且非空的区间 [P,P+N)，首块为 floor(P/B)，末块为 floor((P+N−1)/B)。第一组最后一字节还在块 0，第二组跨入块 1。若漏掉减一，恰好结束于边界的请求就会多算一块。真实实现还要处理越界、空读、尾块和偏移溢出。
+
+在本地源码旁记三行笔记，分别写出输入从哪来、哪条分支改变结果、调用者如何处理失败。下方展开后按需阅读，时间已计入本节。
+
+<details>
+<summary>展开技术详解、源码路径与工程排错</summary>
+
+### 从逻辑文件句柄到容器字节
 
 ```mermaid
 flowchart TD
@@ -48,7 +76,7 @@ flowchart TD
 
 FPakFileHandle 的 TRefCountPtr 保持容器对象引用；这并不承诺卸载后所有新读请求仍可发起。FSharedPakReader 的文档明确要求包装对象比 GetArchive 返回的引用活得更久。不要在临时包装对象上取引用后异步捕获该引用，也不要无同步地共享有可变读位置的句柄。参考第134课计划的卸载专题。
 
-## 三、压缩块映射：从 ReadPos 算到物理 I/O（15 分钟）
+### 压缩块映射：从 ReadPos 算到物理 I/O
 
 第126课已经认识了 FPakEntry，本课将这些元数据用于真实读取的推演：
 
@@ -78,7 +106,7 @@ FPakFileHandle 的 TRefCountPtr 保持容器对象引用；这并不承诺卸载
 
 表中假设各涉及块完整、均需整块解压且无缓存；不是 UE 默认块大小声明。末块输出长度应以实际逻辑剩余长度确定。FCompression::UncompressMemory 的输出长度参数必须是准确的解压尺寸，不能把用户需要的 4 KiB 随意作为完整块输出长度。
 
-## 四、同步、异步与压缩策略（15 分钟）
+### 同步、异步与压缩策略
 
 同步读会让调用线程等待；异步读允许请求提交与等待结果分离，但不消除磁盘、CPU 解压或后续 Game Thread 初始化。UE5.8 IPlatformFile::OpenAsyncRead 公开文档还指出某些重载返回非空句柄并不代表文件已经确认存在。ReadRequest 提交偏移、长度、优先级等信息；等待完成、验证结果、缓冲所有权和回调线程要单独检查。不要在游戏线程发起异步后立即 WaitCompletion 并称作无阻塞优化。
 
@@ -98,7 +126,61 @@ Oodle Data 是包数据的压缩技术；Oodle Texture 涉及纹理编码，Oodl
 
 例：串行近似模型读取 128 MiB 逻辑数据，假设存储 200 MiB/s，压缩到 64 MiB，解压速度 400 MiB/s（以输出字节计）。未压缩 I/O 约 640 ms；压缩 I/O 约 320 ms + 解压约 320 ms = 640 ms。若能完全流水化，理想下界约 320 ms（忽略起停）；真实延迟还受队列、缓存、热降频等影响。全部为假设参数，不是任何 Android 设备跑分。不能以包大小单独预测地图加载耗时。
 
-## 五、在 UE 中怎么使用：编辑器 A/B 配置及验证（22 分钟）
+### 源码研读路线与排错
+
+| 相对于 Engine/Source 的位置 | 入口与任务 |
+| --- | --- |
+| Runtime/PakFile/Public/IPlatformFilePak.h | FPakFileHandle、FPakReaderPolicy、FSharedPakReader、FPakEntry；看 ReadPos、所有权和策略 |
+| Runtime/PakFile/Private/IPlatformFilePak.cpp | 从 OpenRead / OpenAsyncRead 跳实际定义，追创建句柄与解压选择；FSharedPakReader 构造函数的公开路径已核实 |
+| Runtime/PakFile/Private/PakFile.cpp | FPakFile 构造及索引读取入口，回看块表及版本 |
+| Runtime/Core/Public/GenericPlatform/GenericPlatformFile.h | IFileHandle、IPlatformFile 的同步接口契约 |
+| Runtime/Core/Public/Async/AsyncFileHandle.h | IAsyncReadFileHandle、ReadRequest |
+| Runtime/Core/Private/Misc/Compression.cpp | FCompression::UncompressMemory 的格式分发与错误处理 |
+| Developer/DeveloperToolSettings/Classes/Settings/ProjectPackagingSettings.h | bCompressed 等构建配置；追 UAT 传参，区分编辑器选项和生效值 |
+
+源码定义实际所在文件以 IDE 跳转为准，未核实的私有策略、缓存和任务类名不列作已确认接口。
+
+| 现象 | 优先检查 |
+| --- | --- |
+| OpenRead 失败 | 125–128课的活动层、路径、挂载、命中条目 |
+| 句柄成功，Read 失败 | 文件长度、块范围、版本、底层 I/O、压缩格式、签名/密钥及错误日志 |
+| 读取慢且 CPU 忙 | 解压工作及并发、块大小、内存、热降频 |
+| CPU 不忙但长时间等待 | 物理 I/O、队列、缓存、调度、同步等待 |
+| 读很快但地图仍卡 | UObject 反序列化、依赖、组件注册、World 初始化、PSO（结合 W01–W06） |
+
+IoStore 可能与 Pak 同时存在。Oodle Data 的配置可适用于两者，不代表 IoStore 的 Package 读取走 FPakEntry 和 FPakFileHandle；它的 chunk/容器读取、调度及压缩块将在132课单独研究。AES 和签名安全边界在130课讲，本课只作性能与数据访问分析。
+
+</details>
+
+## 七、把一次请求按时间展开（5 分钟）
+
+```mermaid
+sequenceDiagram
+    participant A as 调用者
+    participant B as 逻辑文件句柄
+    participant C as 块读取策略
+    A->>B: Seek 后 Read 4096 字节
+    B->>C: 按相交块取数并按需解码
+    C-->>B: 所需数据
+    B-->>A: 交付请求范围的字节
+```
+
+把第二条箭头对应的相交块编号写出来，再从实际读取事件检查缓存影响。
+
+## 八、工程实验（22 分钟）
+
+测试对象为同一个已验证分块压缩的 Probe.bin，块长 B 至少 4096，文件足够长。
+
+| 轮次 | 操作 |
+| --- | --- |
+| A | 读取 [B−4096,B)，记录返回长度与内容校验 |
+| B | 仅将起点右移 1024 字节，长度仍为 4096 |
+
+**如何判读**　预计相交块数从 1 到 2。若实际解码次数未增加，检查缓存、预读和压缩是否生效。块覆盖量、压缩字节数、设备物理 I/O 和帧耗时须分别记录。
+
+先固定一个真实压缩条目做偏移实验。下方的制包压缩开关另做一轮，避免同时改变偏移与打包参数。
+
+### 在 UE 中怎么使用：编辑器 A/B 配置及验证
 
 创建独立 C++ 教学工程 PakLab129，避免更改公司工程。准备两种各 1 MiB 的测试文件：重复文本和固定随机种子生成的二进制；另保留相同的测试地图、资源、Cook 输入。可以用 PowerShell 在工程外准备素材，再复制进 Content/PakLab（文件名 Probe.bin 为下文示例，使用重复文本的 ASCII 字节构造）。不要把测试数据提交到生产仓库。
 
@@ -182,31 +264,16 @@ static void ProbePakRead(int64 Offset)
 
 每个方案至少30次样本（P95 采用明确的百分位计算方法），分别记录新进程首读与热重复读，不能称重新启动进程一定清空 OS page cache。用固定读序列、设备温度和版本；计时收集与断点调试分开。Unreal Insights 的 Timing / File Activity（对应 trace 通道启用时）配合自定义计时区分等待 I/O、解码、Game Thread / 加载时序；官方指南此次可读版本为5.9，5.8 UI 和通道以本地为准。Android 用 adb logcat 收集探针日志；不把手机全局读盘统计当单 Pak 读取量。
 
-## 六、源码研读路线与排错（7 分钟）
+## 九、换一个条件再想一次（6 分钟）
 
-| 相对于 Engine/Source 的位置 | 入口与任务 |
-| --- | --- |
-| Runtime/PakFile/Public/IPlatformFilePak.h | FPakFileHandle、FPakReaderPolicy、FSharedPakReader、FPakEntry；看 ReadPos、所有权和策略 |
-| Runtime/PakFile/Private/IPlatformFilePak.cpp | 从 OpenRead / OpenAsyncRead 跳实际定义，追创建句柄与解压选择；FSharedPakReader 构造函数的公开路径已核实 |
-| Runtime/PakFile/Private/PakFile.cpp | FPakFile 构造及索引读取入口，回看块表及版本 |
-| Runtime/Core/Public/GenericPlatform/GenericPlatformFile.h | IFileHandle、IPlatformFile 的同步接口契约 |
-| Runtime/Core/Public/Async/AsyncFileHandle.h | IAsyncReadFileHandle、ReadRequest |
-| Runtime/Core/Private/Misc/Compression.cpp | FCompression::UncompressMemory 的格式分发与错误处理 |
-| Developer/DeveloperToolSettings/Classes/Settings/ProjectPackagingSettings.h | bCompressed 等构建配置；追 UAT 传参，区分编辑器选项和生效值 |
+**若第二组更快，公式错了吗？**
 
-源码定义实际所在文件以 IDE 跳转为准，未核实的私有策略、缓存和任务类名不列作已确认接口。
+<details>
+<summary>先写下判断，再展开参考答案</summary>
 
-| 现象 | 优先检查 |
-| --- | --- |
-| OpenRead 失败 | 125–128课的活动层、路径、挂载、命中条目 |
-| 句柄成功，Read 失败 | 文件长度、块范围、版本、底层 I/O、压缩格式、签名/密钥及错误日志 |
-| 读取慢且 CPU 忙 | 解压工作及并发、块大小、内存、热降频 |
-| CPU 不忙但长时间等待 | 物理 I/O、队列、缓存、调度、同步等待 |
-| 读很快但地图仍卡 | UObject 反序列化、依赖、组件注册、World 初始化、PSO（结合 W01–W06） |
+公式预测逻辑相交块数。将冷热缓存分组，交替运行 A/B，比较实际工作事件和耗时分布，再判断延迟原因。
 
-IoStore 可能与 Pak 同时存在。Oodle Data 的配置可适用于两者，不代表 IoStore 的 Package 读取走 FPakEntry 和 FPakFileHandle；它的 chunk/容器读取、调度及压缩块将在132课单独研究。AES 和签名安全边界在130课讲，本课只作性能与数据访问分析。
-
-## 七、复盘及验收（3 分钟）
+</details>
 
 1. 为什么业务读取的位置与 Pak 物理偏移不同？
 2. 一个4 KiB请求为何可能解压128 KiB？实际物理读取量又为何不同？
@@ -217,25 +284,27 @@ IoStore 可能与 Pak 同时存在。Oodle Data 的配置可适用于两者，�
 
 验收：提交两组 A/B 的配置、真实日志及字节校验结果，说明一次跨块读取的实际证据，能区分应用计时和底层统计。课程已发布不等于已掌握。
 
-## 八、官方资料（2026-12-16）
+## 十、延伸阅读（4 分钟）
 
 UE5.8 API 页面及可检索正文已核对：
 
 - [FPakFileHandle（5.8）](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakFileHandle?lang=en-US)
-- [FPakReaderPolicy（5.8）](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakReaderPolicy)
-- [FSharedPakReader（5.8）](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/PakFile/FSharedPakReader)
+- [FPakReaderPolicy（5.8）](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakReaderPolicy?application_version=5.8)
+- [FSharedPakReader（5.8）](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FSharedPakReader?application_version=5.8)
 - [FPakEntry（5.8）](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakEntry?application_version=5.8)
 - [FPakCompressedBlock（5.8）](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakCompressedBlock?lang=en-US)
 - [FPakPlatformFile（5.8）](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakPlatformFile?application_version=5.8)
-- [FCompression::UncompressMemory（5.8）](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/FCompression/UncompressMemory)
+- [FCompression::UncompressMemory（5.8）](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/FCompression/UncompressMemory)
 - [IPlatformFile::OpenRead（5.8）](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/IPlatformFile/OpenRead?application_version=5.8)
 - [IPlatformFile::OpenAsyncRead（5.8）](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/IPlatformFile/OpenAsyncRead?application_version=5.8)
 - [IFileHandle::Read（5.8）](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/IFileHandle/Read)
-- [IAsyncReadFileHandle（5.8）](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/IAsyncReadFileHandle)
+- [IAsyncReadFileHandle（5.8）](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/IAsyncReadFileHandle?application_version=5.8)
 - [UProjectPackagingSettings（5.8）](https://dev.epicgames.com/documentation/unreal-engine/API/Developer/DeveloperToolSettings/UProjectPackagingSettings?application_version=5.8)
 
 图文参考：[Oodle Data（5.9）](https://dev.epicgames.com/documentation/unreal-engine/oodle-data?lang=en-US)（5.8 固定版读取失败）、[Timing Insights（5.9）](https://dev.epicgames.com/documentation/unreal-engine/timing-insights-in-unreal-engine?lang=en-US)；只作流程及设置理解，非5.8逐项验证。[Reducing Package Sizes with Oodle Compression](https://dev.epicgames.com/community/learning/tutorials/ry2D/unreal-engine-reducing-package-sizes-with-oodle-compression) 为 Epic Developer Community 公开案例（2022-04-08，2026-03-03 更新），不是本项目实测或普遍压缩率承诺。
 
 视频：[Packaging Your Project in Unreal Engine](https://www.youtube.com/watch?v=-OyVWhP2ekk)（Unreal Engine 官方频道，2025-12-17）仅作基础打包操作参考；标题、频道、描述已检索核实，视频本身未播放，未找到能核实的直接讲解 UE5.8 Pak 解压内部调用栈的官方专项视频。
 
-下一课：130 · AES 加密与 Pak 签名（Pak 专项 06/10）。
+**留给下一课的问题**　读出来的内容能用，还要如何判断来源可信、哪些数据需要保密？
+
+[十课路线与实验记录](PAK_SERIES.md) · [上一课](128-mount-point-path-pak-order.md) · [下一课设计](PAK_SERIES.md)
