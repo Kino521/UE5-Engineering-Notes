@@ -1,18 +1,48 @@
-# 第126课 · Pak 文件结构与索引：怎样从数 GB 容器定位一个 4 KiB 文件？
+# 第 126 课 · Pak 文件结构与索引 · 容器有几 GiB，怎样只找出一条配置？
 
-2026-12-15 · Pak 专项 02/10 · UE5.8 · 80分钟
+[十课路线与实验记录](PAK_SERIES.md) · [上一课](125-platform-file.md) · [下一课](127-pak-platform-file-mount.md)
 
-前置：[125 PlatformFile](125-platform-file.md)。本课在此前对话预习版基础上补充 UE5.8 官方 API 核对、可复现实验和版本边界。官方声明及源码导航已核实，私有函数体、实验运行结果未核实。
+UE 5.8 · Pak 专项 02/10 · 80 分钟 · 初版 2026-12-15 · 2026-12-16 架构推导版
 
-## 一、真实工程问题与学习目标（10分钟）
+> 自建 Android 补丁案例。下文按工程约束推演设计，图示为职责和预期时序。官方资料与核实范围见第十节。未逐行验证项目分支实现，未编译示例或实测设备。各课实验项目相互独立。
 
-Android 热更新下载 2 GiB 的补丁 Pak 后，应用只需要一份 4 KiB 的文本。为什么不必扫描整个文件？如果工具只能枚举文件名，能否据此判定每个资源都存在？
+## 一、容器有几 GiB，怎样只找出一条配置？（5 分钟）
 
-第125课解决“谁负责打开文件”；本课解决“容器如何定位文件”。理解容器尾部、索引、Entry 三层；区分逻辑文件偏移、容器偏移和压缩块偏移；掌握检查下载损坏与索引异常的方法。
+先把手机放到一边。给你一个补丁文件和一个逻辑名字，要求找到其中 4 KiB。你有一次机会决定打包时多写哪些信息，才能省掉每次启动时的全包扫描。
 
-若直接拼接文件而不建索引，读取方无法知道边界；即使记录文件名，线性扫描仍会随条目数增加而变慢。把路径到元数据的映射独立出来，能减少定位成本；代价是索引占用磁盘和内存，加载索引也需要 I/O。尾部写索引是便于顺序构建容器的设计解释，而非已核实的历史决策记录。
+先写下你的预测，再列出一个足以推翻它的观察结果。本课最终需要交出**索引位置、条目定位标识、逻辑长度**。
 
-## 二、三个层次（15分钟）
+## 二、如果由你从零实现（5 分钟）
+
+把每个文件写成长度、名字、正文，依次拼接。读第一份很快，找最后一份却要跨过前面所有记录。于是另写一张名字到位置的表。现在表本身也变长了，读者去哪儿找表？
+
+## 三、让最小方案遇到反例（5 分钟）
+
+让写入端顺序输出数据，最后再写索引与可定位索引的尾部信息。读者先按格式版本解释尾部，再读需要的索引。这样把重复扫描成本移到制包和初始化阶段，代价是索引存储、加载和内存开销。
+
+## 四、UE 把决定权交给谁？（8 分钟）
+
+把打包工具和运行时想成两个隔了几个月才见面的程序。两边只共享格式约定。FPakInfo 让读者找到索引，FPakFile 解释索引，FPakEntry 提供某条记录的读取信息。格式版本决定哪些字段有效，不能按本机结构体大小直接切文件。
+
+## 五、核心类关系（5 分钟）
+
+```mermaid
+flowchart TD
+ A["FPakFile"] -->|"持有格式信息"| B["FPakInfo"]
+ A -->|"从索引定位后得到条目"| C
+ C["FPakEntry"]
+```
+
+## 六、源码精读（15 分钟）
+
+依次检索 `FPakInfo::IndexOffset / IndexSize` 与 `FPakFile::Find / GetPakEntry`。先问 IndexOffset 的坐标原点。它指向容器里的索引。索引查到的 FPakEntryLocation 则供条目解析使用。把它直接传给物理 Seek，会把两种位置混为一谈。再检查 Entry 的 Offset、头部和压缩信息，避免把条目起点直接当正文起点。
+
+在本地源码旁记三行笔记，分别写出输入从哪来、哪条分支改变结果、调用者如何处理失败。下方展开后按需阅读，时间已计入本节。
+
+<details>
+<summary>展开技术详解、源码路径与工程排错</summary>
+
+### 三个层次
 
 ```text
 物理 Pak（概念示意，不按比例）
@@ -41,13 +71,13 @@ IndexHash 是索引数据的 SHA-1 损坏检测字段，不等于可信发布者
 
 在确认格式版本后，以 int64 校验范围：Offset >= 0，Size >= 0，Offset <= TotalSize 且 Size <= TotalSize - Offset，避免 Offset + Size 溢出；进一步核对版本规定的尾部、主索引与附加索引边界。此处是通用防御性建议，不是 UE5.8 源码逐行复述。
 
-## 三、FPakEntry 与压缩块（15分钟）
+### FPakEntry 与压缩块
 
 Offset 指文件记录在 Pak 内的位置，Size 与 UncompressedSize 分别描述存储尺寸及解压后的逻辑尺寸。不能直接把 Offset 当作用户数据起点：还要考虑序列化记录头及版本规则。CompressionMethodIndex 指向容器的算法表，而不是任意固定算法编号。FPakCompressedBlock 有 CompressedStart 和 CompressedEnd；官方 FPakInfo 还提供 HasRelativeCompressedChunkOffsets()，所以读取压缩块不能不看版本就当作绝对地址。
 
 假设教学模型中逻辑块大小为 64 KiB，读取区间从 60 KiB 开始、长 8 KiB，那么涉及块0和块1，可能要解压128 KiB 的逻辑内容（若没有缓存且块完整）。读取放大比为16倍；实际物理读取量还取决于压缩后尺寸、缓存、对齐及 I/O 合并。更小块有利于随机读取，更大块可能有利于压缩率。Android 应同时测加载耗时、CPU 解压成本及内存，而非只看 Pak 体积。64 KiB 仅为实验假设，不是对所有项目的默认设置断言。
 
-## 四、路径查找与目录裁剪（15分钟）
+### 路径查找与目录裁剪
 
 ```mermaid
 flowchart TD
@@ -70,7 +100,53 @@ HashPath 接收相对路径、Seed 和 PakFileVersion。自制工具不能随便
 
 为什么还要保留目录索引？按路径查找和目录枚举是不同需求。运行时可按配置裁剪目录索引来减少内存；HasFilenames 与 FPakEntryIterator 的文档明确提示，并非每个条目都一定保留可枚举文件名。因此枚举不到并不自动等于明确路径查找失败。删除记录也不等于一个普通零字节文件；跨 Pak 覆盖语义留给128课。
 
-## 五、最小实验（20分钟）
+### 源码研读入口
+
+| 位置（相对于 Engine/Source） | 阅读任务 |
+| --- | --- |
+| Runtime/PakFile/Public/IPlatformFilePak.h | FPakInfo、FPakEntry、FPakCompressedBlock、FPakFile、FPakEntryLocation |
+| Runtime/PakFile/Private/PakFile.cpp | FPakFile 构造函数、LoadIndexInternal；追踪 Find、HashPath、GetPakEntry 的定义 |
+| Developer/PakFileUtilities/ | 搜索 WritePakFooter、ExecuteUnrealPak，观察工具侧生成索引 |
+
+UE5.8 官方构造函数及 LoadIndexInternal 页面明确标注实现位于 PakFile.cpp。不要直接套用旧版本 IPlatformFilePak.cpp 中的路径。具体函数定义以本地源码搜索为准。
+
+建议在 Rider 依次搜索 LoadIndexInternal → Find → FindLocationFromIndex → GetPakEntry → DecodePakEntry，并画出自己分支的调用图；留意目录索引访问的锁和裁剪行为。
+
+### Android 排查与边界
+
+下载的 Pak 文件存在并不能证明容器完整。按顺序检查可信版本清单与下载长度、哈希或签名校验、文件格式和版本、索引可读性、密钥配置、MountPoint、目标文件路径。下载到临时文件；校验完成后发布至正式目录，避免读取未写完文件。不可将损坏检测等同签名验证。
+
+若项目开启 IoStore，Package 数据可能位于 .utoc/.ucas，由 IoDispatcher 访问；此处讲的传统 Pak Entry 查找不代表全部 Package 加载路径，也不能因同时存在 .pak 就判定所有资产都在其中。
+
+</details>
+
+## 七、把一次请求按时间展开（5 分钟）
+
+```mermaid
+sequenceDiagram
+    participant A as 读取端
+    participant B as FPakFile
+    participant C as 索引与条目
+    A->>B: 按格式加载索引
+    B->>C: 查询相对路径并解析条目
+    C-->>B: 定位结果
+    B-->>A: 返回查询状态与元数据
+```
+
+初次加载索引和后续查询分开计时，顺序图将二者放在一次观察窗口内。
+
+## 八、工程实验（22 分钟）
+
+测试对象为同一测试 Pak 中的 A.txt。
+
+| 轮次 | 操作 |
+| --- | --- |
+| A | 列出 A.txt，保存逻辑名并按正确名字查询 |
+| B | 保持容器不变，只把查询名改为一个确定不存在的名字 |
+
+**如何判读**　正确名能命中且错误名未命中，证明查找能区分两者。要验证索引成本，另测初始化和重复查询，不能拿一次 -List 的耗时当单文件定位耗时。
+
+### 最小实验
 
 ### 实验 A：用同版本 UnrealPak 制造授权测试容器
 
@@ -124,25 +200,16 @@ void RunPakIndexModel()
 
 预期 Id=1 Offset=100 Size=200。Id=1 并不是 Offset=1。代码未经 UE5.8 编译执行。
 
-## 六、源码研读入口
+## 九、换一个条件再想一次（6 分钟）
 
-| 位置（相对于 Engine/Source） | 阅读任务 |
-| --- | --- |
-| Runtime/PakFile/Public/IPlatformFilePak.h | FPakInfo、FPakEntry、FPakCompressedBlock、FPakFile、FPakEntryLocation |
-| Runtime/PakFile/Private/PakFile.cpp | FPakFile 构造函数、LoadIndexInternal；追踪 Find、HashPath、GetPakEntry 的定义 |
-| Developer/PakFileUtilities/ | 搜索 WritePakFooter、ExecuteUnrealPak，观察工具侧生成索引 |
+**目录枚举没看到某个名字，是否足以判定它不存在？**
 
-UE5.8 官方构造函数及 LoadIndexInternal 页面明确标注实现位于 PakFile.cpp。不要直接套用旧版本 IPlatformFilePak.cpp 中的路径。具体函数定义以本地源码搜索为准。
+<details>
+<summary>先写下判断，再展开参考答案</summary>
 
-建议在 Rider 依次搜索 LoadIndexInternal → Find → FindLocationFromIndex → GetPakEntry → DecodePakEntry，并画出自己分支的调用图；留意目录索引访问的锁和裁剪行为。
+检查目录索引是否被裁剪，再按已知准确路径直接查找。枚举和按名查询可能使用不同表示。
 
-## 七、Android 排查与边界
-
-下载的 Pak 文件存在并不能证明容器完整。按顺序检查可信版本清单与下载长度、哈希或签名校验、文件格式和版本、索引可读性、密钥配置、MountPoint、目标文件路径。下载到临时文件；校验完成后发布至正式目录，避免读取未写完文件。不可将损坏检测等同签名验证。
-
-若项目开启 IoStore，Package 数据可能位于 .utoc/.ucas，由 IoDispatcher 访问；此处讲的传统 Pak Entry 查找不代表全部 Package 加载路径，也不能因同时存在 .pak 就判定所有资产都在其中。
-
-## 八、复盘（5分钟）
+</details>
 
 1. 为什么容器尾部保存索引定位信息？
 2. 为什么不能把 sizeof(FPakEntry) 当作磁盘记录长度？
@@ -153,7 +220,7 @@ UE5.8 官方构造函数及 LoadIndexInternal 页面明确标注实现位于 Pak
 
 通过标准：能解释上述问题，并提供本地实验的命令、日志与至少一条实际路径查询结果；课程发布不代表已完成。
 
-## 九、官方资料（2026-12-15 核对）
+## 十、延伸阅读（4 分钟）
 
 - [FPakInfo，UE5.8](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakInfo?application_version=5.8)
 - [FPakEntry，UE5.8](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakEntry?application_version=5.8)
@@ -166,4 +233,6 @@ UE5.8 官方构造函数及 LoadIndexInternal 页面明确标注实现位于 Pak
 
 上述资料的 API 内容已读取；WritePakFooter 独立页面访问失败，使用已核实的模块索引代替。没有找到经过核实的直接讲解 UE5.8 Pak 二进制格式的 Epic 官方专项视频。不声称已访问 Epic 私有源码或完成实机测试。
 
-下一课：127 · FPakPlatformFile 与 Mount，容器何时进入文件查找系统。
+**留给下一课的问题**　工具读懂了容器，运行中的游戏怎样才能把它列入候选？
+
+[十课路线与实验记录](PAK_SERIES.md) · [上一课](125-platform-file.md) · [下一课](127-pak-platform-file-mount.md)
