@@ -43,7 +43,9 @@
 
 ## 材质专项
 
-[材质专项 M01–M12 · 从一枚徽章追到屏幕上的像素](materials/MATERIAL_SERIES.md)。计划在 Pak 第 134 课后连续讲授，预计主线 135–146。暂未发布讲义。
+[材质加课 EX01 · 我只改了左边的颜色，为什么右边也变了？](materials/EX01-two-cubes-one-material.md)（已发布，独立实验）。
+
+[材质专项 M01–M12 · 从两个立方体到一座材质展厅](materials/MATERIAL_SERIES.md)。计划在 Pak 第 134 课后连续讲授，预计主线 135–146。M01–M12 尚未发布。
 
 ## 关卡专题
 
