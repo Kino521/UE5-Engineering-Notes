@@ -1,28 +1,48 @@
-# 第127课 · FPakPlatformFile 与 Mount：为什么 Pak 下载成功却仍然读不到资源？
+# 第 127 课 · FPakPlatformFile 与 Mount · 下载完成后，谁让文件进入运行时查找范围？
 
-2026-12-15 · Pak 专项 03/10 · UE5.8 · 80分钟 · 手动加课
+[十课路线与实验记录](PAK_SERIES.md) · [上一课](126-pak-format-index.md) · [下一课](128-mount-point-path-pak-order.md)
 
-前置：[125 PlatformFile](125-platform-file.md) · [126 Pak 文件结构与索引](126-pak-format-index.md)
+UE 5.8 · Pak 专项 03/10 · 80 分钟 · 初版 2026-12-15 · 2026-12-16 架构推导版
 
-> 核实范围：UE5.8 官方 API 的声明、类职责、公开源码路径已核对；私有引擎函数体、实际 Android 日志和实验运行没有核实。教学图为概念调用链，不是实机调用栈。以下项目、路径、数据和代码均为原创公开实验设计，非企业工程。历史动机是根据公开资料作出的工程解释，非 Epic 内部决策记录。
+> 自建 Android 补丁案例。下文按工程约束推演设计，图示为职责和预期时序。官方资料与核实范围见第十节。未逐行验证项目分支实现，未编译示例或实测设备。各课实验项目相互独立。
 
-## 一、从工程问题出发（8分钟）
+## 一、下载完成后，谁让文件进入运行时查找范围？（5 分钟）
 
-假设 Android 游戏从服务器下载了 Update.pak，文件长度和可信清单中的摘要都匹配。但加载资源时，仍然出现找不到目标文件的现象。
+安装目录没有变化，补丁文件也已经完整落盘。你反复执行同一行读取，始终失败。系统究竟在哪个时刻才知道应该查这个新容器？
 
-为什么？
+先写下你的预测，再列出一个足以推翻它的观察结果。本课最终需要交出**挂载前后候选、返回值和正文**。
 
-操作系统认识的是一个容器文件。它并不知道这个容器内有哪些逻辑路径，也不会因为文件出现在磁盘上，就自动把内部条目加入 UE 的查找系统。
+## 二、如果由你从零实现（5 分钟）
 
-第125课解决了 UE 如何统一访问不同存储实现，第126课解决了如何定位单个 Pak 内的 Entry。本课要解决的是：多个容器如何加入同一个文件访问系统，并且对业务代码透明？
+每次打开文件都扫描下载目录，发现 Pak 就加载索引。这样做很直观。现在让一批贴图同时发起请求，谁负责避免重复打开？如果下载只写了一半呢？
 
-**核心概念：Mount 是让一个容器及其可用索引成为 UE 文件查找体系的候选来源。不是将整个 Pak 解压到磁盘，不是把全部资源加载到内存，也不是调用 LoadObject。**
+## 三、让最小方案遇到反例（5 分钟）
 
-假使没有这一层，UI、配置系统、资源加载器都要知道原始文件来自安装包还是补丁，知道哪个 Pak 里有文件，甚至自己处理压缩和加密。业务与存储策略会紧耦合。通过挂载注册和统一查找，修改存储位置不必要求所有调用者改代码。
+把发现、准备与发布容器的动作集中起来。下载方在独立目录准备完整文件，调用挂载入口，查询方再从可用候选中查找。由此引入新的生命周期问题，发布失败或延迟时，业务必须知道哪些内容可用。
 
-其代价是新增了挂载状态、索引内存、跨容器查找、路径冲突、线程同步以及卸载生命周期等管理成本。选择何时挂载、何时允许读取、如何回退都成了工程设计问题。
+## 四、UE 把决定权交给谁？（8 分钟）
 
-## 二、这四个角色到底是什么关系？（12分钟）
+谁知道下载何时完成？下载模块。谁知道活动文件链是否具备 Pak 能力？运行时文件系统。委托把发起请求和处理请求分开，代价是调用者必须处理未绑定与失败。若委托缺席，先找启动期绑定条件，临时再装一层会改变整个实验。
+
+## 五、核心类关系（5 分钟）
+
+```mermaid
+flowchart TD
+ A["FCoreDelegates"] -->|"挂载委托可绑定到处理层"| B["FPakPlatformFile"]
+ B -->|"管理已挂载容器"| C
+ C["FPakFile"]
+```
+
+## 六、源码精读（15 分钟）
+
+依次检索 `FCoreDelegates::MountPak.IsBound()` 与 `FPakPlatformFile::Mount / FindFileInPakFiles`。IsBound 只检查是否有处理者。继续追到实际绑定目标和挂载返回，再在查找端检查候选。删掉显式挂载后若仍能读取，先看启动扫描是否已经处理了文件，或是否存在另一份同名数据。
+
+在本地源码旁记三行笔记，分别写出输入从哪来、哪条分支改变结果、调用者如何处理失败。下方展开后按需阅读，时间已计入本节。
+
+<details>
+<summary>展开技术详解、源码路径与工程排错</summary>
+
+### 这四个角色到底是什么关系？
 
 | 类/结构 | 所在层 | 解决的问题 |
 | --- | --- | --- |
@@ -63,7 +83,7 @@ flowchart TD
 
 UE5.8 官方 FPlatformFileManager API 明确区分 FindPlatformFile（在现有活动链查找）与按名字的 GetPlatformFile（创建实例的接口）。在项目中优先确认现有 Pak 层，避免动态创建一个新的层替换全局状态，尤其是已经存在异步读请求时。
 
-## 三、Mount 到底发生了什么？（15分钟）
+### Mount 到底发生了什么？
 
 从架构上看，Mount 相当于把一个尚未加入的存储容器转换成可被文件系统查询的来源。
 
@@ -106,7 +126,7 @@ UE5.8 的官方 FPakPlatformFile 类文档列出了 PakFiles、PakListCritical�
 
 本课不背诵具体启动扫描目录、_P 后缀优先级或同优先级排序。它们由第128课逐一核对。
 
-## 四、UE5.8 的 Mount API：为什么首先查委托？（12分钟）
+### UE5.8 的 Mount API：为什么首先查委托？
 
 旧教程经常展示直接创建 FPakPlatformFile 或使用某个旧版 OnMountPak 委托。问题在于，引擎版本变化会让这些教学代码失效。
 
@@ -131,7 +151,7 @@ UE5.8 的官方 FPakPlatformFile 类文档列出了 PakFiles、PakListCritical�
 
 公开的 FChunkDownloader API 还给出了一个实际架构参照：DownloadChunk 与 MountChunk 是独立的生命周期操作，MountChunk 提供异步处理后的回调。这正说明下载完成、挂载完成、内容可用应被分别建模。第133课才展开 Android 热更新状态机。
 
-## 五、Mount 之后，读取一个普通文件是什么流程？（8分钟）
+### Mount 之后，读取一个普通文件是什么流程？
 
 例如业务代码读取 FPaths::ProjectContentDir() 下的一份 Probe.txt。可通过 FFileHelper 进入 UE 文件访问接口（注意它也有显式传入 IPlatformFile 等重载；实际调用路径要核对）。
 
@@ -154,7 +174,70 @@ flowchart TD
 
 Mount 不会让操作系统 fopen 理解容器内部路径。业务如果绕过 UE 的容器感知文件接口，仍有可能找不到那个内部文件。
 
-## 六、最小可复现实验：挂载前后读取同一份文本（15分钟）
+### 源码研读与 Android 排错
+
+先打开对应 UE5.8 本地引擎源码（若使用自定义分支，比较版本修改）。
+
+| 源码位置（相对 Engine） | 搜索词 | 阅读目标 |
+| --- | --- | --- |
+| Source/Runtime/Core/Public/HAL/PlatformFileManager.h | FindPlatformFile、GetPlatformFile | 已有活动链与创建实例的区别 |
+| Source/Runtime/Core/Public/Misc/CoreDelegates.h | MountPak、MountPaksEx | 委托签名，搜索绑定点 |
+| Source/Runtime/PakFile/Public/IPlatformFilePak.h | FPakPlatformFile、FPakFile、FPakMountArgs、PakFiles | 包装层和单容器数据的职责 |
+| Source/Runtime/PakFile/Private/IPlatformFilePak.cpp | Mount、FindFileInPakFiles、Initialize、MountAllPakFiles | 先确认源码实现，再追委托、发布与查询链 |
+| Source/Runtime/PakFile/Private/PakFile.cpp | LoadIndexInternal、Find | 承接126课的索引加载与定位 |
+| Plugins/Runtime/ChunkDownloader/Source/Private/ChunkDownloader.cpp | DownloadChunk、MountChunk、FPakMountWork | 公开插件业务与挂载边界；具体定义以本地搜索为准 |
+
+Mount 和 FindFileInPakFiles 的实现文件由官方 API 明确标注；其余如具体初始化绑定点、锁、释放及分支顺序需要本地确认。建议在 Rider 给委托调用、FPakPlatformFile::Mount、FindFileInPakFiles 各打一次断点，然后画自己版本的调用关系，记录物理容器路径和查询路径，不记录真实业务私密信息。
+
+### 一次下载成功但加载失败的排错决策表
+
+公开工程参照：Epic 官方 Inside Unreal 的 ChunkDownloader 示例使用独立的下载、运行时挂载和调试过程；UE5.8 FChunkDownloader API 也公开区分下载和挂载。以下为基于该设计的自拟 Android 故障模型，不声称来自某真实项目的日志。
+
+| 症状 | 优先调查 | 不应该做 |
+| --- | --- | --- |
+| 容器路径不存在或无法访问 | 下载落盘位置、应用沙盒、文件权限、写入是否完成 | 盲目修改 MountPoint |
+| 容器存在但委托未绑定 | 活动文件链、初始化阶段、打包选项 | 直接 new 并全局替换 Pak 层 |
+| Mount 失败或未进入成功列表 | 格式兼容性、索引、密钥、签名、关联 IoStore 状态及日志 | 自动允许任意未校验容器 |
+| Mount 成功但目标文件未命中 | 规范化路径、MountPoint、索引、读取优先级 | 一律加大 PakOrder |
+| 目标文件命中但读取失败 | 具体文件块、reader、压缩/解密、I/O 错误 | 认为索引能查到就一定数据完整 |
+| 普通文件读取成功但资产加载失败 | Package 名称、Cook 兼容、依赖、Asset Registry/Package Store、对象已有缓存 | 认为 Mount 自动更新所有 UObject |
+| 挂载时卡顿 | 分阶段测量校验、Mount、探测、Package 加载；采集 Unreal Insights | 用下载总耗时解释所有卡顿 |
+
+Mount 可能涉及索引读入、验证、锁和内存分配，特别在低速存储设备上值得测量。建议将下载校验耗时、挂载耗时和首读耗时分开记录，在受控加载阶段执行而非随意从每帧 Tick 发起。线程可用性和回调所属线程按具体 API 合约验证，不能因为某插件支持异步挂载，就断言所有底层调用均可任意跨线程调用。
+
+### IoStore 的边界
+
+使用 IoStore 时，Package 数据可能位于 .utoc/.ucas，通过 IoDispatcher 和 Package Store 管理。UE5.8 的 Pak 层也具有相关后端与 Mount 的 OutIoMountStatus，因此“挂载了 .pak”与“全部关联容器、Package Store 与新资产都已可用”不能画等号。以相同构建配置生成的容器组、真实挂载状态和可用 Package 为证据。对于传统普通文件，本课实验仍然成立于相应配置；第132课专门讲 IoStore，第134课讲 Unmount 与仍存活引用。
+
+</details>
+
+## 七、把一次请求按时间展开（5 分钟）
+
+```mermaid
+sequenceDiagram
+    participant A as 下载完成回调
+    participant B as 挂载处理层
+    participant C as 目标容器
+    A->>B: 请求挂载
+    B->>C: 准备与检查索引
+    C-->>B: 准备结果
+    B-->>A: 返回本次挂载结果
+```
+
+准备完成后再发起独立的文本读取。把这两个返回值分别记下。
+
+## 八、工程实验（22 分钟）
+
+测试对象为未被启动扫描的 Lesson127.pak 与其中独有的 Probe.txt。
+
+| 轮次 | 操作 |
+| --- | --- |
+| A | 挂载前从活动接口查询并尝试打开，记录初始候选 |
+| B | 只增加一次显式挂载，用完全相同的路径重新打开并读正文 |
+
+**如何判读**　预期从未命中变成读到 Version=127。若 A 已成功，检查同名散文件和自动挂载。若 B 仍失败，分开记录委托是否绑定、挂载结果、实际根和查询名。
+
+### 最小可复现实验：挂载前后读取同一份文本
 
 只改变一个变量：是否挂载测试容器。先不碰 UObject、资产依赖、压缩、加密等其他因素，也不修改商业工程规则。下面使用新建的实验项目 PakLab127 和用户自己生成的文本，非生产热更代码。
 
@@ -251,42 +334,16 @@ void RunPakLab127(const FString& PakPath)
 
 复做失败组：使用不存在的容器路径，或在重启后的独立运行中故意查询不存在的 Probe 路径。记录缺失容器与目标文件缺失的差别。不要把破坏性文件操作、挂载未授权内容或反复卸载作为本课实验。
 
-## 七、源码研读与 Android 排错（7分钟）
+## 九、换一个条件再想一次（6 分钟）
 
-先打开对应 UE5.8 本地引擎源码（若使用自定义分支，比较版本修改）。
+**为什么测试用普通文本，暂时不测蓝图？**
 
-| 源码位置（相对 Engine） | 搜索词 | 阅读目标 |
-| --- | --- | --- |
-| Source/Runtime/Core/Public/HAL/PlatformFileManager.h | FindPlatformFile、GetPlatformFile | 已有活动链与创建实例的区别 |
-| Source/Runtime/Core/Public/Misc/CoreDelegates.h | MountPak、MountPaksEx | 委托签名，搜索绑定点 |
-| Source/Runtime/PakFile/Public/IPlatformFilePak.h | FPakPlatformFile、FPakFile、FPakMountArgs、PakFiles | 包装层和单容器数据的职责 |
-| Source/Runtime/PakFile/Private/IPlatformFilePak.cpp | Mount、FindFileInPakFiles、Initialize、MountAllPakFiles | 先确认源码实现，再追委托、发布与查询链 |
-| Source/Runtime/PakFile/Private/PakFile.cpp | LoadIndexInternal、Find | 承接126课的索引加载与定位 |
-| Plugins/Runtime/ChunkDownloader/Source/Private/ChunkDownloader.cpp | DownloadChunk、MountChunk、FPakMountWork | 公开插件业务与挂载边界；具体定义以本地搜索为准 |
+<details>
+<summary>先写下判断，再展开参考答案</summary>
 
-Mount 和 FindFileInPakFiles 的实现文件由官方 API 明确标注；其余如具体初始化绑定点、锁、释放及分支顺序需要本地确认。建议在 Rider 给委托调用、FPakPlatformFile::Mount、FindFileInPakFiles 各打一次断点，然后画自己版本的调用关系，记录物理容器路径和查询路径，不记录真实业务私密信息。
+先隔离文件可见性。蓝图还引入 Cook、包加载、依赖和已有对象状态，不能用一次加载失败直接定位挂载。
 
-### 一次下载成功但加载失败的排错决策表
-
-公开工程参照：Epic 官方 Inside Unreal 的 ChunkDownloader 示例使用独立的下载、运行时挂载和调试过程；UE5.8 FChunkDownloader API 也公开区分下载和挂载。以下为基于该设计的自拟 Android 故障模型，不声称来自某真实项目的日志。
-
-| 症状 | 优先调查 | 不应该做 |
-| --- | --- | --- |
-| 容器路径不存在或无法访问 | 下载落盘位置、应用沙盒、文件权限、写入是否完成 | 盲目修改 MountPoint |
-| 容器存在但委托未绑定 | 活动文件链、初始化阶段、打包选项 | 直接 new 并全局替换 Pak 层 |
-| Mount 失败或未进入成功列表 | 格式兼容性、索引、密钥、签名、关联 IoStore 状态及日志 | 自动允许任意未校验容器 |
-| Mount 成功但目标文件未命中 | 规范化路径、MountPoint、索引、读取优先级 | 一律加大 PakOrder |
-| 目标文件命中但读取失败 | 具体文件块、reader、压缩/解密、I/O 错误 | 认为索引能查到就一定数据完整 |
-| 普通文件读取成功但资产加载失败 | Package 名称、Cook 兼容、依赖、Asset Registry/Package Store、对象已有缓存 | 认为 Mount 自动更新所有 UObject |
-| 挂载时卡顿 | 分阶段测量校验、Mount、探测、Package 加载；采集 Unreal Insights | 用下载总耗时解释所有卡顿 |
-
-Mount 可能涉及索引读入、验证、锁和内存分配，特别在低速存储设备上值得测量。建议将下载校验耗时、挂载耗时和首读耗时分开记录，在受控加载阶段执行而非随意从每帧 Tick 发起。线程可用性和回调所属线程按具体 API 合约验证，不能因为某插件支持异步挂载，就断言所有底层调用均可任意跨线程调用。
-
-### IoStore 的边界
-
-使用 IoStore 时，Package 数据可能位于 .utoc/.ucas，通过 IoDispatcher 和 Package Store 管理。UE5.8 的 Pak 层也具有相关后端与 Mount 的 OutIoMountStatus，因此“挂载了 .pak”与“全部关联容器、Package Store 与新资产都已可用”不能画等号。以相同构建配置生成的容器组、真实挂载状态和可用 Package 为证据。对于传统普通文件，本课实验仍然成立于相应配置；第132课专门讲 IoStore，第134课讲 Unmount 与仍存活引用。
-
-## 八、复盘与验收（3分钟）
+</details>
 
 1. 为什么下载完成与挂载完成是两个不同的生命周期事件？
 2. FPakPlatformFile、FPakFile、FPakEntry 各负责什么？为什么不为每个 Pak 创建一条新的全局包装链？
@@ -297,7 +354,7 @@ Mount 可能涉及索引读入、验证、锁和内存分配，特别在低速�
 
 验收标准：能在本地跑出挂载前后两次读取结果，记录容器列表和命中结果；尝试定位 Mount 及 FindFileInPakFiles 的实际调用者。课程发布不等于用户已完成学习。
 
-## 九、官方学习资料（2026-12-15 核对）
+## 十、延伸阅读（4 分钟）
 
 以下 API/官方页面已打开核验标题、标注版本和相关内容，未复制受限引擎源码。
 
@@ -320,6 +377,6 @@ Mount 可能涉及索引读入、验证、锁和内存分配，特别在低速�
 
 公开视频元数据的章节提供了 16:15 Cooking and Chunking Process、50:59 Implementing Code for ChunkDownloader、1:23:40 Runtime ChunkDownloader、1:27:50 Live Debugging 等定位点，建议重点看运行时流程和调试。已读取官方活动公告且核对官方频道标题与章节；YouTube 直接页面访问失败，未完整观看，不能声称核实视频中的逐行实现。未找到专讲 UE5.8 Mount 私有函数体的高度相关官方视频，采用此官方案例与当前 API 互补。
 
----
+**留给下一课的问题**　第二份补丁也能挂上了。两个容器都回答同一个名字时，谁赢？
 
-下一课：**128 · MountPoint、路径映射与 PakOrder**。将用两个包含同一路径的测试容器解释“为什么新 Pak 挂载成功，却仍然读到了旧内容”，继续核对覆盖、路径标准化、同优先级和删除记录边界。
+[十课路线与实验记录](PAK_SERIES.md) · [上一课](126-pak-format-index.md) · [下一课](128-mount-point-path-pak-order.md)
