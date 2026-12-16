@@ -1,26 +1,48 @@
-# 第128课 · MountPoint、路径映射与 PakOrder：为什么新 Pak 挂载后还在读取旧资源？
+# 第 128 课 · MountPoint 与 PakOrder · 两个 Pak 都挂上了，为什么读到的还是旧版？
 
-2026-12-15 · Pak 专项 04/10 · UE5.8 · 80分钟 · 手动加课
+[十课路线与实验记录](PAK_SERIES.md) · [上一课](127-pak-platform-file-mount.md) · [下一课](129-pak-file-read-compression.md)
 
-前置：[125 PlatformFile](125-platform-file.md) · [126 Pak 文件结构与索引](126-pak-format-index.md) · [127 FPakPlatformFile 与 Mount](127-pak-platform-file-mount.md)
+UE 5.8 · Pak 专项 04/10 · 80 分钟 · 初版 2026-12-15 · 2026-12-16 架构推导版
 
-> 核实边界：本文核对 UE5.8 公开 API、类成员、接口语义和可见源码路径。私有函数实现、具体 ReadOrder 算法及同值排序未逐行核实；实验未在 UE 中编译或运行。图、示例路径及实验数字均为原创教学设计。Epic 平台无关补丁指南的 5.8 页面未能读取，采用实际核对的 5.9 页面作补丁设计背景，不将其视作 5.8 私有函数实现的证明。公开社区案例使用的旧版本另行注明。
+> 自建 Android 补丁案例。下文按工程约束推演设计，图示为职责和预期时序。官方资料与核实范围见第十节。未逐行验证项目分支实现，未编译示例或实测设备。各课实验项目相互独立。
 
-## 一、问题不是能不能 Mount，而是究竟会读到谁（8分钟）
+## 一、两个 Pak 都挂上了，为什么读到的还是旧版？（5 分钟）
 
-假设移动端游戏已经安装 Base.pak，后来下载 Update.pak。两者都包含某个逻辑文件 Version.txt，内容分别为 Version=1 与 Version=2。下载校验通过，Mount 也成功了，但游戏仍然显示 1。
+把两个信封放在桌上，一个写 Base，一个写 Update。你知道新版在后者里。运行时收到的却只有 Version.txt 的完整查询路径。它靠什么知道两个条目竞争的是同一个名字？
 
-这是一个很容易误判的现象：增大 PakOrder、重试 Mount、刷新 Asset Registry 都可能不是正确的第一步。工程上必须先明确正在发生的是路径错误、容器选择错误、读取失败，还是已经加载的对象未更新。
+先写下你的预测，再列出一个足以推翻它的观察结果。本课最终需要交出**完整路径、实际来源与正文版本**。
 
-前面三课我们解决了文件系统包装链、单容器索引、容器挂载。现在要把这些连接成完整的文件寻址与覆盖机制。
+## 二、如果由你从零实现（5 分钟）
 
-**核心概念：Mount 解决容器能否参与查询；MountPoint 解决路径映射；PakOrder/ReadOrder 解决候选容器查找优先级。对象生命周期则决定一次读取是否真的发生。**
+先按照下载时间选最新容器。假设两个容器中条目短名相同，分别位于两个完全不同的目录。只看时间会让毫不相关的资源互相覆盖。
 
-为什么要这样设计？如果修改资源必须原地重写基础 Pak，安装器可能需要重建大型容器、管理长时间写入和断电恢复，更新分发也很难只推送变化的数据。用多个容器组成逻辑文件视图，可以保留基础数据，只分发变化的文件，并将覆盖选择集中在文件系统层。这里的历史/工程动机是设计解释，并非 Epic 私有决策记录。
+## 三、让最小方案遇到反例（5 分钟）
 
-代价也很明确：存储会累积多个版本；同名文件有歧义；更新顺序需可重现；逻辑文件存在不代表新对象已加载。要实现可靠回滚还需要版本清单、依赖一致性和资源生命周期处理，而不只是给补丁一个大的数字。
+先把实际挂载根和相对条目组合起来，判断是否匹配请求，再研究候选的有效读取顺序。实现可预先排序再逐个匹配。这里把两个判断拆开，方便你设计互不干扰的实验。
 
-## 二、五种地址不要混在一起（12分钟）
+## 四、UE 把决定权交给谁？（8 分钟）
+
+游戏代码用 /Game 表达包名，普通文本读取使用文件路径。先在纸上画两栏，一栏写包名到内容目录的映射，一栏写容器根与相对名。只有第二栏的最终文件请求发生竞争时，调整容器读取顺序才可能解决这里的文本问题。
+
+## 五、核心类关系（5 分钟）
+
+```mermaid
+flowchart TD
+ A["FPakPlatformFile"] -->|"查询有序容器候选"| B["FPakFile"]
+ C -. "包名映射与文件层分开核对" .-> A
+ C["FPackageName"]
+```
+
+## 六、源码精读（15 分钟）
+
+依次检索 `FPakPlatformFile::FindFileInPakFiles` 与 `FPakFile::GetMountPoint / Find`。在候选循环处写下请求路径、实际根、相对名与有效顺序。先把不同根的干扰排掉，再看命中与删除记录分支。如果把删除标记当成普通缺失继续查旧包，已删除内容可能重新出现。具体停止条件要查对应版本。
+
+在本地源码旁记三行笔记，分别写出输入从哪来、哪条分支改变结果、调用者如何处理失败。下方展开后按需阅读，时间已计入本节。
+
+<details>
+<summary>展开技术详解、源码路径与工程排错</summary>
+
+### 五种地址不要混在一起
 
 以一个虚构的 PakLab128 工程的一张 Cook 后材质资产及普通文本为例。以下路径是 Windows 打包布局示意，不是固定 Android 目录。
 
@@ -72,7 +94,7 @@ flowchart TD
 
 尤其注意：不能因为编辑器中资产显示为 /Game/Art/M_Probe，就把字符串 /Game/ 当作 Pak Mount 的显式 InPath。在多数标准传统 Pak 场景下，应先保留容器原始映射，核对真实运行时查询路径，而不是凭路径看起来类似就替换挂载根。
 
-## 三、从一条查询路径推导覆盖机制（12分钟）
+### 从一条查询路径推导覆盖机制
 
 假设三个容器均已挂载，目标普通文件实际为 ../../../PakLab128/Content/PakLab128/Version.txt。以下 ReadOrder 仅为教学数字，不是默认级别。
 
@@ -115,7 +137,7 @@ flowchart TD
 
 第126课还讲过路径哈希索引与目录裁剪。因此工具列出的文件名数量和实际路径可命中情况不必始终一致；应对目标路径做直接查询，而非单靠枚举结果下结论。
 
-## 四、PakOrder、ReadOrder、文件名及扫描目录（14分钟）
+### PakOrder、ReadOrder、文件名及扫描目录
 
 ### 1. 请求的顺序与实际顺序
 
@@ -149,7 +171,7 @@ FPakPlatformFile 还具有 bLookLooseFirst 及非 Pak 文件访问策略。官�
 
 如果业务需要应用自己的“包内默认值 → 外部授权配置覆盖”规则，应明确两个数据来源、路径优先顺序及权限校验，不依赖未经验证的默认文件系统回退，更不应为此改变正式包的安全策略。
 
-## 五、删除记录与对象生命周期（8分钟）
+### 删除记录与对象生命周期
 
 如果旧文件不再需要，而新补丁中没有它，应该怎样理解？
 
@@ -161,7 +183,65 @@ UE5.8 的 FPakFile::EFindResult 明确提供这三个枚举值。GetPakEntry 的
 
 更重要的边界：若某张贴图已经以 UObject 存在于内存中，安装更高优先级 Pak 并不会自动改写原对象、原有引用、组件状态或 GPU 资源。Asset Registry 更新也不是已经存活对象的强制热替换协议。新文件查询的来源改变、Package 被重新读取、对象的新版本真正被业务使用，需要分别验证。安全卸载和资源释放将在134课展开。
 
-## 六、实践：两个 Pak、同一逻辑路径、三次读取（16分钟）
+### 源码研读和实际工程排障
+
+源码路径相对 Engine/Source：
+
+| 文件 | 查找入口 | 任务 |
+| --- | --- | --- |
+| Runtime/PakFile/Public/IPlatformFilePak.h | FPakMountArgs、FPakListEntry、FPakFile、EFindResult | 看命名空间、顺序与三态返回值 |
+| Runtime/PakFile/Private/IPlatformFilePak.cpp | Mount、GetPakOrderFromPakFilePath、FindFileInPakFiles、GetPakFolders | 观察输入 Order、有效 ReadOrder、排序和覆盖分支 |
+| Runtime/PakFile/Private/PakFile.cpp | Find、GetRelativePathFromMountInline、FindLocationFromIndex | 观察逻辑路径如何变成索引键；实际定义位置以 IDE 查找为准 |
+| Runtime/CoreUObject/Public/Misc/PackageName.h 与 Private/Misc/PackageName.cpp | RegisterMountPoint、TryConvertLongPackageNameToFilename | 验证另一套 Package 根映射 |
+| Runtime/Core/Public/Misc/CoreDelegates.h | MountPak | 核对委托返回类型与绑定链 |
+
+其中 Mount 与 FindFileInPakFiles 的实现路径由官方 API 明确列出，Package 的 RegisterMountPoint 实现路径同样已核实。其它函数实现位置和内部处理分支应在本地版本搜索确定。建议从 GetPakOrderFromPakFilePath、Mount、FindFileInPakFiles 三处断点开始；若 Find 未命中再进入单容器 Find 检查相对路径和三个返回状态。不要使用受限引擎代码贴文作为 UE5.8 权威证据。
+
+### 公开工程案例：Mount 成功却不刷新已加载贴图
+
+Epic Developer Community 论坛 2025-05-14 的一则[开发者报告](https://forums.unrealengine.com/t/how-to-override-and-refresh-loaded-asset-at-runtime-by-mounting-pak-file-manually/2509134)描述 UE4.27.2 的运行时补丁问题：挂载请求成功且设置较高优先级，贴图仍为旧版本；随后开发者报告纠正挂载参数后，新蓝图加载问题得到解决，而已加载资产刷新问题仍需处理。社区回复指出在内存的 Package 与之后发生的文件读取不能混为一谈。此为公开用户报告，不是 Epic 在 UE5.8 上的复现证明；不采用其旧接口或替换全局文件链的示例。
+
+对应本课的 Android 排错原则：
+
+| 观察 | 优先检查 | 不要直接 |
+| --- | --- | --- |
+| 补丁未出现在挂载列表 | 路径、校验、初始化和挂载结果 | 调大优先级 |
+| 补丁挂载但 Find 命中基础容器 | MountPoint、Entry、有效 ReadOrder、删除记录 | 硬改 _P 命名或假定后挂载胜 |
+| Pak 查询命中新包，实读却不是新文本 | loose 策略、活动包装链、读错误及诊断时序 | 断定 Asset Registry 出错 |
+| 普通文件新版本正常，贴图/蓝图仍旧 | Package 名、Cook 版本、依赖、已加载对象、关联 IoStore | 无限扫描 Asset Registry |
+| 新版本重启后正常 | 重点确认运行时旧对象/缓存及初始化顺序 | 随意 GC、卸载或释放正在使用的资源 |
+
+性能角度：挂载多个大量重叠的 Pak 可能增加索引内存和查询工作。不能单凭容器数量认定瓶颈。用一致场景比较启动挂载耗时、后续查找耗时、实际文件首读耗时及内存。先定位路径查询，再优化资源解压或加载。压缩与文件读取机制属于下一课。
+
+</details>
+
+## 七、把一次请求按时间展开（5 分钟）
+
+```mermaid
+sequenceDiagram
+    participant A as 业务
+    participant B as Pak 层
+    participant C as 候选容器
+    A->>B: 重新打开 Version.txt
+    B->>C: 按有效顺序检查路径和记录
+    C-->>B: 命中、删除或缺失
+    B-->>A: 返回所选来源或未命中
+```
+
+图只展开候选检查，命中前可能查询多个容器。
+
+## 八、工程实验（22 分钟）
+
+测试对象为两个容器的 Version.txt，分别写 1 和 2。
+
+| 轮次 | 操作 |
+| --- | --- |
+| A | 固定挂载先后与逻辑路径，令 Base 的有效读取顺序更高 |
+| B | 重启后只交换两者的优先级，确认实际有效顺序确实交换 |
+
+**如何判读**　若读取来源和正文一起翻转，支持顺序解释。若来源不变，先比完整路径和实际顺序。若已读到 2 但界面显示 1，沿配置缓存、对象引用和 UI 刷新继续查。
+
+### 实践：两个 Pak、同一逻辑路径、三次读取
 
 目标：只改变有效查找顺序和路径映射，不混入资产 Cook 兼容性或对象缓存。以下均为授权空白项目 PakLab128 的原创实验。使用传统 Pak 的 Development 包，关闭实验项目的 IoStore；源文件不放入游戏 Content，两个测试容器放在不被启动自动挂载的可读目录，并遵守实验项目实际签名/加密策略。不改变任何正式项目安全配置。
 
@@ -259,37 +339,16 @@ void RunPakLab128(const FString& BasePath,
 
 实验验收不只看 Version=2：同时保存请求路径、容器 MountPoint、命中容器名、传入 Order、断点观察有效 ReadOrder 和实际文本。只有这些证据合起来，才有把握解释结果。
 
-## 七、源码研读和实际工程排障（7分钟）
+## 九、换一个条件再想一次（6 分钟）
 
-源码路径相对 Engine/Source：
+**把 Update 挂到另一个根，再给它更高的优先级，原请求会改变吗？**
 
-| 文件 | 查找入口 | 任务 |
-| --- | --- | --- |
-| Runtime/PakFile/Public/IPlatformFilePak.h | FPakMountArgs、FPakListEntry、FPakFile、EFindResult | 看命名空间、顺序与三态返回值 |
-| Runtime/PakFile/Private/IPlatformFilePak.cpp | Mount、GetPakOrderFromPakFilePath、FindFileInPakFiles、GetPakFolders | 观察输入 Order、有效 ReadOrder、排序和覆盖分支 |
-| Runtime/PakFile/Private/PakFile.cpp | Find、GetRelativePathFromMountInline、FindLocationFromIndex | 观察逻辑路径如何变成索引键；实际定义位置以 IDE 查找为准 |
-| Runtime/CoreUObject/Public/Misc/PackageName.h 与 Private/Misc/PackageName.cpp | RegisterMountPoint、TryConvertLongPackageNameToFilename | 验证另一套 Package 根映射 |
-| Runtime/Core/Public/Misc/CoreDelegates.h | MountPak | 核对委托返回类型与绑定链 |
+<details>
+<summary>先写下判断，再展开参考答案</summary>
 
-其中 Mount 与 FindFileInPakFiles 的实现路径由官方 API 明确列出，Package 的 RegisterMountPoint 实现路径同样已核实。其它函数实现位置和内部处理分支应在本地版本搜索确定。建议从 GetPakOrderFromPakFilePath、Mount、FindFileInPakFiles 三处断点开始；若 Find 未命中再进入单容器 Find 检查相对路径和三个返回状态。不要使用受限引擎代码贴文作为 UE5.8 权威证据。
+若最终逻辑路径已不匹配，单靠调整顺序无法让它竞争该请求。普通文件根和 /Game 包名映射要分别核对。
 
-### 公开工程案例：Mount 成功却不刷新已加载贴图
-
-Epic Developer Community 论坛 2025-05-14 的一则[开发者报告](https://forums.unrealengine.com/t/how-to-override-and-refresh-loaded-asset-at-runtime-by-mounting-pak-file-manually/2509134)描述 UE4.27.2 的运行时补丁问题：挂载请求成功且设置较高优先级，贴图仍为旧版本；随后开发者报告纠正挂载参数后，新蓝图加载问题得到解决，而已加载资产刷新问题仍需处理。社区回复指出在内存的 Package 与之后发生的文件读取不能混为一谈。此为公开用户报告，不是 Epic 在 UE5.8 上的复现证明；不采用其旧接口或替换全局文件链的示例。
-
-对应本课的 Android 排错原则：
-
-| 观察 | 优先检查 | 不要直接 |
-| --- | --- | --- |
-| 补丁未出现在挂载列表 | 路径、校验、初始化和挂载结果 | 调大优先级 |
-| 补丁挂载但 Find 命中基础容器 | MountPoint、Entry、有效 ReadOrder、删除记录 | 硬改 _P 命名或假定后挂载胜 |
-| Pak 查询命中新包，实读却不是新文本 | loose 策略、活动包装链、读错误及诊断时序 | 断定 Asset Registry 出错 |
-| 普通文件新版本正常，贴图/蓝图仍旧 | Package 名、Cook 版本、依赖、已加载对象、关联 IoStore | 无限扫描 Asset Registry |
-| 新版本重启后正常 | 重点确认运行时旧对象/缓存及初始化顺序 | 随意 GC、卸载或释放正在使用的资源 |
-
-性能角度：挂载多个大量重叠的 Pak 可能增加索引内存和查询工作。不能单凭容器数量认定瓶颈。用一致场景比较启动挂载耗时、后续查找耗时、实际文件首读耗时及内存。先定位路径查询，再优化资源解压或加载。压缩与文件读取机制属于下一课。
-
-## 八、复盘（3分钟）
+</details>
 
 1. PakFilename、Pak MountPoint、相对 Entry、Package 名和 Object Path 有什么不同？
 2. 高优先级 Pak 的路径不匹配时，为什么仍然访问低优先级内容？
@@ -300,7 +359,7 @@ Epic Developer Community 论坛 2025-05-14 的一则[开发者报告](https://fo
 
 验收目标：完成两 Pak 的受控实验，在 Rider 中观察至少一次实际有效 ReadOrder 和目标路径的命中容器。未收到用户实践结果时进度仍为未确认。
 
-## 九、官方学习资料（2026-12-15 核对）
+## 十、延伸阅读（4 分钟）
 
 - [FPakPlatformFile — UE5.8](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakPlatformFile?application_version=5.8)：GetPakFolders、GetPakOrderFromPakFilePath、ConvertToPakRelativePath、loose 文件安全策略等；部分独立函数页无法打开，使用已读类 API。
 - [FPakPlatformFile::Mount — UE5.8](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakPlatformFile/Mount?application_version=5.8)：参数与使用委托的建议。
@@ -326,6 +385,6 @@ Epic Developer Community 论坛 2025-05-14 的一则[开发者报告](https://fo
 
 没有找到可核实的专讲 UE5.8 MountPoint/PakOrder 私有实现的 Epic 官方视频，因此沿用与运行时容器挂载和调试直接相关的 Inside Unreal 视频，具体 API 以本课5.8文档为准。官方频道、日期、章节及活动归档已核对；YouTube 直接播放/页面读取失败，未完整观看，视频处于 UE4 时代，精确小版本未核实。
 
----
+**留给下一课的问题**　读到了新版。现在解释为什么只读 4 KiB 也会卡。
 
-下一课：**129 · 文件读取、压缩与解压**。在解决“从哪个 Pak 读哪个 Entry”之后，我们进入逻辑偏移 → 压缩块 → 底层 I/O → 解压 → 缓存的调用链，并用 Android 读取放大解释为什么体积更小不保证加载更快。
+[十课路线与实验记录](PAK_SERIES.md) · [上一课](127-pak-platform-file-mount.md) · [下一课](129-pak-file-read-compression.md)
