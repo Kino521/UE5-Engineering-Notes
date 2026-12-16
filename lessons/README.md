@@ -36,6 +36,7 @@
 | 126 | [Pak 文件结构与索引](packaging/126-pak-format-index.md) | 已发布 · 2026-12-15 |
 | 127 | [FPakPlatformFile 与 Mount：为什么 Pak 下载成功却仍然读不到资源？](packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15（手动加课） |
 | 128 | [MountPoint、路径映射与 PakOrder：为什么新 Pak 挂载后还在读取旧资源？](packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15（手动加课） |
+| 129 | [文件读取、压缩与解压：为什么读取 4 KiB 可能需要解压整个块？](packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 |
 
 ## 关卡专题
 

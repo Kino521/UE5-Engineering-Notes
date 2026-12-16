@@ -24,6 +24,7 @@
 | Pak 专项 | 126 | [Pak 文件结构与索引](lessons/packaging/126-pak-format-index.md) | 已发布 · 2026-12-15 |
 | Pak 专项 | 127 | [FPakPlatformFile 与 Mount：为什么 Pak 下载成功却仍然读不到资源？](lessons/packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15（手动加课） |
 | Pak 专项 | 128 | [MountPoint、路径映射与 PakOrder：为什么新 Pak 挂载后还在读取旧资源？](lessons/packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15（手动加课） |
+| Pak 专项 | 129 | [文件读取、压缩与解压：为什么读取 4 KiB 可能需要解压整个块？](lessons/packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 |
 | 关卡专题 | W01 | [UWorld、ULevel 与关卡加载架构：为什么打开地图不等于游戏已经开始？](lessons/world/001-world-level-loading-architecture.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W02 | [OpenLevel 与 LoadMap：为什么切关要重建游戏世界？](lessons/world/002-openlevel-loadmap-lifecycle.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W03 | [Seamless Travel：多人切关如何保留连接与状态？](lessons/world/003-seamless-travel-network-lifecycle.md) | 已发布 · 2026-12-15 |

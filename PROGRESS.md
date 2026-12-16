@@ -1,6 +1,6 @@
 # 学习进度与知识体系
 
-更新：2026-12-15。课程发布不等于学习完成或掌握；未收到用户验收结果的课程统一标记「未确认」。
+更新：2026-12-16。课程发布不等于学习完成或掌握；未收到用户验收结果的课程统一标记「未确认」。
 
 | 模块 | 已归档课程 | 知识点 | 学习完成 |
 | --- | --- | --- | --- |
@@ -12,6 +12,7 @@
 | Pak 专项 | [126](lessons/packaging/126-pak-format-index.md) | FPakInfo、FPakEntry、路径索引、压缩块、目录裁剪 | 未确认 |
 | Pak 专项 | [127](lessons/packaging/127-pak-platform-file-mount.md) | FPakPlatformFile、MountPak 委托、挂载生命周期、查找与实读验证 | 未确认 |
 | Pak 专项 | [128](lessons/packaging/128-mount-point-path-pak-order.md) | MountPoint、Package 根映射、PakOrder/ReadOrder、覆盖与删除记录 | 未确认 |
+| Pak 专项 | [129](lessons/packaging/129-pak-file-read-compression.md) | 逻辑读取、压缩块映射、ReaderPolicy、同步/异步、Oodle、编辑器 A/B 与 Android 性能 | 未确认 |
 | 关卡专题 | [W01](lessons/world/001-world-level-loading-architecture.md) | UWorld、ULevel、FWorldContext、地图加载与流送状态边界 | 未确认 |
 | 关卡专题 | [W02](lessons/world/002-openlevel-loadmap-lifecycle.md) | Travel 请求、World 清理、LoadMap、Actor 与 Gameplay Framework 初始化、加载屏 | 未确认 |
 | 关卡专题 | [W03](lessons/world/003-seamless-travel-network-lifecycle.md) | ServerTravel、TransitionMap、FSeamlessTravelHandler、Actor 保留约束、玩家重新初始化 | 未确认 |
@@ -19,7 +20,7 @@
 | 关卡专题 | [W05](lessons/world/005-world-partition-runtime-streaming.md) | OFPA、Actor Descriptor、Runtime Hash/Cell、Streaming Source、Runtime Data Layer、HLOD | 未确认 |
 | 关卡专题 | [W06](lessons/world/006-map-cook-pak-iostore-android.md) | Cook 地图及依赖、Pak/IoStore 包访问边界、Mount 与 Package 可用性、Android 真机诊断 | 未确认 |
 
-当前已发布进阶最新课号：128。下一课计划：129，文件读取、压缩与解压。渲染专题暂缓。
+当前已发布进阶最新课号：129。下一课计划：130，AES 加密与 Pak 签名。渲染专题暂缓。
 
 独立关卡专题：W01–W06 六课讲义均已发布，均附 UE 编辑器操作路径与验证练习；用户实际完成及掌握尚未确认。建议按 W01 → W06 依次完成实验，后续回到 Pak 专项主线，不占用进阶主线课号。
 
