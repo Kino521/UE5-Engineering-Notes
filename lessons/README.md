@@ -31,13 +31,15 @@
 
 ## Pak 专项
 
+[十课路线与实验记录](packaging/PAK_SERIES.md)
+
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
-| 125 | [PlatformFile 文件系统架构](packaging/125-platform-file.md) | 已发布 · 2026-12-14（预习版） |
-| 126 | [Pak 文件结构与索引](packaging/126-pak-format-index.md) | 已发布 · 2026-12-15 |
-| 127 | [FPakPlatformFile 与 Mount：为什么 Pak 下载成功却仍然读不到资源？](packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15（手动加课） |
-| 128 | [MountPoint、路径映射与 PakOrder：为什么新 Pak 挂载后还在读取旧资源？](packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15（手动加课） |
-| 129 | [文件读取、压缩与解压：为什么读取 4 KiB 可能需要解压整个块？](packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 |
+| 125 | [PlatformFile · 同一份配置，为什么换个读取入口就找不到了？](packaging/125-platform-file.md) | 已发布 · 2026-12-14 · 架构推导版 |
+| 126 | [Pak 文件结构与索引 · 容器有几 GiB，怎样只找出一条配置？](packaging/126-pak-format-index.md) | 已发布 · 2026-12-15 · 架构推导版 |
+| 127 | [FPakPlatformFile 与 Mount · 下载完成后，谁让文件进入运行时查找范围？](packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15 · 架构推导版 |
+| 128 | [MountPoint 与 PakOrder · 两个 Pak 都挂上了，为什么读到的还是旧版？](packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15 · 架构推导版 |
+| 129 | [读取、压缩与解压 · 同样读 4 KiB，为什么偏移一变就多解一块？](packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 · 架构推导版 |
 
 ## 关卡专题
 
