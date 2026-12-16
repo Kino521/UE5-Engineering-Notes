@@ -20,6 +20,8 @@
 | 关卡专题 | [W05](lessons/world/005-world-partition-runtime-streaming.md) | OFPA、Actor Descriptor、Runtime Hash/Cell、Streaming Source、Runtime Data Layer、HLOD | 未确认 |
 | 关卡专题 | [W06](lessons/world/006-map-cook-pak-iostore-android.md) | Cook 地图及依赖、Pak/IoStore 包访问边界、Mount 与 Package 可用性、Android 真机诊断 | 未确认 |
 
+[Pak 专项十课路线](lessons/packaging/PAK_SERIES.md) · 125–129 已按架构推导版重编，130–134 为课程设计，实际发布与学习验收分别记录。
+
 当前已发布进阶最新课号：129。下一课计划：130，AES 加密与 Pak 签名。渲染专题暂缓。
 
 独立关卡专题：W01–W06 六课讲义均已发布，均附 UE 编辑器操作路径与验证练习；用户实际完成及掌握尚未确认。建议按 W01 → W06 依次完成实验，后续回到 Pak 专项主线，不占用进阶主线课号。
