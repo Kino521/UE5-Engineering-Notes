@@ -1,0 +1,56 @@
+; SPIR-V
+; Version: 1.0
+; Generator: Google Shaderc over Glslang; 11
+; Bound: 83
+; Schema: 0
+               OpCapability Shader
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %4 "main" %53 %56
+               OpExecutionMode %4 OriginUpperLeft
+               OpDecorate %18 Binding 0
+               OpDecorate %18 DescriptorSet 0
+               OpDecorate %22 Binding 1
+               OpDecorate %22 DescriptorSet 0
+               OpDecorate %53 Location 0
+               OpDecorate %56 Location 0
+       %void = OpTypeVoid
+          %3 = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %v2float = OpTypeVector %float 2
+    %v4float = OpTypeVector %float 4
+         %16 = OpTypeImage %float 2D 0 0 0 1 Unknown
+%_ptr_UniformConstant_16 = OpTypePointer UniformConstant %16
+         %18 = OpVariable %_ptr_UniformConstant_16 UniformConstant
+         %20 = OpTypeSampler
+%_ptr_UniformConstant_20 = OpTypePointer UniformConstant %20
+         %22 = OpVariable %_ptr_UniformConstant_20 UniformConstant
+         %24 = OpTypeSampledImage %16
+    %v3float = OpTypeVector %float 3
+%float_0_610000014 = OpConstant %float 0.610000014
+%float_0_00600000005 = OpConstant %float 0.00600000005
+%float_0_0109999999 = OpConstant %float 0.0109999999
+         %38 = OpConstantComposite %v3float %float_0_610000014 %float_0_00600000005 %float_0_0109999999
+    %float_1 = OpConstant %float 1
+%_ptr_Input_v2float = OpTypePointer Input %v2float
+         %53 = OpVariable %_ptr_Input_v2float Input
+%_ptr_Output_v4float = OpTypePointer Output %v4float
+         %56 = OpVariable %_ptr_Output_v4float Output
+          %4 = OpFunction %void None %3
+          %5 = OpLabel
+         %54 = OpLoad %v2float %53
+         %67 = OpLoad %16 %18
+         %68 = OpLoad %20 %22
+         %69 = OpSampledImage %24 %67 %68
+         %71 = OpImageSampleImplicitLod %v4float %69 %54
+         %73 = OpCompositeExtract %float %71 3
+         %75 = OpVectorShuffle %v3float %71 %71 0 1 2
+         %77 = OpCompositeConstruct %v3float %73 %73 %73
+         %78 = OpExtInst %v3float %1 FMix %38 %75 %77
+         %79 = OpCompositeExtract %float %78 0
+         %80 = OpCompositeExtract %float %78 1
+         %81 = OpCompositeExtract %float %78 2
+         %82 = OpCompositeConstruct %v4float %79 %80 %81 %float_1
+               OpStore %56 %82
+               OpReturn
+               OpFunctionEnd

@@ -22,6 +22,8 @@
 
 [Pak 专项十课路线](lessons/packaging/PAK_SERIES.md) · 125–129 已按连续案例重写，130–134 为课程设计，实际发布与学习验收分别记录。
 
+[材质第一课 · 追踪一个像素](lessons/materials/trace-a-pixel/README.md) 已发布（2026-12-16）。先修实验涵盖 UV 采样、线性混合、延迟光照和着色器编译，学习状态未确认，不占主线课号。
+
 [材质加课 EX01 · 我只改了左边的颜色，为什么右边也变了？](lessons/materials/EX01-two-cubes-one-material.md) 已发布，学习状态未确认，不占用主线课号。
 
 当前已发布进阶最新课号：129。下一课计划：130，AES 加密与 Pak 签名。Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座材质展厅](lessons/materials/MATERIAL_SERIES.md)，预计主线 135–146，M01–M12 目前仅有课表，学习状态未确认。其余渲染专题暂缓。
