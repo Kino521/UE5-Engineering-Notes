@@ -1,46 +1,86 @@
-# 第 126 课 · Pak 文件结构与索引 · 容器有几 GiB，怎样只找出一条配置？
+# 第 126 课 · 30 万个文件，怎么找到那 9 个字节？
 
 [十课路线与实验记录](PAK_SERIES.md) · [上一课](125-platform-file.md) · [下一课](127-pak-platform-file-mount.md)
 
-UE 5.8 · Pak 专项 02/10 · 80 分钟 · 初版 2026-12-15 · 2026-12-16 架构推导版
+UE 5.8 · Pak 连载 2/10 · 含实验约 80 分钟
 
-> 自建 Android 补丁案例。下文按工程约束推演设计，图示为职责和预期时序。官方资料与核实范围见第十节。未逐行验证项目分支实现，未编译示例或实测设备。各课实验项目相互独立。
+上节课你给手机发了 Game.pak，忘了发那张写着“Version.txt，从 6 开始，读 9 个字节”的纸。
 
-## 一、容器有几 GiB，怎样只找出一条配置？（5 分钟）
+现在给你一次重新制包的机会。你会把表放在文件头，还是文件尾？
 
-先把手机放到一边。给你一个补丁文件和一个逻辑名字，要求找到其中 4 KiB。你有一次机会决定打包时多写哪些信息，才能省掉每次启动时的全包扫描。
+## 我先投文件头一票
 
-先写下你的预测，再列出一个足以推翻它的观察结果。本课最终需要交出**索引位置、条目定位标识、逻辑长度**。
+打开就能读，多方便。我们先给索引留 4 KiB，再依次写入图片、配置和声音。小样运行得很好。
 
-## 二、如果由你从零实现（5 分钟）
+第二天美术资源齐了。假设 30 万条记录平均占 80 字节，光这张表就要 2400 万字节。头部留小了，正文要挪位置。留大了，空隙又浪费空间。
 
-把每个文件写成长度、名字、正文，依次拼接。读第一份很快，找最后一份却要跨过前面所有记录。于是另写一张名字到位置的表。现在表本身也变长了，读者去哪儿找表？
+这个设计还能救。可以先扫描一遍输入，提前算大小。也可以在头部只留一个固定长度的位置，最后回去填索引地址。两种方法都可行。
 
-## 三、让最小方案遇到反例（5 分钟）
+但要是我告诉你，写入过程中才确定压缩后的长度，而且你想一路往后写呢？
 
-让写入端顺序输出数据，最后再写索引与可定位索引的尾部信息。读者先按格式版本解释尾部，再读需要的索引。这样把重复扫描成本移到制包和初始化阶段，代价是索引存储、加载和内存开销。
+## 把最后才知道的事，写在最后
 
-## 四、UE 把决定权交给谁？（8 分钟）
+```text
+用来推演的玩具格式，偏移从 0 开始
 
-把打包工具和运行时想成两个隔了几个月才见面的程序。两边只共享格式约定。FPakInfo 让读者找到索引，FPakFile 解释索引，FPakEntry 提供某条记录的读取信息。格式版本决定哪些字段有效，不能按本机结构体大小直接切文件。
-
-## 五、核心类关系（5 分钟）
-
-```mermaid
-flowchart TD
- A["FPakFile"] -->|"持有格式信息"| B["FPakInfo"]
- A -->|"从索引定位后得到条目"| C
- C["FPakEntry"]
+[ABCDEFVersion=1BEEP][名字、偏移、长度……][表长，4 字节]
+ 0     6        15  19                     ↑ 从结尾倒退 4 字节
 ```
 
-## 六、源码精读（15 分钟）
+这里有个小小的设计技巧。表可以一直长，只要读者知道如何找到末尾那段信息。下面的 Python 可以直接运行，最后四字节只属于我们的练习格式。
 
-依次检索 `FPakInfo::IndexOffset / IndexSize` 与 `FPakFile::Find / GetPakEntry`。先问 IndexOffset 的坐标原点。它指向容器里的索引。索引查到的 FPakEntryLocation 则供条目解析使用。把它直接传给物理 Seek，会把两种位置混为一谈。再检查 Entry 的 Offset、头部和压缩信息，避免把条目起点直接当正文起点。
+```python
+import json
 
-在本地源码旁记三行笔记，分别写出输入从哪来、哪条分支改变结果、调用者如何处理失败。下方展开后按需阅读，时间已计入本节。
+body = b"ABCDEFVersion=1BEEP"
+table = {"Hero.bin": [0, 6], "Version.txt": [6, 9], "Login.bin": [15, 4]}
+index = json.dumps(table, separators=(",", ":")).encode("ascii")
+pak = body + index + len(index).to_bytes(4, "little")
+
+# 模拟另一个进程。以下只使用收到的 pak。
+size = int.from_bytes(pak[-4:], "little")
+start = len(pak) - 4 - size
+entries = json.loads(pak[start:-4])
+offset, count = entries["Version.txt"]
+assert start == 19
+assert pak[offset:offset+count] == b"Version=1"
+print(start, offset, count, pak[offset:offset+count])
+```
+
+现在做个小改动。只把表里的 Version.txt 改成 Channel.txt，查找时仍用旧名。你会得到 KeyError。原来的 9 个字节一个都没动。
+
+这就解释了一个常见争论。有人在包里搜到了某段文本，另一个人说运行时找不到文件。两个人的观察完全可以同时成立。
+
+## 翻开 UE 源码，找三个完全不同的位置
+
+在 `IPlatformFilePak.h` 搜 `FPakInfo::IndexOffset`。它回答索引在容器里的什么地方。再到 `FPakFile::Find` 看名字怎样得到查找结果。若走的是索引定位路径，请在 `GetPakEntry` 附近停下来。
+
+**手里已经有一个 Location 了，为什么还要取 Entry？**
+
+因为这个定位值可能描述条目元数据保存在哪里。运行时还需要恢复条目，才能解释文件数据的位置、长度和压缩信息。拿索引内部定位值直接去磁盘 Seek，相当于把通讯录的行号当电话号码拨出去。
+
+```mermaid
+flowchart LR
+ A["尾部格式信息"] --> B["找到索引"]
+ B --> C["按相对路径查询"]
+ C --> D["定位并恢复条目"]
+ D --> E["按条目解释文件数据"]
+```
+
+练习里把整张 JSON 表一次性解码了。30 万个名字全展开，会占多少内存？如果游戏早就知道自己想打开哪个名字，又有多少时候需要列出整个目录？带着这两个问题去看 PathHashIndex 和目录索引裁剪，你就能理解按名查找和枚举为什么要分别测试。
+
+把下方 UnrealPak 实验跑完后，留下一个包。现在让游戏先启动，再把这个包复制到一个不会自动扫描的目录。**磁盘上多出了一张新表，正在运行的游戏怎么知道？**
+
+---
+
+## 上机做一遍
+
+用 UnrealPak 和自己的小索引对照。先用 20 分钟读故事，20 分钟跟源码，35 分钟实验，最后 5 分钟复述判断依据。
+
+> 故事与数字用于教学推演，玩具容器只演示原理。下列实验沿用独立 UE 工程和各自的文件名，未在 UE 或 Android 真机上运行。图示表达职责与预期路径，项目分支的实际调用栈需本地核对。
 
 <details>
-<summary>展开技术详解、源码路径与工程排错</summary>
+<summary>展开源码导航、调用图与排错细节</summary>
 
 ### 三个层次
 
@@ -118,10 +158,6 @@ UE5.8 官方构造函数及 LoadIndexInternal 页面明确标注实现位于 Pak
 
 若项目开启 IoStore，Package 数据可能位于 .utoc/.ucas，由 IoDispatcher 访问；此处讲的传统 Pak Entry 查找不代表全部 Package 加载路径，也不能因同时存在 .pak 就判定所有资产都在其中。
 
-</details>
-
-## 七、把一次请求按时间展开（5 分钟）
-
 ```mermaid
 sequenceDiagram
     participant A as 读取端
@@ -135,7 +171,10 @@ sequenceDiagram
 
 初次加载索引和后续查询分开计时，顺序图将二者放在一次观察窗口内。
 
-## 八、工程实验（22 分钟）
+</details>
+
+<details>
+<summary>展开实验步骤、命令和代码</summary>
 
 测试对象为同一测试 Pak 中的 A.txt。
 
@@ -146,7 +185,6 @@ sequenceDiagram
 
 **如何判读**　正确名能命中且错误名未命中，证明查找能区分两者。要验证索引成本，另测初始化和重复查询，不能拿一次 -List 的耗时当单文件定位耗时。
 
-### 最小实验
 
 ### 实验 A：用同版本 UnrealPak 制造授权测试容器
 
@@ -200,27 +238,10 @@ void RunPakIndexModel()
 
 预期 Id=1 Offset=100 Size=200。Id=1 并不是 Offset=1。代码未经 UE5.8 编译执行。
 
-## 九、换一个条件再想一次（6 分钟）
-
-**目录枚举没看到某个名字，是否足以判定它不存在？**
-
-<details>
-<summary>先写下判断，再展开参考答案</summary>
-
-检查目录索引是否被裁剪，再按已知准确路径直接查找。枚举和按名查询可能使用不同表示。
-
 </details>
 
-1. 为什么容器尾部保存索引定位信息？
-2. 为什么不能把 sizeof(FPakEntry) 当作磁盘记录长度？
-3. EntryLocation 和 Offset 的区别？
-4. 60 KiB 开始读取8 KiB，为何跨两个64 KiB块？
-5. 为什么目录枚举可能比按路径查找更不完整？
-6. 文件存在、索引有效、签名可信、资源加载成功，分别属于什么验证阶段？
-
-通过标准：能解释上述问题，并提供本地实验的命令、日志与至少一条实际路径查询结果；课程发布不代表已完成。
-
-## 十、延伸阅读（4 分钟）
+<details>
+<summary>展开 Epic 官方资料与版本说明</summary>
 
 - [FPakInfo，UE5.8](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakInfo?application_version=5.8)
 - [FPakEntry，UE5.8](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakEntry?application_version=5.8)
@@ -233,6 +254,6 @@ void RunPakIndexModel()
 
 上述资料的 API 内容已读取；WritePakFooter 独立页面访问失败，使用已核实的模块索引代替。没有找到经过核实的直接讲解 UE5.8 Pak 二进制格式的 Epic 官方专项视频。不声称已访问 Epic 私有源码或完成实机测试。
 
-**留给下一课的问题**　工具读懂了容器，运行中的游戏怎样才能把它列入候选？
+</details>
 
 [十课路线与实验记录](PAK_SERIES.md) · [上一课](125-platform-file.md) · [下一课](127-pak-platform-file-mount.md)
