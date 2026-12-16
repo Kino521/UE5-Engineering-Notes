@@ -8,6 +8,8 @@
 
 [Pak 专项十课路线与实验记录](lessons/packaging/PAK_SERIES.md)
 
+Pak 第 134 课后接续[材质专项 M01–M12 · 从一枚徽章追到屏幕上的像素](lessons/materials/MATERIAL_SERIES.md)（课程计划）。
+
 | 模块 | 课次 | 主题 | 状态 |
 | --- | --- | --- | --- |
 | 基础架构 | 1 | [Actor 和 Component 到底是什么](lessons/foundations/001-actor-and-component.md) | 已补录 · 2026-12-08 |
