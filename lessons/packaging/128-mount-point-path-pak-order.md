@@ -1,46 +1,75 @@
-# 第 128 课 · MountPoint 与 PakOrder · 两个 Pak 都挂上了，为什么读到的还是旧版？
+# 第 128 课 · 两个 Version.txt，谁说了算？
 
 [十课路线与实验记录](PAK_SERIES.md) · [上一课](127-pak-platform-file-mount.md) · [下一课](129-pak-file-read-compression.md)
 
-UE 5.8 · Pak 专项 04/10 · 80 分钟 · 初版 2026-12-15 · 2026-12-16 架构推导版
+UE 5.8 · Pak 连载 4/10 · 含实验约 80 分钟
 
-> 自建 Android 补丁案例。下文按工程约束推演设计，图示为职责和预期时序。官方资料与核实范围见第十节。未逐行验证项目分支实现，未编译示例或实测设备。各课实验项目相互独立。
+今天你拿到两条消息。打包同事说新版里写的是 Version=2。测试同事把手机递过来，登录界面清清楚楚显示着 1。
 
-## 一、两个 Pak 都挂上了，为什么读到的还是旧版？（5 分钟）
+你打开日志，两个 Pak 都挂载成功。有人说“把补丁优先级再加个零”。先别改。请你当一次文件系统，亲手选一遍。
 
-把两个信封放在桌上，一个写 Base，一个写 Update。你知道新版在后者里。运行时收到的却只有 Version.txt 的完整查询路径。它靠什么知道两个条目竞争的是同一个名字？
+## 第一轮，你选谁？
 
-先写下你的预测，再列出一个足以推翻它的观察结果。本课最终需要交出**完整路径、实际来源与正文版本**。
+登录界面查的是 `Content/UI/Version.txt`。为了看清目录，下面省略两边相同的项目前缀。教学数字越大表示有效读取优先级越高。
 
-## 二、如果由你从零实现（5 分钟）
+| 容器 | 实际挂载根 | 条目相对名 | 有效优先级 | 正文 |
+| --- | --- | --- | ---: | --- |
+| Base | Content/ | UI/Version.txt | 10 | Version=1 |
+| Update | Content/UI/ | UI/Version.txt | 100 | Version=2 |
 
-先按照下载时间选最新容器。假设两个容器中条目短名相同，分别位于两个完全不同的目录。只看时间会让毫不相关的资源互相覆盖。
+<details>
+<summary>选好了再看结果</summary>
 
-## 三、让最小方案遇到反例（5 分钟）
+胜出的是 Base。把 Update 的两段拼起来，得到 `Content/UI/UI/Version.txt`。多出来的 UI 让它落到了另一个地址。优先级加到一百万，仍然回答不了原来的请求。
 
-先把实际挂载根和相对条目组合起来，判断是否匹配请求，再研究候选的有效读取顺序。实现可预先排序再逐个匹配。这里把两个判断拆开，方便你设计互不干扰的实验。
+</details>
 
-## 四、UE 把决定权交给谁？（8 分钟）
+## 第二轮，修好路径以后，屏幕上还是 1
 
-游戏代码用 /Game 表达包名，普通文本读取使用文件路径。先在纸上画两栏，一栏写包名到内容目录的映射，一栏写容器根与相对名。只有第二栏的最终文件请求发生竞争时，调整容器读取顺序才可能解决这里的文本问题。
+这次把 Update 的相对名改成 Version.txt。重新打开同一路径，读到的正文是 Version=2。你把手机转回来，屏幕上还是 1。
 
-## 五、核心类关系（5 分钟）
+先猜下面这三行分别会留下什么值。这里用伪代码省略你的工程接口。
+
+```cpp
+LabelText = ReadVersion();     // 登录页创建时保存字符串
+ActivatePatch();               // 新容器现在可以参与查找
+Log(ReadVersion());            // 再打开一次，打印 2
+```
+
+谁负责给 LabelText 第二次赋值？
+
+现在你知道为什么每次碰到“补丁没有生效”，我都想让你先打印一次**重新打开后的正文**。短短一行，就能决定接下来该跟文件系统，还是跟界面更新。
 
 ```mermaid
 flowchart TD
- A["FPakPlatformFile"] -->|"查询有序容器候选"| B["FPakFile"]
- C -. "包名映射与文件层分开核对" .-> A
- C["FPackageName"]
+ A["同一路径重新打开"] --> B{"实际读到什么？"}
+ B -->|旧值| C["记录命中来源、完整路径、有效读取顺序"]
+ B -->|新值| D["追踪保存旧值的对象与下一次赋值"]
+ B -->|失败| E["查候选列表、路径和删除记录"]
 ```
 
-## 六、源码精读（15 分钟）
+## 到源码里验证自己的选择
 
-依次检索 `FPakPlatformFile::FindFileInPakFiles` 与 `FPakFile::GetMountPoint / Find`。在候选循环处写下请求路径、实际根、相对名与有效顺序。先把不同根的干扰排掉，再看命中与删除记录分支。如果把删除标记当成普通缺失继续查旧包，已删除内容可能重新出现。具体停止条件要查对应版本。
+在 `FPakPlatformFile::FindFileInPakFiles` 的候选查询处，选中你自己的请求。每看一轮，只写下容器、实际根、送进 Find 的名字和结果。把调用方给的 PakOrder 单独记在旁边，再检查运行时的 ReadOrder。自动扫描、文件名规则和手动挂载参数需要分开看。
 
-在本地源码旁记三行笔记，分别写出输入从哪来、哪条分支改变结果、调用者如何处理失败。下方展开后按需阅读，时间已计入本节。
+这里还有个值得你停一下的分支。假设新补丁的任务是删掉一份旧配置。制包时只把它从新包里去掉，旧包还在。查找程序遇到“没有”，继续往下找，会发生什么？
+
+旧配置又回来了。于是系统需要区分“我没有提供它”和“这个版本明确要求删除它”。找到 `FoundDeleted` 附近的处理，观察哪些候选还可以继续查。具体停止条件留给对应版本的实现来回答。
+
+下方实验先让两个包的完整路径一致，只交换有效顺序。然后恢复原顺序，单独制造一次错根。不要一轮同时改两处，否则复现成功也很难说清是哪处起了作用。
+
+**终于，手机显示 2 了。** 可测试同事又补了一句，“现在第一次进地图会顿一下。我们明明把包压得更小了啊？”
+
+---
+
+## 上机做一遍
+
+让两个包轮流胜出。先用 20 分钟读故事，20 分钟跟源码，35 分钟实验，最后 5 分钟复述判断依据。
+
+> 故事与数字用于教学推演，玩具容器只演示原理。下列实验沿用独立 UE 工程和各自的文件名，未在 UE 或 Android 真机上运行。图示表达职责与预期路径，项目分支的实际调用栈需本地核对。
 
 <details>
-<summary>展开技术详解、源码路径与工程排错</summary>
+<summary>展开源码导航、调用图与排错细节</summary>
 
 ### 五种地址不要混在一起
 
@@ -213,10 +242,6 @@ Epic Developer Community 论坛 2025-05-14 的一则[开发者报告](https://fo
 
 性能角度：挂载多个大量重叠的 Pak 可能增加索引内存和查询工作。不能单凭容器数量认定瓶颈。用一致场景比较启动挂载耗时、后续查找耗时、实际文件首读耗时及内存。先定位路径查询，再优化资源解压或加载。压缩与文件读取机制属于下一课。
 
-</details>
-
-## 七、把一次请求按时间展开（5 分钟）
-
 ```mermaid
 sequenceDiagram
     participant A as 业务
@@ -230,7 +255,10 @@ sequenceDiagram
 
 图只展开候选检查，命中前可能查询多个容器。
 
-## 八、工程实验（22 分钟）
+</details>
+
+<details>
+<summary>展开实验步骤、命令和代码</summary>
 
 测试对象为两个容器的 Version.txt，分别写 1 和 2。
 
@@ -339,27 +367,10 @@ void RunPakLab128(const FString& BasePath,
 
 实验验收不只看 Version=2：同时保存请求路径、容器 MountPoint、命中容器名、传入 Order、断点观察有效 ReadOrder 和实际文本。只有这些证据合起来，才有把握解释结果。
 
-## 九、换一个条件再想一次（6 分钟）
-
-**把 Update 挂到另一个根，再给它更高的优先级，原请求会改变吗？**
-
-<details>
-<summary>先写下判断，再展开参考答案</summary>
-
-若最终逻辑路径已不匹配，单靠调整顺序无法让它竞争该请求。普通文件根和 /Game 包名映射要分别核对。
-
 </details>
 
-1. PakFilename、Pak MountPoint、相对 Entry、Package 名和 Object Path 有什么不同？
-2. 高优先级 Pak 的路径不匹配时，为什么仍然访问低优先级内容？
-3. PakOrder 和 ReadOrder 为什么要分别记录？
-4. _P 文件名约定、自动扫描目录、手动挂载参数怎样分别验证？为什么不把旧资料的固定算式当作 5.8 契约？
-5. 同优先级冲突、FoundDeleted 和 loose 文件回退为什么需要独立验证？
-6. 新包能够读取 Version=2，为什么不能保证先前已加载的贴图马上改变？
-
-验收目标：完成两 Pak 的受控实验，在 Rider 中观察至少一次实际有效 ReadOrder 和目标路径的命中容器。未收到用户实践结果时进度仍为未确认。
-
-## 十、延伸阅读（4 分钟）
+<details>
+<summary>展开 Epic 官方资料与版本说明</summary>
 
 - [FPakPlatformFile — UE5.8](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakPlatformFile?application_version=5.8)：GetPakFolders、GetPakOrderFromPakFilePath、ConvertToPakRelativePath、loose 文件安全策略等；部分独立函数页无法打开，使用已读类 API。
 - [FPakPlatformFile::Mount — UE5.8](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile/FPakPlatformFile/Mount?application_version=5.8)：参数与使用委托的建议。
@@ -385,6 +396,6 @@ void RunPakLab128(const FString& BasePath,
 
 没有找到可核实的专讲 UE5.8 MountPoint/PakOrder 私有实现的 Epic 官方视频，因此沿用与运行时容器挂载和调试直接相关的 Inside Unreal 视频，具体 API 以本课5.8文档为准。官方频道、日期、章节及活动归档已核对；YouTube 直接播放/页面读取失败，未完整观看，视频处于 UE4 时代，精确小版本未核实。
 
-**留给下一课的问题**　读到了新版。现在解释为什么只读 4 KiB 也会卡。
+</details>
 
 [十课路线与实验记录](PAK_SERIES.md) · [上一课](127-pak-platform-file-mount.md) · [下一课](129-pak-file-read-compression.md)
