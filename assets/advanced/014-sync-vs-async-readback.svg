@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 408" role="img"><title>图14-2 同步读回与异步读回对照</title><desc>同步立即要结果时 CPU 可能等待 GPU；异步先发请求，CPU 继续工作，之后检查是否就绪并消费较早结果。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#233448}.title{font-size:22px;font-weight:700}.main{font-size:19px;font-weight:700}.sub{font-size:15px}</style>
+<rect x="1" y="1" width="958" height="406" rx="16" fill="#fff" stroke="#d6e1ec"/>
+<text x="24" y="43" class="title">图 14-2 · “现在必须要答案”与“稍后再用答案”</text>
+<rect x="24" y="67" width="912" height="146" rx="12" fill="#fff8ec" stroke="#e7cf9c"/>
+<text x="42" y="100" class="main">方案 A：同步等待读取</text>
+<text x="42" y="128" class="sub">CPU 时间线</text>
+<rect x="202" y="109" width="157" height="30" rx="6" fill="#cbdff7"/>
+<rect x="359" y="109" width="290" height="30" rx="6" fill="#f2c17c"/>
+<rect x="649" y="109" width="211" height="30" rx="6" fill="#b5dcc5"/>
+<text x="280" y="130" text-anchor="middle" class="sub">提交请求</text>
+<text x="504" y="130" text-anchor="middle" class="sub">CPU 等 GPU</text>
+<text x="754" y="130" text-anchor="middle" class="sub">使用结果</text>
+<text x="42" y="182" class="sub">等待长短由 GPU 队列与同步条件决定，图中宽度并非性能测量</text>
+<rect x="24" y="229" width="912" height="148" rx="12" fill="#f1f9f4" stroke="#b9d9c4"/>
+<text x="42" y="261" class="main">方案 B：异步提交，稍后轮询</text>
+<text x="42" y="292" class="sub">CPU 时间线</text>
+<rect x="202" y="271" width="157" height="30" rx="6" fill="#cbdff7"/>
+<rect x="359" y="271" width="290" height="30" rx="6" fill="#b5dcc5"/>
+<rect x="649" y="271" width="211" height="30" rx="6" fill="#d6c9ec"/>
+<text x="280" y="292" text-anchor="middle" class="sub">提交请求</text>
+<text x="504" y="292" text-anchor="middle" class="sub">继续 Gameplay</text>
+<text x="754" y="292" text-anchor="middle" class="sub">稍后 Poll</text>
+<text x="42" y="348" class="sub">不保证数据当帧返回，接受较旧结果以减少本帧同步约束</text>
+<text x="480" y="396" text-anchor="middle" class="sub">时间条仅用于比较设计，非设备实测图</text></svg>

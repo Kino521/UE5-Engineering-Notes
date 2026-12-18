@@ -13,6 +13,12 @@ UE5 基础架构 · 历史讲义 · 2026-12-10 补录
 - 跟着 UE5 编辑器做下面的两个实验时，打开这篇中文图文教程。对照第一张图，先认出居中的资产、左侧的引用者和右侧的依赖项。[Epic 图文教程 · 引用查看器](https://dev.epicgames.com/documentation/unreal-engine/reference-viewer-in-unreal-engine?lang=zh-CN)
 - 想看讲师在蓝图里演示，可以从 15:33 的概念讲解开始，19:50 进入演示，23:05 看蓝图示例。Epic 将这节课标为 UE 4.25，UE5 的菜单位置可对照上面的图文教程。[Unreal Engine 官方视频 · Demystifying Soft Object References](https://www.youtube.com/watch?v=K0ENnLV19Cw&t=933s)
 
+![图 1：由生成器到角色、材质和纹理的硬引用链](../../assets/advanced/006-hard-reference-chain.svg)
+
+*图 1 · 资产依赖链示意：引用者 → 依赖项。加载包不等于纹理所有 Mip 都已经驻留 GPU。*
+
+**离线互动练习：**[切换 Hard/Soft，模拟加载生成器、主动加载 Boss 和释放请求](../../demos/advanced/006-hard-soft-loading-lab.html)。
+
 ## 一、先看同一个网格体的两种引用
 
 假设 `BP_Enemy` 有一个变量指向骨骼网格体 `SK_Enemy`，它的材质又使用了一张身体贴图。分别把这个变量设成硬引用和软引用，比较加载蓝图时会发生什么。
@@ -62,6 +68,10 @@ BP_Monster 加载 → 得到 BossMesh 的软对象路径
 设想 `BossMesh` 只用于角色预览。打开菜单时，界面可以先保存它的路径。玩家点开预览后，游戏发出请求，网格体及其必要依赖才需要就绪。换成软引用能省下的是**当前用不到的那段加载与驻留**。等到实际显示同一个网格体，它仍然需要内存。
 
 同一资产也可能已被别处加载。软引用本身不会让对象保持存活，清掉软引用也不能保证立即卸载。如果预览还要持续显示，可以让仍存活的预览组件持有加载完成的网格体。[Epic · UObject 对象指针](https://dev.epicgames.com/documentation/unreal-engine/object-pointers-in-unreal-engine?lang=en-US)
+
+![图 2：硬引用与软引用的加载时机对照](../../assets/advanced/006-hard-vs-soft-loading.svg)
+
+*图 2 · Soft Reference 允许按需加载，不代表永不加载，也不保证资产自动被 Cook；自绘教学示意图。*
 
 ## 六、用角色选择界面理解加载时机
 
@@ -226,3 +236,12 @@ Map → BP_MonsterSpawner → BP_Monster → SK_Boss → M_Boss → T_ExampleBod
 **下一课**进入 UE 渲染基础。一个 Cube 为什么会出现在屏幕上？我们会沿着 Static Mesh、Material、Texture、Shader，一直讲到 RHI、GPU 和屏幕上的像素。
 
 [返回课程目录](../README.md)
+
+
+---
+
+## UE_DAY 配套实验补充（2026-12-17）
+
+保留原第 6 课的 Reference Viewer、Hard/Soft、同步与异步加载、资产依赖和蓝图对照练习；新增两张中文 SVG 与单文件离线互动演示。参考 [Epic Referencing Assets](https://dev.epicgames.com/documentation/en-us/unreal-engine/referencing-assets-in-unreal-engine?application_version=5.8)、[Reference Viewer](https://dev.epicgames.com/documentation/en-us/unreal-engine/reference-viewer-in-unreal-engine?application_version=5.8) 和 [Demystifying Soft Object References | Inside Unreal（Unreal Engine 官方视频）](https://www.youtube.com/watch?v=K0ENnLV19Cw)。模拟器的“加载状态”只是教学假设；实际资产可能被其他来源引用或加载，Soft Reference 并不单独保证资产被 Cook，GPU Mip 驻留也需单独测量。编辑器与 Android 真机行为本次未重新实测；学习掌握状态仍未确认。
+
+[上一课](005-blueprint-class-object-reference.md) · [进阶目录](../README.md) · [独立进度](../../../ADVANCED_PROGRESS.md)

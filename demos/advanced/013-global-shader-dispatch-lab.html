@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第13课 · Compute Shader 工作组离线实验</title>
+<style>body{font:16px/1.6 "Microsoft YaHei",system-ui,sans-serif;background:#f5f7fb;color:#25364b;max-width:960px;margin:auto;padding:22px}*{box-sizing:border-box}h1{font-size:25px;margin:0}.muted{color:#64778a}.card{background:#fff;border:1px solid #d5e0ec;border-radius:12px;padding:16px;margin:14px 0}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}label{display:grid;gap:5px}input,select,button{padding:9px;font:inherit;border:1px solid #b2c6dd;border-radius:8px}button{cursor:pointer;background:#f1f7ff;color:#254560}button:hover{background:#e2f1ff}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:13px 0}.stat{background:#f7faff;border:1px solid #d8e3ee;border-radius:8px;padding:10px}.stat b{display:block;font-size:24px}.board{display:grid;gap:2px;max-width:720px;overflow:auto;background:#f6f8fa;padding:10px;border-radius:8px}.pixel{min-width:10px;min-height:10px;aspect-ratio:1;background:#50b18e;border:1px solid #41967a;border-radius:2px}.pixel.extra{background:#e3e7ed;border-color:#c3cbd6}.warning{background:#fff5e2;border-left:4px solid #d2ad65;padding:10px;border-radius:8px}@media(max-width:660px){.controls,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:21px}}</style></head>
+<body><h1>第 13 课 · Compute Shader Dispatch 模拟器</h1><p class="muted">这是独立 HTML 教学实验，未运行 UE5、Global Shader 或 GPU。调整纹理尺寸和工作组尺寸，观察线程边界。</p>
+<div class="card"><div class="controls"><label>目标宽度<input id="w" type="number" min="1" max="32" value="17"></label><label>目标高度<input id="h" type="number" min="1" max="32" value="10"></label><label>线程组边长<select id="g"><option value="8">8 × 8</option><option value="4">4 × 4</option><option value="16">16 × 16</option></select></label></div><div class="stats" id="stats"></div><p class="warning" id="warn"></p><div class="controls"><button id="consumer">结果被后续 Pass 消费：是</button><button id="guard">Shader 越界判断：开启</button><button id="reset">重置</button></div><p id="result" class="muted"></p></div>
+<div class="card"><strong>线程位置分布：绿 = 有效像素；灰 = 多余线程</strong><div class="board" id="board"></div></div>
+<div class="card"><strong>思考：为什么 AddPass 不保证实际执行？</strong><p>RDG 会分析依赖；如果写出的资源没人使用，并且没有需要保留的副作用，Pass 可能被裁剪。关闭“结果被消费”后观察文字变化。</p></div>
+<script>
+let consumer=true,guard=true;function E(id){return document.getElementById(id)}
+function draw(){
+let w=Math.max(1,Math.min(32,Number(E("w").value)||1)),h=Math.max(1,Math.min(32,Number(E("h").value)||1)),g=Number(E("g").value),nx=Math.ceil(w/g),ny=Math.ceil(h/g),total=nx*ny*g*g,valid=w*h,extra=total-valid;
+E("stats").innerHTML=[["工作组",nx+" × "+ny],["总线程",total],["有效位置",valid],["多余线程",extra]].map(x=>'<div class="stat"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join("");
+E("warn").textContent=extra?"有 "+extra+" 个多余线程，实际 Shader 应判断坐标越界。":"本组尺寸刚好对齐，但通用实现仍建议保留边界判断。";
+E("consumer").textContent="结果被后续 Pass 消费："+(consumer?"是":"否");
+E("guard").textContent="Shader 越界判断："+(guard?"开启":"关闭");
+E("result").textContent=(consumer?"输出存在消费者，RDG 需要维护相应依赖。":"输出没有消费者，若无其它外部副作用，RDG 可能裁剪 Pass。")+(guard?" 越界写入由代码保护。":" 现在没有越界保护，属于错误的实验变体。");
+let b=E("board");b.textContent="";b.style.gridTemplateColumns="repeat("+(nx*g)+", minmax(10px,17px))";
+for(let y=0;y<ny*g;y++)for(let x=0;x<nx*g;x++){let d=document.createElement("span");d.className="pixel"+(x>=w||y>=h?" extra":"");d.title="("+x+","+y+") "+(x>=w||y>=h?"越界":"有效");b.appendChild(d)}
+}
+["w","h","g"].forEach(id=>E(id).oninput=draw);
+E("consumer").onclick=()=>{consumer=!consumer;draw()};
+E("guard").onclick=()=>{guard=!guard;draw()};
+E("reset").onclick=()=>{E("w").value=17;E("h").value=10;E("g").value=8;consumer=true;guard=true;draw()};
+draw();
+</script></body></html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 502" role="img"><title>图14-1 GPU Texture 到 CPU Buffer 的读回链路</title><desc>渲染目标在 GPU，命令提交后经 Staging Copy 与 GPU Fence 确认就绪，才可以合法读取并复制给 CPU 缓冲区。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#233448}.title{font-size:22px;font-weight:700}.main{font-size:20px;font-weight:700}.sub{font-size:15px}</style>
+<rect x="1" y="1" width="958" height="500" rx="16" fill="#fff" stroke="#d3dfeb"/>
+<text x="25" y="41" class="title">图 14-1 · GPU 纹理不是一份可随手读取的 CPU 数组</text>
+<rect x="196" y="68" width="569" height="65" rx="11" fill="#e7f1ff" stroke="#a9c9e9"/>
+<text x="480" y="95" text-anchor="middle" class="main">Render Target / FRHITexture</text>
+<text x="480" y="118" text-anchor="middle" class="sub">GPU 侧资源：前序写入可能尚未完成</text>
+<path d="M480 133 V160" stroke="#718398" stroke-width="2.5"/>
+<rect x="196" y="160" width="569" height="65" rx="11" fill="#eaf4ff" stroke="#b6cee6"/>
+<text x="480" y="187" text-anchor="middle" class="main">EnqueueCopy → GPU Staging</text>
+<text x="480" y="210" text-anchor="middle" class="sub">只表示安排复制，不代表 CPU 已得到字节</text>
+<path d="M480 225 V251" stroke="#718398" stroke-width="2.5"/>
+<rect x="196" y="251" width="569" height="68" rx="11" fill="#fff3e1" stroke="#e7bf85"/>
+<text x="480" y="279" text-anchor="middle" class="main">IsReady / GPU Fence</text>
+<text x="480" y="305" text-anchor="middle" class="sub">检查：相关 GPU Copy 是否已经完成？</text>
+<path d="M480 319 V343" stroke="#718398" stroke-width="2.5"/>
+<rect x="196" y="343" width="569" height="60" rx="11" fill="#eaf7ee" stroke="#a5d5b6"/>
+<text x="480" y="371" text-anchor="middle" class="main">Lock → 按 Row Pitch 复制 → Unlock</text>
+<text x="480" y="392" text-anchor="middle" class="sub">只在合法线程和资源生命周期约束下执行</text>
+<path d="M480 403 V428" stroke="#718398" stroke-width="2.5"/>
+<rect x="196" y="428" width="569" height="44" rx="11" fill="#f2f6fa" stroke="#cdd9e6"/>
+<text x="480" y="456" text-anchor="middle" class="main">CPU 自己持有的结果 / UI / 工具</text>
+<text x="480" y="492" text-anchor="middle" class="sub">自绘流程示意：不代表所有 API 均从 GameThread 直接调用</text></svg>

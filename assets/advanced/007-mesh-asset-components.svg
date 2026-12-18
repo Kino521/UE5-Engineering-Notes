@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 366" role="img">
+<title>图1：同一个Static Mesh资产被两个组件实例共享</title><desc>Actor A与Actor B持有不同Static Mesh Component，二者引用同一个Cube网格资源并分别覆盖材质。</desc><style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#243449}.heading{font-size:25px;font-weight:700}.name{font-size:21px;font-weight:700}.desc{font-size:15px}.foot{font-size:14px}.arrow{stroke:#5b7187;stroke-width:2.5;fill:none}</style>
+<rect x="1" y="1" width="978" height="364" rx="12" fill="#ffffff" stroke="#d8e2ed"/><text x="28" y="43" text-anchor="start" class="heading">图 1 · 一个 Cube 资产，为什么能画出两个不同位置的 Cube？</text>
+<rect x="338" y="70" width="305" height="70" rx="12" fill="#e7f4ff" stroke="#c5d4e3"/><text x="490" y="99" text-anchor="middle" class="name">SM_Cube（共享资产）</text><text x="490" y="123" text-anchor="middle" class="desc">几何形状 / 顶点 / UV / LOD</text>
+<rect x="37" y="219" width="422" height="100" rx="12" fill="#eaf8f1" stroke="#c5d4e3"/><rect x="520" y="219" width="422" height="100" rx="12" fill="#fff3e5" stroke="#c5d4e3"/>
+<text x="248" y="248" text-anchor="middle" class="name">Actor A / StaticMeshComponent A</text><text x="248" y="278" text-anchor="middle" class="desc">位置 X=0；红色材质</text><text x="248" y="302" text-anchor="middle" class="desc">实例状态 A</text>
+<text x="732" y="248" text-anchor="middle" class="name">Actor B / StaticMeshComponent B</text><text x="732" y="278" text-anchor="middle" class="desc">位置 X=250；蓝色材质</text><text x="732" y="302" text-anchor="middle" class="desc">实例状态 B</text>
+<path class="arrow" d="M405 140 V173 H248 V219"/><path class="arrow" d="M575 140 V173 H732 V219"/>
+<text x="214" y="188" text-anchor="middle" class="desc">引用同一资产</text><text x="762" y="188" text-anchor="middle" class="desc">引用同一资产</text>
+<text x="490" y="346" text-anchor="middle" class="foot">修改 B 的材质和 Transform，不要求修改共享 Mesh 资产</text></svg>

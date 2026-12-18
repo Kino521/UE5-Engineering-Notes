@@ -18,6 +18,12 @@ UE5 基础架构 · 渲染入门 · 历史讲义重整理版
 
 **今天的核心概念：一次绘制同时需要几何数据、着色程序、管线状态和提交命令。** 四者各有边界，故障也发生在不同的层次。
 
+![图 1：顶点着色器、光栅化与像素着色器的传统光栅化工作链](../../assets/advanced/008-vertex-raster-pixel.svg)
+
+*图 1 · 顶点不直接变成像素，光栅化负责覆盖区域及插值，Pixel Shader 参与针对片元的着色。图为简化示意，不代表所有 UE5 Pass。*
+
+**配套离线交互实验：**[1 / 100 / 500 个 Cube、Section、实例化、PSO 第一次使用](../../demos/advanced/008-shader-pso-drawcall-lab.html)。数值明确限定为单 Pass 教学假设，不能当 UE 真机计数。
+
 ## 二、Vertex Shader 与 Pixel Shader：为什么要把工作分开？（15 分钟）
 
 ### 1. Vertex Shader 做什么？
@@ -94,6 +100,10 @@ flowchart TD
 为什么需要引擎做这些组织？CPU 每次准备绘制命令、绑定资源、切换状态都有成本；UE 把可复用的绘制描述留在渲染器里，以便缓存、排序和合并。代价是不同材质绑定、Pass、实例参数和可见性会限制复用。
 
 这里不要产生一个新的误解：“用材质实例就一定能合批。”材质实例通常能复用着色代码，但绑定的数据仍可能不同，是否合并还必须满足具体渲染条件。
+
+![图 2：Shader、固定管线状态与顶点布局组合产生 PSO，绘制命令使用 PSO](../../assets/advanced/008-shader-pso-drawcall.svg)
+
+*图 2 · Shader 代码已存在不等于 PSO 已经准备就绪。PSO 未命中只是首次卡顿的候选原因，需要结合日志和分析工具核实。自绘教学示意图。*
 
 ## 四、PSO：为什么 Shader 编译好了，第一次使用还会卡？（15 分钟）
 
@@ -281,3 +291,13 @@ Epic 工程团队在 2025 年 2 月的[技术文章](https://www.unrealengine.co
 - 核实说明：视频 watch 直页读取失败，但 Epic 官方技术文章直接链接对应 YouTube Live 页面，已打开获得正确标题，并用官方频道检索索引核实发布者和日期。未实际播放，未核实时间戳与演示版本。UE 5.8 行为以本节对应版本文档为准。
 
 [返回课程目录](../README.md)
+
+---
+
+## UE_DAY 补充 · 图文及可交互实验（2026-12-17）
+
+本课保留原有 VS/PS/PSO、FMeshDrawCommand、1/100/500 个 Cube、Android 首次使用卡顿与官方来源；新增两张中文自绘 SVG 和一个单文件离线交互实验。结合 Epic [PSO Precaching（UE 5.8）](https://dev.epicgames.com/documentation/en-us/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.8) 与 [Game Engines and Shader Stuttering 技术文章及 Inside Unreal 官方视频说明](https://www.unrealengine.com/tech-blog/game-engines-and-shader-stuttering-unreal-engines-solution-to-the-problem) 学习。
+
+演示中的理论绘制提交数量只讨论单 Pass、指定 Section、假设没有或存在理想实例化的对照模型，不能据此推算 `stat rhi`、Draw Call 或 FPS。普通 MID Scalar 变化不能直接等同于更换编译期 Shader 变体或 Blend Mode。PSO 首次使用也不必然卡顿：实际还可能受到预缓存、驱动缓存、时序与平台策略的影响。未运行 UE5.8 / Android 真机，学习掌握状态未确认。
+
+[上一课](007-static-mesh-to-screen.md) · [课程目录](../README.md) · [独立进度](../../../ADVANCED_PROGRESS.md)

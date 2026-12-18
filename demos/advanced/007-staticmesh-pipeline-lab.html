@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 7 课 · 从 Static Mesh 到屏幕像素 | 离线互动</title>
+<style>
+:root{font-family:"Microsoft YaHei",system-ui,sans-serif;color:#24364a;background:#f4f7fb}
+*{box-sizing:border-box}body{max-width:900px;margin:auto;padding:22px}h1{font-size:26px;margin:0}
+p{line-height:1.65}.muted{color:#68798e}.card{background:white;border:1px solid #d9e2ec;border-radius:14px;padding:16px;margin:14px 0}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}button{background:#f5faff;color:#234363;border:1px solid #b1c9e0;border-radius:9px;padding:11px 8px;cursor:pointer;font:inherit}
+button:hover{background:#e4f1fb}.items{display:flex;gap:12px;flex-wrap:wrap;min-height:96px}
+.cube{width:138px;min-height:115px;background:#f7f9fc;border:1px solid #cbd7e4;border-radius:9px;padding:10px;text-align:center}
+.cube.chosen{border:2px solid #17896b;background:#eaf9f1}
+.shape{width:40px;height:40px;margin:2px auto 10px;transform:rotate(-7deg) skewY(-8deg);box-shadow:7px -6px 0 #b6c1c9}
+.pipestep{border:1px solid #d1dae6;padding:9px;border-radius:8px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#657488;background:#f8fafc}
+.pipestep.done{border-color:#209675;background:#e8f8f1;color:#1c5548}
+.pipestep.now{border-color:#e3ab54;background:#fff5e4;color:#815c28}
+#screen{min-height:100px;background:#27354b;border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:17px;padding:13px;color:white}
+#screen .shape{margin:12px 8px;box-shadow:7px -6px 0 #516079}#log{white-space:pre-wrap;min-height:90px;border-radius:9px;background:#f7f9fc;padding:11px;font-size:14px;line-height:1.7}
+@media(max-width:620px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:22px}}
+</style></head>
+<body>
+<h1>第 7 课 · 同一个 Cube 怎样画到屏幕上？</h1>
+<p class="muted">零依赖离线模拟器：操作“共享网格资产 / 独立组件实例 / 渲染职责链”，并不是实际 UE5 的渲染器、GPU 或线程时序。</p>
+<div class="card">
+<strong>Asset：SM_Cube（共享几何资源）</strong>
+<p>所有 Actor 都引用同一份 Mesh Asset。当前有 <b id="count">2</b> 个实例；更改其中一个实例的材质或可见性，不等于修改 Mesh Asset。</p>
+<div id="items" class="items"></div><p id="select" class="muted"></p>
+<div class="controls">
+<button id="add">新增 Cube 实例</button>
+<button id="color">切换所选实例材质</button>
+<button id="visible">隐藏 / 显示所选实例</button>
+<button id="remove">删除所选 Actor</button>
+<button id="step">推进一个渲染阶段</button>
+<button id="reset">重置实验</button>
+</div></div>
+<div class="card"><strong>渲染职责链（概念步骤）</strong>
+<p class="muted">每按一次“推进”，都会看到这条示意链的下一层；步骤不代表 GPU 必须同步等待 Actor。</p>
+<div id="pipeline"></div><strong>教学模拟的显示输出</strong><div id="screen"></div></div>
+<div class="card"><strong>操作记录</strong><div id="log" role="status" aria-live="polite"></div></div>
+<p class="muted">建议实验：先给 A/B 设置不同材质，再隐藏 B；然后推进到 GPU 阶段。思考隐藏 B 为什么不意味着共享的 SM_Cube 必须卸载。</p>
+<script>
+const stages=[["资产 / Actor","Actor 持有组件、组件引用共享 Static Mesh"],["组件注册 / 状态更新","Game Thread 准备实例位置、可见性、材质信息"],["SceneProxy","Render Thread 使用受控更新的渲染状态"],["Mesh Pass / Draw Command","为相关渲染 Pass 选择 Shader、资源及绘制参数"],["RHI / 图形 API","命令由图形后端组织并提交"],["GPU 与屏幕","生成像素并经后续处理呈现"]];
+let cubes=[],selected=1,phase=0,idCounter=2,history=[];
+const el=x=>document.getElementById(x);
+function reset(){cubes=[{id:1,name:"Actor A",color:"#ca5353",visible:true},{id:2,name:"Actor B",color:"#3b75ba",visible:true}];selected=2;idCounter=2;phase=0;history=["初始状态：A 和 B 引用同一个 SM_Cube，默认分别使用红、蓝材质。"];render()}
+function render(){
+  el("count").textContent=String(cubes.length);
+  const items=el("items");items.textContent="";
+  for(const c of cubes){
+    const b=document.createElement("button");b.className="cube"+(selected===c.id?" chosen":"");
+    const sq=document.createElement("div");sq.className="shape";sq.style.background=c.color;sq.style.opacity=c.visible?"1":".2";
+    const a=document.createElement("div");a.textContent=c.name;
+    const s=document.createElement("small");s.textContent=c.visible?"可见 / 共享 SM_Cube":"隐藏 / 共享 SM_Cube";
+    b.append(sq,a,s);b.onclick=function(){selected=c.id;note("选择 "+c.name+"。")};items.append(b)
+  }
+  const curr=cubes.find(c=>c.id===selected);
+  el("select").textContent="当前选择："+(curr?curr.name:"无")+"；实例个数与网格资产份数不是同一个量。";
+  const line=el("pipeline");line.textContent="";
+  stages.forEach((s,i)=>{
+    const div=document.createElement("div");
+    div.className="pipestep"+(phase>=i+1?" done":phase===i?" now":"");
+    const strong=document.createElement("strong");strong.textContent=(i+1)+". "+s[0];
+    const desc=document.createElement("span");desc.textContent=s[1];desc.style.fontSize="13px";
+    div.append(strong,desc);line.append(div)
+  });
+  const screen=el("screen");screen.textContent="";
+  if(phase<6){screen.textContent="当前还未走到教学模型的 GPU 输出阶段。"}
+  else{const vis=cubes.filter(c=>c.visible);if(!vis.length)screen.textContent="当前实例均被隐藏，没有可见 Cube。";for(const c of vis){const b=document.createElement("div");b.className="shape";b.style.background=c.color;b.title=c.name;screen.append(b)}}
+  el("log").textContent=history.slice(-8).join("\n")
+}
+function note(s){history.push("• "+s);render()}
+function current(){return cubes.find(x=>x.id===selected)}
+function invalidate(s){phase=0;note(s+"（本模拟从状态更新阶段重新演示。）")}
+el("add").onclick=function(){idCounter++;cubes.push({id:idCounter,name:"Actor "+String.fromCharCode(64+Math.min(idCounter,26)),color:"#b88b3b",visible:true});selected=idCounter;invalidate("增加一个新 Actor，共享的 SM_Cube 资源没有因此复制。")};
+el("color").onclick=function(){const c=current();if(!c)return note("没有选中实例。");c.color=c.color==="#ca5353"?"#3b75ba":c.color==="#3b75ba"?"#ca5353":"#3b75ba";invalidate(c.name+" 只覆盖自己的材质颜色，其他实例不变。")};
+el("visible").onclick=function(){const c=current();if(!c)return note("没有选中实例。");c.visible=!c.visible;invalidate(c.name+" 现在"+(c.visible?"显示":"隐藏")+"，共享网格资产仍然存在。")};
+el("remove").onclick=function(){const c=current();if(!c)return note("没有选中实例。");cubes=cubes.filter(x=>x.id!==c.id);selected=cubes.length?cubes[0].id:null;invalidate("删除 "+c.name+" 的实例；不意味着共享 Mesh 资产被删除。")};
+el("step").onclick=function(){if(phase<stages.length){phase++;note("阶段 "+phase+"： "+stages[phase-1][0]);}else note("全部概念阶段已展示；真实 UE 可能并行处理不同帧。")};
+el("reset").onclick=reset;reset();
+</script></body></html>

@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UE5 第11课 RHI 跨平台抽象互动实验</title><style>
+:root{font-family:"Microsoft YaHei",system-ui,sans-serif;color:#243449;background:#f5f8fb}*{box-sizing:border-box}body{max-width:940px;margin:auto;padding:22px}h1{font-size:25px;margin:0}p{line-height:1.65}.muted{color:#62768a}.panel{padding:18px;border-radius:13px;border:1px solid #d7e1eb;background:white;margin:15px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.buttons{display:flex;flex-wrap:wrap;gap:9px}button,select{font:inherit;color:#23415b;padding:11px;border:1px solid #aebfda;border-radius:8px;background:#f5f9ff;cursor:pointer}button:hover{background:#e5f0fa}button.active{background:#e3f7ed;border-color:#258e69}.step{padding:11px;background:#f5f8fc;border:1px solid #d3ddec;border-radius:9px;min-height:86px}.step.active{border-color:#218f72;background:#e9f8f0}.head{font-weight:700}.small{font-size:13px;color:#53677e}.notice{background:#fff6e6;padding:12px;border-left:4px solid #e3b060;border-radius:7px}#log{white-space:pre-wrap;font-size:14px;line-height:1.65;background:#f5f8fc;border-radius:8px;padding:12px;min-height:110px}@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:22px}}</style></head><body>
+<h1>第 11 课 · 同样的 Draw，底层为什么不同？</h1><p class="muted">离线原理模拟器：通过切换 Windows D3D12 / Android Vulkan / Apple Metal，观察保持相同的 RHI 意图与变化的后端。不会执行真正的图形 API 或连接 GPU。</p>
+<section class="panel"><strong>选择目标平台的图形后端</strong><p id="selected"></p><div class="buttons"><button data-backend="D3D12">Windows D3D12</button><button data-backend="Vulkan">Android Vulkan</button><button data-backend="Metal">Apple Metal</button></div></section>
+<section class="panel"><strong>一次绘制请求的职责转移</strong><div class="grid" id="pipeline"></div><p class="buttons"><button id="next">推进到下一层</button><button id="restart">从 Renderer 重新开始</button><button id="flush">模拟一次强制等待</button></p><p id="hint" class="notice"></p></section>
+<section class="panel"><strong>资源身份与生命周期（示意）</strong><p>将 UObject → RenderResource → FRHITexture 看作不同职责与生命周期，不要把三者都叫“同一张贴图”。</p><div class="buttons"><button id="create">创建示意纹理</button><button id="dispose">销毁 UObject</button><button id="gpuDone">确认在途 GPU 工作完成</button></div><p id="resource"></p></section>
+<section class="panel"><strong>事件日志</strong><div id="log" role="status" aria-live="polite"></div></section>
+<script>
+let backend="Vulkan",step=0,model={asset:false,uobject:false,backend:false,inflight:false,completed:false},logs=[];
+const el=id=>document.getElementById(id);
+const descriptions={
+D3D12:["提交 D3D12 风格的命令描述","由对应 D3D12 RHI 后端组织设备资源及命令","通过 D3D12 驱动与 GPU 执行"],
+Vulkan:["提交 Vulkan 风格的命令描述","由 Vulkan RHI 组织 VkImage / VkCommandBuffer 等概念","通过 Vulkan 驱动与 GPU 执行"],
+Metal:["提交 Metal 风格的命令描述","由 Metal RHI 组织对应的资源、Command Buffer","通过 Metal 驱动与 GPU 执行"]
+};
+function draw(){
+document.querySelectorAll("[data-backend]").forEach(b=>b.classList.toggle("active",b.dataset.backend===backend));
+el("selected").textContent="当前选择："+backend+"。高层对资源和 Draw 的意图不需要在游戏对象中直接调用 "+backend+" API。";
+const boxes=el("pipeline");boxes.textContent="";
+const steps=[["Renderer","准备 Mesh Pass、Shader 绑定和 Draw"],["FRHICommandList","表达平台无关的资源操作与绘制命令"],["Backend",descriptions[backend][1]],["GPU",descriptions[backend][2]]];
+steps.forEach((s,i)=>{const d=document.createElement("div");d.className="step"+(step>=i+1?" active":"");const h=document.createElement("div");h.className="head";h.textContent=(i+1)+". "+s[0];const p=document.createElement("div");p.className="small";p.textContent=s[1];d.append(h,p);boxes.append(d)});
+el("hint").textContent=step===0?"按“推进”观察从 Renderer 到 Backend 的职责链。":step===1?"高层创建了绘制描述，还没有说明具体 API 的设备命令如何执行。":step===2?"RHI 命令列表表示跨平台意图；真实命令调度可跨线程或任务。":step===3?"进入平台图形后端：资源与命令表示开始发生分歧。":"已到 GPU 执行阶段；GPU 不是一个 C++ UObject。";
+el("resource").textContent="UTexture："+(model.uobject?"存在":"不存在")+" | RHI 资源："+(model.backend?"已分配（示意）":"无")+" | GPU 在途："+(model.inflight&&!model.completed?"是":"否");
+el("log").textContent=logs.slice(-10).join("\n")
+}
+function note(s){logs.push("• "+s);draw()}
+function resetPipeline(){step=0;note("Renderer 的目标不变：无论选择哪种后端，都打算绘制同一个物体。")}
+document.querySelectorAll("[data-backend]").forEach(b=>b.onclick=()=>{backend=b.dataset.backend;step=0;note("切换到 "+backend+"：后端接口与设备资源表示变化，上层渲染意图不变。")});
+el("next").onclick=()=>{if(step<4)step++;note("推进到第 "+step+" 阶段；真实 UE 可跨线程执行而不是同步按按钮推进。")};
+el("restart").onclick=resetPipeline;
+el("flush").onclick=()=>note("强制等待虽然可能方便定位顺序问题，却会破坏 CPU/GPU 重叠；真实 Flush 应按源码与平台约束使用。");
+el("create").onclick=()=>{model={asset:true,uobject:true,backend:true,inflight:true,completed:false};note("创建示意资源：UObject 与渲染/RHI 资源分别具有各自生命周期，GPU 工作仍在途。")};
+el("dispose").onclick=()=>{model.uobject=false;if(!model.backend)return note("没有可模拟的 RHI 资源。");note("销毁 UObject，但 GPU 工作可能还没完成；不能按 UObject 的释放时点立即回收被 GPU 使用的资源。")};
+el("gpuDone").onclick=()=>{model.inflight=false;model.completed=true;if(!model.uobject)model.backend=false;note("模拟接收到 GPU 完成信号：在满足其它持有条件后，释放相应 RHI 资源才可能安全。")};
+note("初始：选择 Android Vulkan；可操作后端切换、提交阶段及生命周期实验。");
+</script></body></html>

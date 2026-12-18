@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 8 课 · Shader、Draw Call 与 PSO | 离线实验</title>
+<style>
+:root{font-family:"Microsoft YaHei",system-ui,sans-serif;background:#f5f7fb;color:#25364b}
+*{box-sizing:border-box}body{max-width:920px;margin:auto;padding:22px}h1{font-size:26px;margin:0}p{line-height:1.65}
+.muted{color:#667a8f}.card{background:#fff;border:1px solid #d5dfeb;border-radius:14px;padding:17px;margin:14px 0}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+button,select{padding:10px;border:1px solid #aec1d9;border-radius:9px;background:#f6faff;color:#1f3850;font:inherit;cursor:pointer}
+button.active{border-color:#168e72;background:#e7f7ef}button:hover{background:#e6f3ff}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:13px 0}
+.metric{background:#f6f9fe;border:1px solid #d2ddea;padding:13px;border-radius:9px}.metric b{font-size:28px}
+label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+#psoLog{white-space:pre-wrap;line-height:1.7;min-height:100px;background:#f5f8fc;border-radius:8px;padding:12px;font-size:14px}
+@media(max-width:620px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:1fr}h1{font-size:22px}}
+</style></head>
+<body>
+<h1>第 8 课 · 500 个 Cube 就一定是 500 次 Draw Call 吗？</h1>
+<p class="muted">离线教学模型，不是 UE 的渲染统计或性能跑分。实际 Draw Call 受多 Pass、材质、可见性、实例化与动态合并等影响。</p>
+<div class="card">
+<strong>实验 A：Actor、Section 与绘制提交</strong>
+<p>选相同数量的 Cube，仅改变区段数或提交方式。</p>
+<div class="controls">
+<button data-cubes="1" class="active">1 个 Cube</button>
+<button data-cubes="100">100 个 Cube</button>
+<button data-cubes="500">500 个 Cube</button>
+</div>
+<label>每个网格的材质 Section
+<select id="sections"><option value="1">1 个 Section</option><option value="2">2 个 Section</option><option value="3">3 个 Section</option></select></label>
+<div class="controls"><button id="separate" class="active">独立提交（简化模型）</button><button id="instanced">一个 ISM 批次（理想示例）</button><button id="reset">重置实验</button></div>
+<div class="metrics">
+<div class="metric"><span class="muted">理论单 Pass 几何绘制提交数</span><p><b id="draws"></b></p></div>
+<div class="metric"><span class="muted">共享网格资产数量</span><p><b>1</b> <span class="muted">份（教学假设）</span></p></div>
+</div>
+<p id="explain"></p>
+</div>
+<div class="card"><strong>实验 B：VS、Pixel Shader 与覆盖面积</strong>
+<p>即使面数不变，GPU 的 Pixel 阶段压力也可能显著变化。</p>
+<label>片元着色：<select id="pixelCost"><option value="simple">简单材质</option><option value="complex">复杂材质</option></select></label>
+<label>屏幕覆盖：<select id="coverage"><option value="small">较小区域</option><option value="large">较大区域</option></select></label>
+<p id="pixelResult"></p></div>
+<div class="card">
+<strong>实验 C：Shader 已经存在，PSO 是否准备好了？</strong>
+<p id="psoState"></p>
+<div class="controls">
+<button id="render">尝试渲染一次</button>
+<button id="precache">提前准备 PSO</button>
+<button id="newstate">切换另一种渲染状态</button>
+</div>
+<p class="muted">“切换另一种渲染状态”模拟使用其他材质/管线配置，不等同于普通 MID Scalar Parameter 改变会生成 PSO。</p>
+<div id="psoLog" aria-live="polite" role="status"></div>
+</div>
+<script>
+let cubeCount=1,sectionCount=1,instanced=false,psoReady=false,history=["初始：Shader 代码已可用，但尚未准备当前教学 PSO。"],psoVariant=1;
+const el=id=>document.getElementById(id);
+function updateCounts(){
+ const draws=instanced?sectionCount:cubeCount*sectionCount;
+ el("draws").textContent=String(draws);
+ el("explain").textContent=instanced
+  ?"此处假设所有实例处于一个兼容的 Instanced Static Mesh 批次，且只考虑一个 Pass，因此理想示意是每个 Section 一次实例化绘制。真实 UE 统计会随 Pass 和资源差异变化。"
+  :"此处假设每个可见 Cube 的每个 Section 在单个 Pass 各自提交、没有任何合批。它是教学上限情景，不是 UE 对相同物体必然的实际 Draw Call 数。";
+ document.querySelectorAll("[data-cubes]").forEach(b=>b.classList.toggle("active",Number(b.dataset.cubes)===cubeCount));
+ el("separate").classList.toggle("active",!instanced);el("instanced").classList.toggle("active",instanced)
+}
+function updatePixel(){
+ const complex=el("pixelCost").value==="complex",large=el("coverage").value==="large";
+ let msg="当前设定：";
+ msg+=complex?"每个相关片元可能需要更多纹理采样或计算；":"片元着色路径较简单；";
+ msg+=large?"物体覆盖较大屏幕区域，可能带来更多片元处理。":"屏幕覆盖较少，相关片元数量可能较少。";
+ msg+=" 这并不推出固定帧耗时；应在目标设备用 GPU Profiler、Shader Complexity 与 Insights 实测。";
+ el("pixelResult").textContent=msg
+}
+function updatePSO(){
+ el("psoState").textContent="PSO 配置 #"+psoVariant+"： "+(psoReady?"已准备，可被使用":"尚未准备；第一次需要时可能产生等待或采用替代策略");
+ el("psoLog").textContent=history.slice(-7).join("\n")
+}
+function log(s){history.push("• "+s);updatePSO()}
+document.querySelectorAll("[data-cubes]").forEach(b=>b.onclick=function(){cubeCount=Number(b.dataset.cubes);updateCounts()});
+el("sections").onchange=function(){sectionCount=Number(this.value);updateCounts()};
+el("separate").onclick=function(){instanced=false;updateCounts()};
+el("instanced").onclick=function(){instanced=true;updateCounts()};
+el("pixelCost").onchange=updatePixel;el("coverage").onchange=updatePixel;
+el("render").onclick=function(){
+ if(!psoReady){psoReady=true;log("首次需要配置 #"+psoVariant+"：若尚未异步就绪，可能引入管线准备成本、延迟或替代绘制。这里模拟最终准备完成。")}
+ else log("配置 #"+psoVariant+" 已准备：复用已有 PSO；不保证这一帧没有其它加载/CPU/GPU 卡顿。")
+};
+el("precache").onclick=function(){psoReady=true;log("教学模拟：PSO 配置 #"+psoVariant+" 提前就绪；真实引擎需按平台验证预缓存覆盖和完成时机。")};
+el("newstate").onclick=function(){psoVariant++;psoReady=false;log("使用另一种 Material/Pipeline State：配置 #"+psoVariant+" 需要自己的 PSO 准备（并不意味着 Shader 源码再次编译）。")};
+el("reset").onclick=function(){cubeCount=1;sectionCount=1;instanced=false;el("sections").value="1";el("pixelCost").value="simple";el("coverage").value="small";psoVariant=1;psoReady=false;history=["恢复基线：独立 Cube、单 Section、单 Pass 教学模型。"];updateCounts();updatePixel();updatePSO()};
+updateCounts();updatePixel();updatePSO();
+</script></body></html>

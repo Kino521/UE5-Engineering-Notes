@@ -28,6 +28,12 @@ UE5 基础架构 · 渲染入门 · 历史讲义重整理版
 
 今天的核心概念是 **渲染表示与游戏对象分离**。UE 用可共享的资产描述“画什么”，用组件描述“在哪儿画”，用渲染器决定“怎样组织绘制”，再由 RHI 和 GPU 执行。各层都不必掌握整个系统。
 
+![图 1：多个 Static Mesh Component 共享一个网格体资产](../../assets/advanced/007-mesh-asset-components.svg)
+
+*图 1 · SM_Cube 记录可共享几何信息，Actor 的组件保存自己的 Transform、材质覆盖和可见性。这是自绘教学示意图，不是 UE5 编辑器截图。*
+
+**配套离线交互实验：**[共享 Mesh → 多个 Actor → SceneProxy → DrawCommand → RHI → GPU](../../demos/advanced/007-staticmesh-pipeline-lab.html)。支持新增实例、单独换材质、切换可见性并推进渲染职责阶段。
+
 ## 二、Static Mesh 与 Static Mesh Component：模型不是场景物体（10 分钟）
 
 回到第 1、2、5 课的组成关系与对象引用。一个 `UStaticMesh` 是资产对象，描述可复用的几何数据；`UStaticMeshComponent` 是场景中的组件，引用网格体，并携带变换、可见性、材质覆盖等实例相关状态。
@@ -73,6 +79,10 @@ UE5 基础架构 · 渲染入门 · 历史讲义重整理版
 这种设计有同步与缓存管理成本，有些状态并不在同一瞬间抵达所有阶段，但游戏逻辑和渲染工作获得了并行调度的空间。更重要的是，渲染器不必把游戏对象当成可以随时安全读取的共享数据源。
 
 Epic 的 [Threaded Rendering](https://dev.epicgames.com/documentation/unreal-engine/threaded-rendering-in-unreal-engine?application_version=5.8) 用过一个很典型的线程竞争示意：如果渲染代理直接访问其 Owner 的属性，而游戏线程同时修改对象甚至 GC 回收对象，就会出现不确定的行为。正确方向是经受控的状态传递机制向渲染侧提供其需要的数据。
+
+![图 2：从组件经 SceneProxy、MeshDrawCommand、RHI 到 GPU 的职责链](../../assets/advanced/007-sceneproxy-render-pipeline.svg)
+
+*图 2 · 绘制准备的核心职责链，并非 UE5 每个渲染 Pass 的精确逐函数调用栈。传统非 Nanite 路线为本课教学基线，移动端/其他渲染路径可能不同。*
 
 ## 五、一次绘制背后的链路（15 分钟）
 
@@ -223,3 +233,13 @@ RDG（Render Dependency Graph）帮助渲染器安排 Pass 的执行、资源读
 视频核实说明：已核对两条官方频道的检索元数据与演讲描述，并打开官方活动/课程页；第一项活动页有对应的 YouTube 嵌入链接。第二项 EDC 页面正文读取受限，版本字段来自其公开索引。YouTube 直页未能成功读取，未试听/核实时长或分段，不提供未经核实的时间戳。
 
 [返回课程目录](../README.md)
+
+---
+
+## UE_DAY 补充 · 图文及可交互实验（2026-12-17）
+
+本课保留原有架构推导、源码阅读、两个 Cube 的 Blueprint 验证、实际工程思考与 Epic 视频，另外补充图 1 / 图 2 和单文件离线可交互实验。推荐继续参考 [Mesh Drawing Pipeline（UE 5.8）](https://dev.epicgames.com/documentation/en-us/unreal-engine/mesh-drawing-pipeline-in-unreal-engine?application_version=5.8) 以及 [A Taste of Chocolate — Unreal Fest 2024](https://dev.epicgames.com/community/learning/talks-and-demos/Bd5J/a-taste-of-chocolate-adding-a-rendering-fast-path-without-breaking-unreal-engine-unreal-fest-2024)，后者是 Epic 官方演讲，但对应 UE 5.4 的工程案例，不是 UE 5.8 源码逐函数演示。
+
+交互演示的“推进渲染阶段”只是为了帮助识别职责与数据流，不能表示各线程严格同步按按钮依次运行；真实 GPU 输出、缓存行为和手机性能需要 UE5.8 编辑器与设备测量。本次完成的是 GitHub 归档、链接检查和静态内容检查，未实测引擎。
+
+[下一课](008-vertex-pixel-shader-draw-call-pso.md) · [课程目录](../README.md) · [独立进度](../../../ADVANCED_PROGRESS.md)

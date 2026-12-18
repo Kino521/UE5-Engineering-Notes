@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UE5 第9课 · 四阶段流水线可交互示意</title>
+<style>
+:root{font-family:"Microsoft YaHei",system-ui,sans-serif;color:#25364b;background:#f5f7fb}*{box-sizing:border-box}
+body{max-width:960px;margin:auto;padding:22px}h1{font-size:25px;margin:0}p{line-height:1.6}
+.muted{color:#64758b}.panel{background:white;border:1px solid #d6e0e9;border-radius:13px;margin:14px 0;padding:17px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:grid;grid-template-columns:1fr 110px 48px;gap:9px;align-items:center;border:1px solid #d8e1ee;border-radius:8px;padding:9px;font-size:14px}
+input[type=range]{width:100%;accent-color:#2570ad}button{border:1px solid #b6c7df;background:#f3f9ff;border-radius:8px;padding:10px;font:inherit;color:#1e3c5b;cursor:pointer}
+button:hover{background:#e5f0ff}.buttonrow{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.metric{padding:13px;background:#f7fafd;border:1px solid #d5e1ef;border-radius:8px}.metric strong{display:block;font-size:23px}
+.lane{display:flex;align-items:center;gap:8px;margin:8px 0}.lane span{width:100px;flex:none;font-size:13px}.track{width:100%;min-height:32px;background:#f1f4f8;border-radius:6px;position:relative;overflow:hidden}.bar{height:24px;border-radius:5px;position:absolute;top:4px;padding:3px 6px;font-size:11px;color:#183047;white-space:nowrap;border:1px solid #8299b6}
+#warning{background:#fff8e8;border-left:4px solid #d2a45d;padding:10px;border-radius:8px}
+@media(max-width:630px){.controls,.metrics{grid-template-columns:1fr}label{grid-template-columns:1fr 120px 40px}.lane span{width:71px;font-size:11px}}
+</style></head><body>
+<h1>第 9 课 · 为什么 5 + 8 + 3 + 12 不一定等于帧时间？</h1>
+<p class="muted">这是一张可操作的教学流水线：滑动各阶段耗时或选择典型瓶颈。不同帧可同时占据不同阶段，但这不是 UE5 内真实调度轨迹或 stat unit 测量。</p>
+<section class="panel"><strong>单个阶段的假设工作耗时</strong><div id="controls" class="controls"></div>
+<div class="buttonrow"><button data-mode="normal">默认：GPU 较慢</button><button data-mode="game">Gameplay 计算慢</button><button data-mode="render">Render Thread 繁忙</button><button data-mode="sync">同步等待场景</button><button data-mode="reset">恢复基线</button></div>
+<div class="metrics">
+<div class="metric"><small>假设完全串行耗时</small><strong id="serial"></strong></div>
+<div class="metric"><small>理想重叠稳态出帧间隔</small><strong id="bottleneck"></strong></div>
+<div class="metric"><small>理想吞吐（不含同步）</small><strong id="fps"></strong></div>
+</div><p id="warning"></p></section>
+<section class="panel"><strong>不同阶段处理不同帧的时间条（教学模拟）</strong><p class="muted">横向时间越靠右越晚，同一时刻不同阶段可以运行不同 Frame；所有条形由当前假设耗时计算，不是实际 UE Timeline。</p><div id="lanes"></div></section>
+<section class="panel"><strong>下一步怎么排错？</strong><p id="advice"></p><p class="muted">在真实 UE 中使用 <code>stat unit</code> 和 Unreal Insights，区别有效计算、等待和 GPU 工作；不要把这些数字视为无条件可相加或取最大值的真实 FPS 公式。</p></section>
+<script>
+const stages=[{id:"game",label:"Game Thread",short:"GT",value:5,color:"#b9d7ff"},{id:"render",label:"Render Thread",short:"RT",value:8,color:"#abe1c0"},{id:"rhi",label:"RHI 阶段",short:"RHI",value:3,color:"#f5d4a9"},{id:"gpu",label:"GPU",short:"GPU",value:12,color:"#d8c4f4"}];
+let scenario="normal",waitModel=false;const el=id=>document.getElementById(id);
+const presets={normal:[5,8,3,12],game:[25,8,3,10],render:[5,22,5,9],sync:[5,23,7,10],reset:[5,8,3,12]};
+function setup(){
+const box=el("controls");
+stages.forEach((s,i)=>{const l=document.createElement("label");const name=document.createElement("span");name.textContent=s.label;const input=document.createElement("input");input.type="range";input.min=1;input.max=32;input.step=1;input.value=s.value;input.setAttribute("aria-label",s.label+" 耗时（毫秒）");const number=document.createElement("b");number.textContent=s.value+"ms";input.oninput=function(){s.value=Number(input.value);number.textContent=s.value+"ms";waitModel=false;draw()};s.input=input;s.output=number;l.append(name,input,number);box.append(l)})}
+function draw(){
+const vals=stages.map(s=>s.value),serial=vals.reduce((a,b)=>a+b,0),cycle=Math.max(...vals);
+el("serial").textContent=serial+" ms";el("bottleneck").textContent=cycle+" ms";el("fps").textContent=(1000/cycle).toFixed(1)+" FPS";
+const slow=stages.filter(s=>s.value===cycle).map(s=>s.label).join(" / ");
+el("warning").textContent=waitModel?"示例里 RT 时间包含了人为设定的等待。它可能是后果，不是 RT 计算本身的原因；仅看最高的 Draw/RHIT 统计无法直接下结论。":"在理想、独立且充分重叠的模型中，稳态吞吐取决于最慢阶段（"+slow+"），但输入显示延迟仍涉及多个阶段、排队与 Present。";
+const durations=vals,stageStart=[0,0,0,0],rows=[[],[],[],[]],maxFrames=4;
+for(let frame=0;frame<maxFrames;frame++){let prevFinish=0;for(let i=0;i<4;i++){const start=Math.max(stageStart[i],prevFinish);const end=start+durations[i];rows[i].push({frame,start,end});stageStart[i]=end;prevFinish=end}}
+const total=Math.max(...rows.flat().map(x=>x.end));
+const container=el("lanes");container.textContent="";
+stages.forEach((s,i)=>{const row=document.createElement("div");row.className="lane";const label=document.createElement("span");label.textContent=s.label;const track=document.createElement("div");track.className="track";rows[i].forEach(r=>{const b=document.createElement("div");b.className="bar";b.style.background=s.color;b.style.left=(100*r.start/total)+"%";b.style.width=(100*(r.end-r.start)/total)+"%";b.textContent="F"+r.frame;b.title="Frame "+r.frame+" | "+r.start+"–"+r.end+" ms";track.append(b)});row.append(label,track);container.append(row)});
+el("advice").textContent=waitModel?"检查 Render/RHI 等待区间和依赖关系，查看调用栈与资源同步，避免把线程等待误判为该线程纯计算。":scenario==="game"?"优先从 Tick、Actor/Component 初始化、Gameplay 和同步等待中定位真正来源，再比较 GPU 是否被饿住。":scenario==="render"?"优先看 Mesh Pass、Draw Command 生成、场景更新、可见性和提交相关事件；证据应来自 Insights，而非只看 Draw 最大值。":"先以 stat unit 判断大致压力来自哪里；如果 GPU 显著高于 CPU，再分析具体 GPU Pass、像素覆盖、带宽与材质复杂度。";
+}
+document.querySelectorAll("[data-mode]").forEach(button=>button.onclick=function(){scenario=this.dataset.mode;const v=presets[scenario];stages.forEach((s,i)=>{s.value=v[i];s.input.value=v[i];s.output.textContent=v[i]+"ms"});waitModel=scenario==="sync";draw()});
+setup();draw();
+</script></body></html>

@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UE5 第10课 · 诊断两条相同日志的交互实验</title>
+<style>
+:root{font-family:"Microsoft YaHei",system-ui,sans-serif;color:#26364a;background:#f5f7fb}*{box-sizing:border-box}
+body{max-width:920px;margin:auto;padding:22px}h1{font-size:25px;margin:0}
+p{line-height:1.65}.muted{color:#65758a}.panel{background:#fff;border:1px solid #d6e0eb;padding:17px;border-radius:13px;margin:14px 0}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button,select{font:inherit;border:1px solid #b2c6de;border-radius:9px;padding:10px;color:#244262;background:#f2f8ff;cursor:pointer}
+button:hover{background:#e2f0ff}select{background:white}label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:13px 0}.metric{background:#f7faff;border:1px solid #d6e1ec;border-radius:8px;padding:10px}.metric b{font-size:24px;display:block}
+#timeline{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;min-height:37px}.event{padding:8px 10px;border:1px solid #bed3e9;border-radius:7px;background:#e7f1fd;font-size:13px}.work{background:#e7f8ee;border-color:#9bc9ae}.skip{background:#fff3de;border-color:#e3c38b}
+#log{font-size:14px;white-space:pre-wrap;line-height:1.65;background:#f7f9fc;border-radius:9px;padding:12px;min-height:120px}
+.tip{padding:11px;background:#fff6e4;border-left:4px solid #d4a255;border-radius:7px}
+@media(max-width:650px){.row,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:21px}}
+</style></head><body>
+<h1>第 10 课 · 两次 Enter，为什么只做了一次初始化？</h1>
+<p class="muted">可离线打开的教学模拟器：模拟请求去重、日志转发、断言表达式求值及 Trace 事件，不能替代 UE5 对具体宏预处理、日志设施或 Unreal Insights 的实测。</p>
+<div class="panel"><strong>实验 A：请求进入次数 ≠ 真正执行次数</strong>
+<label>lesson10.Dedupe（模拟 CVar）
+<select id="dedupe"><option value="0">0：关闭去重</option><option value="1">1：开启去重</option></select></label>
+<label>同一条日志的可见输出设备（模拟）
+<select id="sinks"><option value="1">1 个接收端</option><option value="2">2 个接收端</option></select></label>
+<div class="row"><button id="run">发出 Request(42) 两次</button><button id="reset">清除本次记录</button></div>
+<div class="metrics">
+<div class="metric"><small>Request Enter</small><b id="enter">0</b></div>
+<div class="metric"><small>实际 Work 区间</small><b id="work">0</b></div>
+<div class="metric"><small>Complete</small><b id="complete">0</b></div>
+<div class="metric"><small>Skip</small><b id="skip">0</b></div>
+</div>
+<p>执行时间线（蓝=请求，绿=工作，黄=跳过）</p><div id="timeline"></div><div id="log" role="status"></div>
+</div>
+<div class="panel"><strong>实验 B：关闭检查后，表达式还执行吗？</strong>
+<label>模拟编译配置
+<select id="checks"><option value="on">检查启用</option><option value="off">检查关闭</option></select></label>
+<div class="row"><button id="check">模拟 check(RegisterCallback())</button><button id="verify">模拟 verify(RegisterCallback())</button></div>
+<p id="assert" class="tip">先关闭检查，然后分别点击 check 与 verify，观察注册调用次数。</p>
+</div>
+<div class="panel"><strong>从模拟到实际 UE 的验证路径</strong>
+<p>真实工程：先用 <code>UE_LOG</code> 记录对象身份和请求号，用 <code>TRACE_CPUPROFILER_EVENT_SCOPE</code> 包围实际工作区间，再到 Unreal Insights 比较事件数量；检查 <code>check / verify / ensure</code> 的真实宏展开是否与目标构建配置一致。</p>
+<p class="muted">如果一个输出设备将日志转发给两个接收端，看到多个交付副本不表示业务调用多次。相反，两条 Enter 同时存在时，也不能仅凭日志说明 Work 做了两次。</p></div>
+<script>
+const el=id=>document.getElementById(id);
+let enter=0,work=0,complete=0,skip=0,registration=0,logs=[],sequence=[];
+function event(label,kind){sequence.push({label,kind});const b=document.createElement("span");b.className="event"+(kind?" "+kind:"");b.textContent=label;el("timeline").appendChild(b)}
+function message(s){logs.push(s);el("log").textContent=logs.slice(-18).join("\n")}
+function update(){el("enter").textContent=enter;el("work").textContent=work;el("complete").textContent=complete;el("skip").textContent=skip}
+function reset(){enter=0;work=0;complete=0;skip=0;registration=0;logs=[];sequence=[];el("timeline").textContent="";el("assert").textContent="未测试 check / verify。";update();message("基线：没有执行任何 Request。")}
+el("run").onclick=function(){
+ const dedupe=el("dedupe").value==="1",sinks=Number(el("sinks").value);
+ reset();let lastCompleted=null;
+ for(let i=1;i<=2;i++){
+  enter++;event("Enter "+i,"");
+  for(let sink=1;sink<=sinks;sink++)message("[输出接收端 "+sink+"] id=42 call="+i+" Enter");
+  if(dedupe&&lastCompleted===42){skip++;event("Skip "+i,"skip");message("[实际业务] id=42 call="+i+" Skip（未进入 Work）");continue}
+  work++;event("Work "+i,"work");message("[Trace] Lesson10_Work：执行第 "+work+" 次初始化工作");
+  lastCompleted=42;complete++;event("Complete "+i,"");message("[业务] id=42 call="+i+" Complete");
+ }
+ update();message("统计：2 次 Enter，"+work+" 次 Work，"+skip+" 次 Skip。日志可见份数随接收端数而变。")
+};
+function evalAssertion(kind){const enabled=el("checks").value==="on";
+const evaluated=kind==="verify"||enabled;
+if(evaluated)registration++;
+const desc=kind==="check"?"check":"verify";
+el("assert").textContent=desc+"(RegisterCallback()) 在模拟检查"+(enabled?"启用":"关闭")+"时："+(evaluated?"执行 RegisterCallback()":"跳过表达式求值")+"。此会话累计注册调用 "+registration+" 次。";
+message("[断言实验] "+desc+" | checks="+(enabled?"on":"off")+" | RegisterCallback invoked="+(evaluated?1:0));
+}
+el("check").onclick=()=>evalAssertion("check");el("verify").onclick=()=>evalAssertion("verify");
+el("reset").onclick=reset;reset();
+</script></body></html>

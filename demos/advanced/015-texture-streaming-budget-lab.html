@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第15课 · Mip 与 Texture Pool 交互实验</title>
+<style>
+:root{font-family:"Microsoft YaHei",system-ui,sans-serif;color:#263649;background:#f4f7fb}*{box-sizing:border-box}body{max-width:920px;margin:auto;padding:22px}
+h1{font-size:25px;margin:0}p{line-height:1.65}.note{color:#63758c}.panel{background:white;border:1px solid #d9e1ec;border-radius:13px;padding:16px;margin:13px 0}
+button,select,input{font:inherit}button{padding:10px 14px;border:1px solid #9cb7d3;border-radius:8px;background:#f3f8ff;color:#24415f;cursor:pointer}
+button:hover{background:#e5f1ff}.actions{display:flex;flex-wrap:wrap;gap:8px}
+input[type=range]{width:100%;accent-color:#197b69}.row{display:grid;grid-template-columns:120px 1fr 80px;gap:12px;align-items:center;padding:9px 0}
+.tex{padding:13px;border:1px solid #d5deea;border-radius:10px;margin:9px 0}
+.texHeader{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.meter{height:15px;background:#e4eaf1;border-radius:10px;overflow:hidden;margin:10px 0}
+.fill{height:100%;background:#2689a2;border-radius:10px;transition:width .2s}
+.legend{font-size:14px;line-height:1.65}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.metric{padding:13px;background:#f1f6fa;border-radius:9px}
+.metric strong{font-size:22px;display:block}#log{white-space:pre-wrap;font-size:14px;line-height:1.6;min-height:80px;background:#f7f9fc;border-radius:8px;padding:11px}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:3px}.metrics{grid-template-columns:1fr}h1{font-size:21px}}
+</style></head>
+<body>
+<h1>第 15 课 · 由你分配 Texture Pool</h1>
+<p class="note">这是一份不依赖网络的离线教学模型。纹理字节按未压缩 RGBA8、每像素 4 字节计算 Mip 链；不是 UE5.8 的实际 ASTC 包大小、GPU Residency 或 Streamer 决策算法。</p>
+<div class="panel">
+<strong>可用池预算和流送模式</strong>
+<div class="row"><span>Pool 预算</span><input id="budget" type="range" min="4" max="180" step="2" value="64" aria-label="虚拟 Pool 预算 MB"><b id="budgetValue"></b></div>
+<label><input type="checkbox" id="stream" checked> 启用教学 Streaming（关闭后模拟所有纹理全精度驻留，不保证遵守预算）</label>
+<div class="actions"><button id="presetSmall">模拟低内存手机</button><button id="presetLarge">模拟宽松预算</button><button id="reset">重置实验</button></div></div>
+<div class="panel"><strong>三张纹理的理想精度需求</strong><p class="note">靠近时 Wanted 可能提高。根据预算，每张纹理真正允许驻留的最高分辨率（Resident）可能更低。</p>
+<div id="texList"></div></div>
+<div class="panel"><strong>统计对照</strong>
+<div class="metrics">
+<div class="metric"><small>预算</small><strong id="mBudget"></strong></div>
+<div class="metric"><small>Wanted 总需求（理论）</small><strong id="mWanted"></strong></div>
+<div class="metric"><small>Resident 总量（模型）</small><strong id="mResident"></strong></div>
+</div><div class="meter"><div id="bar" class="fill"></div></div>
+<p id="explain" class="legend"></p><div id="log" role="status"></div></div>
+<div class="panel"><strong>要怎么把模型结论用于 UE？</strong><p>在真实项目中，进入同一场景依次查看 <b>stat streaming</b>、需要的 Mip、当前驻留与 Inflight Requests，确认是否受 Pool 限制；再查材质 UV、Texture Group 和 Texture Streaming Build 数据。不要用这个模型直接预测 FPS。</p></div>
+<script>
+const textures=[
+{name:"角色服装",size:4096,wanted:1,priority:3},
+{name:"近处地面",size:4096,wanted:2,priority:2},
+{name:"远处围墙",size:2048,wanted:4,priority:1}
+];
+const el=x=>document.getElementById(x);
+const maxLevel=t=>Math.round(Math.log2(t.size/64));
+const mipMB=(t,m)=>{let sum=0;for(let i=m;i<=maxLevel(t);i++){const n=t.size/Math.pow(2,i);sum+=n*n*4/1048576;}return sum;};
+function reset(){textures[0].wanted=1;textures[1].wanted=2;textures[2].wanted=4;el("stream").checked=true;el("budget").value=64;render()}
+function render(){
+const budget=Number(el("budget").value),streaming=el("stream").checked;
+el("budgetValue").textContent=budget+" MB";
+let levels=textures.map(t=>maxLevel(t));
+let used=textures.reduce((s,t,i)=>s+mipMB(t,levels[i]),0);
+if(!streaming){levels=textures.map(()=>0);used=textures.reduce((s,t,i)=>s+mipMB(t,0),0)}
+else {
+ let changed=true;
+ while(changed){
+  changed=false;
+  for(const idx of [0,1,2]){
+   const t=textures[idx];
+   if(levels[idx]>t.wanted){
+    const diff=mipMB(t,levels[idx]-1)-mipMB(t,levels[idx]);
+    if(used+diff<=budget){levels[idx]--;used+=diff;changed=true}
+   }
+  }
+ }
+}
+const wanted=textures.reduce((s,t)=>s+mipMB(t,t.wanted),0);
+el("mBudget").textContent=budget+" MB";el("mWanted").textContent=wanted.toFixed(1)+" MB";el("mResident").textContent=used.toFixed(1)+" MB";
+el("bar").style.width=Math.min(100,100*used/budget)+"%";
+el("bar").style.background=used>budget?"#d17449":"#2689a2";
+el("explain").textContent=streaming?
+ (wanted>budget?"Wanted 超过 Pool，模型按优先级分配 Mip。部分资源需要接受较低分辨率。":"Wanted 没超过 Pool；模型能给出理想精度，但真实 UE 仍可能等待 I/O。"):
+ "关闭 Streaming，假设所有完整 Mip 链驻留，可能超过预算。UE 实际还包含其它非流送资源。";
+const list=el("texList");list.textContent="";
+textures.forEach((t,i)=>{
+ const box=document.createElement("div");box.className="tex";
+ const hd=document.createElement("div");hd.className="texHeader";
+ const b=document.createElement("b");b.textContent=t.name+" · "+t.size+"×"+t.size;
+ const summary=document.createElement("span");summary.textContent="Wanted: Mip "+t.wanted+" / Resident: Mip "+levels[i];hd.append(b,summary);
+ const line=document.createElement("div");line.className="row";
+ const name=document.createElement("span");name.textContent="相机距离/需求";
+ const slider=document.createElement("input");slider.type="range";slider.min=0;slider.max=maxLevel(t);slider.step=1;slider.value=t.wanted;
+ slider.setAttribute("aria-label",t.name+" 需求 Mip");
+ slider.oninput=function(){t.wanted=Number(this.value);render()};
+ const text=document.createElement("b");text.textContent="Mip "+t.wanted;
+ line.append(name,slider,text);
+ const detail=document.createElement("p");detail.className="note";
+ detail.textContent="当前模型驻留的最高精度约 "+Math.round(t.size/Math.pow(2,levels[i]))+"×"+Math.round(t.size/Math.pow(2,levels[i]))+"；占 "+mipMB(t,levels[i]).toFixed(2)+" MB（含更小 Mip）。";
+ box.append(hd,line,detail);list.append(box)
+});
+el("log").textContent="计算假设：先给每张图分配最小 Mip 链，再按角色→地面→围墙顺序尝试升级。真实 UE 不一定这样排序，实际设备还存在 I/O、缓存、GPU 资源等因素。";
+}
+el("budget").oninput=render;el("stream").onchange=render;
+el("presetSmall").onclick=function(){el("budget").value=16;render()};
+el("presetLarge").onclick=function(){el("budget").value=160;render()};
+el("reset").onclick=reset;reset();
+</script></body></html>

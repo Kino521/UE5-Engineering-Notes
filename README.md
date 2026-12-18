@@ -1,5 +1,7 @@
 # UE5 引擎工程笔记
 
+> **唯一课程写入仓库：Kino521/UE5-Engineering-Notes（main）**。每日北京时间 08:00 按开放式进阶课号继续，不设 50 天上限。2026-12-18 已将此前在 UE_DAY 发布的新课程及配套图文归位到本仓库，历史副本暂保留。详情见[归位记录](MIGRATION_STATUS.md)。
+
 这是一套面向 Unreal Engine 5 开发者的中文进阶课程。每课从一个工程问题出发，结合架构图、源码阅读和 C++ 实验讲清原理，再用排错步骤和复盘题检验理解。随文附上对应引擎版本和已核实的官方资料。
 
 第一次接触 UE5，可以从第 1 课的蓝图实验开始，观察网格和灯光如何跟随根组件移动。每日进阶连载从第 122 课接续，沿一次绘制调用追踪 RHI 与 Vulkan 后端的分工。
@@ -26,6 +28,12 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | 基础架构 | 8 | [Vertex Shader、Pixel Shader、Draw Call 与 PSO](lessons/foundations/008-vertex-pixel-shader-draw-call-pso.md) · [Epic Shader Development（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/shader-development-in-unreal-engine?application_version=5.8) · [官方视频：Shader Stuttering](https://www.youtube.com/live/i35yf-wh3Bs) | 已补录（重整理版） · 2026-12-15 |
 | 基础架构 | 9 | [Game Thread、Render Thread、RHI Thread、GPU 到底谁在干什么？](lessons/foundations/009-game-render-rhi-gpu-threads.md) · [Epic Threaded Rendering（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/threaded-rendering-in-unreal-engine?application_version=5.8) · [官方视频（UE 5.6/5.7）](https://www.youtube.com/watch?v=vnbARZHccpQ) | 已补录（重整理版） · 2026-12-15 |
 | 基础架构 | 10 | [UE5 如何设计调试体系？从两条相同的初始化日志说起](lessons/foundations/010-debugging-tools.md) · [Epic Asserts（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/asserts-in-unreal-engine?application_version=5.8) · [官方视频（UE 5.6/5.7）](https://www.youtube.com/watch?v=C-AjCqjKRSs) | 已补录（架构推导版） · 2026-12-16 |
+| 历史渲染主题重建 | 11 | [RHI：跨平台渲染硬件接口](lessons/rendering/011-rhi-render-hardware-interface.md) · [离线交互](demos/advanced/011-rhi-backend-lab.html) | **重建版** · 2026-12-17 · 原文未找回 |
+| 历史渲染主题重建 | 12 | [RDG：渲染依赖图与资源生命周期](lessons/rendering/012-rdg-render-dependency-graph.md) · [离线交互](demos/advanced/012-rdg-dependency-memory-lab.html) | **重建版** · 2026-12-17 · 原文未找回 |
+| 新编衔接专题（原历史主题待查） | 13 | [Global Shader / RDG Compute：为什么不让 Material 承担所有 GPU 计算？](lessons/rendering/013-global-shader-compute-rdg.md) · [交互模拟](demos/advanced/013-global-shader-dispatch-lab.html) | **新编，不是历史原文** · 2026-12-17 |
+| 新编衔接专题（原历史主题待查） | 14 | [GPU Readback：为什么读一个像素也可能卡顿？](lessons/rendering/014-gpu-readback-sync-async.md) · [交互模拟](demos/advanced/014-gpu-readback-latency-lab.html) | **新编，不是历史原文** · 2026-12-17 |
+| 新编衔接专题（原历史主题待查） | 15 | [Texture Streaming：为什么地面先糊后清晰？](lessons/rendering/015-texture-streaming-mip-budget.md) · [交互模拟](demos/advanced/015-texture-streaming-budget-lab.html) | **新编，不是历史原文** · 2026-12-17 |
+| 新编衔接专题（原历史主题待查） | 16 | [Streaming Virtual Texturing：为什么按 Tile 加载？](lessons/rendering/016-streaming-virtual-texturing-tile-pool.md) · [交互模拟](demos/advanced/016-virtual-texture-tile-cache-lab.html) | **新编，不是历史原文** · 2026-12-17 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
@@ -35,7 +43,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | Pak 专项 | 128 | [两个 Version.txt，谁说了算？](lessons/packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15 · 连续案例版 |
 | Pak 专项 | 129 | [补丁变小了，进地图怎么反而更卡了？](lessons/packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 · 连续案例版 |
 | Pak 专项 | 130 | [加密了，为什么还要签名？](lessons/packaging/130-pak-encryption-signing.md) | 已发布 · 2026-12-17 · 连续案例版 |
-| Pak 专项 | 131 | [从零写一个自己的 Pak 分析工具](lessons/packaging/131-pak-list-audit.md) | 已发布 · 2026-12-18 · 连续案例版 |
+| Pak 专项 | 131 | [从零写一个自己的 Pak 分析工具](lessons/packaging/131-pak-list-audit.md) · [Python 工具](lessons/packaging/131-tool/pak_audit.py) | 已发布 · 2026-12-18 · 连续案例版 |
 | 关卡专题 | W01 | [UWorld、ULevel 与关卡加载架构：为什么打开地图不等于游戏已经开始？](lessons/world/001-world-level-loading-architecture.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W02 | [OpenLevel 与 LoadMap：为什么切关要重建游戏世界？](lessons/world/002-openlevel-loadmap-lifecycle.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W03 | [Seamless Travel：多人切关如何保留连接与状态？](lessons/world/003-seamless-travel-network-lifecycle.md) | 已发布 · 2026-12-15 |
@@ -46,3 +54,10 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 文章发布后，表中的主题会链接到正文。按技术模块浏览，请打开[完整课程目录](lessons/README.md)。
 
 [学习进度与知识体系](PROGRESS.md)
+
+
+---
+
+## 归档调整说明（2026-12-18）
+
+第 11–12 课属于根据已核实历史主题的重建版，原稿未找回；第 13–16 课为新编过渡课，原历史主题/正文未核实。第 130、131 课为已发表的 Pak 主线课程，下一课依实际状态接续第 132 课。所有课程是否经过本地 UE/Android 实测及用户是否真正掌握，仍按正文独立说明。后续只向本仓库提交。

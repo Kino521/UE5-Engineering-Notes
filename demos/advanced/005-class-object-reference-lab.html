@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UE5 第 5 课 · Class / Object / Reference 交互实验</title>
+<style>
+body{font-family:"Microsoft YaHei",system-ui,sans-serif;color:#26354a;background:#f5f7fb;max-width:880px;margin:auto;padding:20px;line-height:1.6}
+h1{font-size:25px;margin:0}.muted{color:#65748c}.panel{background:white;border:1px solid #d6e0ea;border-radius:12px;padding:17px;margin:13px 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}
+.card{background:#f4f8ff;border:1px solid #b8cbdc;border-radius:10px;padding:12px 4px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.card.active{background:#e7f7ee;border:2px solid #188567}
+.buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+button{padding:11px;border:1px solid #a9bfdc;border-radius:8px;background:#f4f9ff;font:inherit;color:inherit;cursor:pointer}
+button:hover{background:#e5f2ff}#log{white-space:pre-wrap;min-height:116px;background:#f5f8fc;padding:12px;border-radius:8px;font-size:14px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.buttons{grid-template-columns:1fr}}
+</style></head><body>
+<h1>第 5 课 · 谁是设计图，谁是真正的敌人？</h1>
+<p class="muted">离线教学模拟器：演示 Class、Object Instance、Class Reference 与 Object Reference，不运行真实 UE5。</p>
+<div class="panel"><strong>Class Reference → BP_Enemy</strong><p>类默认 Health = 100；Spawn Actor from Class 根据这个类创建新的 Enemy。</p></div>
+<div class="panel"><strong>Object Instances</strong><p id="target"></p><div id="cards" class="cards"></div>
+<div class="buttons"><button id="spawn">根据 Class 新建 Enemy</button><button id="damage">对 TargetEnemy 扣血 20</button><button id="clear">清空 TargetEnemy</button><button id="reset">恢复默认状态</button></div></div>
+<div class="panel"><strong>事件记录</strong><div id="log" role="status"></div></div>
+<p class="muted">思考：TargetEnemy 指向 Enemy_B 时，新 Spawn 的 Enemy_D 和 Enemy_B 是同一个对象吗？清空引用是否会删除 Enemy_B？</p>
+<script>
+let objs=[],ref=null,next=4,history=[];
+function el(id){return document.getElementById(id)}
+function refresh(){
+ el("target").textContent="TargetEnemy (Object Reference) → "+(ref||"None");
+ const box=el("cards");box.textContent="";
+ for(const ob of objs){
+  const b=document.createElement("button");b.className="card"+(ref===ob.name?" active":"");
+  b.textContent=ob.name+" | Health="+ob.hp+"（点击设为目标）";
+  b.onclick=function(){ref=ob.name;write("Object Reference 改指向 "+ob.name+"，对象没有被复制。")};box.appendChild(b)
+ }
+ el("log").textContent=history.slice(-8).join("\n")
+}
+function write(s){history.push("• "+s);refresh()}
+function reset(){objs=[{name:"Enemy_A",hp:100},{name:"Enemy_B",hp:50},{name:"Enemy_C",hp:10}];ref="Enemy_B";next=4;history=["初始：Class Default = 100，TargetEnemy → Enemy_B。"];refresh()}
+el("spawn").onclick=function(){const name="Enemy_"+String.fromCharCode(64+next++);objs.push({name:name,hp:100});write("Class Reference BP_Enemy → Spawn "+name+"，初始 Health=100；TargetEnemy 没变。")};
+el("damage").onclick=function(){const ob=objs.find(x=>x.name===ref);if(!ob)return write("Accessed None：没有有效的 TargetEnemy 对象引用。");ob.hp=Math.max(0,ob.hp-20);write("扣血 20：只修改了 "+ob.name+" 的 Health。")};
+el("clear").onclick=function(){ref=null;write("TargetEnemy 已清空，但 Enemy 实例并未因此自动删除。")};
+el("reset").onclick=reset;reset();
+</script></body></html>

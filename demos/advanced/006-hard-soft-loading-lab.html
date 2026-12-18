@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UE5 第6课 · Hard / Soft 资产引用实验</title>
+<style>body{font-family:"Microsoft YaHei",system-ui,sans-serif;color:#26354a;background:#f5f7fb;max-width:880px;margin:auto;padding:20px;line-height:1.6}
+h1{font-size:25px;margin:0}.muted{color:#65748c}.panel{background:white;border:1px solid #d6e0ea;border-radius:12px;padding:17px;margin:13px 0}
+.buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}button{padding:11px;border:1px solid #a9bfdc;border-radius:8px;background:#f4f9ff;font:inherit;color:inherit;cursor:pointer}button:hover{background:#e5f2ff}
+.nodes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}.node{border:1px solid #b9c8d9;border-radius:8px;text-align:center;background:#f6f7fa;padding:11px 4px;font-size:13px}.node.on{background:#e7f8ed;border-color:#168c65}.node span{display:block;font-size:11px;color:#57667c}
+#log{white-space:pre-wrap;min-height:120px;background:#f6f8fc;padding:11px;border-radius:8px;font-size:14px}
+@media(max-width:620px){.buttons{grid-template-columns:1fr}.nodes{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<h1>第 6 课 · Hard 与 Soft 什么时候加载？</h1>
+<p class="muted">离线加载时机模型，不代表真实 UE 的 Asset Loading Trace、Cook 规则或纹理 GPU 驻留情况。</p>
+<div class="panel"><strong id="mode"></strong><p id="hint"></p>
+<div class="buttons"><button id="hard">选择 Hard Reference</button><button id="soft">选择 Soft Reference</button><button id="load">加载 Spawner</button><button id="req">显式请求加载 Boss</button><button id="release">释放显式请求</button><button id="reset">重置</button></div></div>
+<div class="panel"><strong>依赖链：Spawner → Boss → Mesh → Material → Texture</strong><div class="nodes" id="nodes"></div><p class="muted">绿色表示教学模型中“需要加载”，不等于游戏实际 GPU Mip 已驻留。</p></div>
+<div class="panel"><strong>事件记录</strong><div id="log" role="status"></div></div>
+<script>
+let kind="hard",spawner=false,requested=false,boss=false,history=[];
+const names=["BP_Spawner","BP_Boss","SK_Boss","M_Boss","T_Body"];
+function el(id){return document.getElementById(id)}
+function reset(){kind="hard";spawner=false;requested=false;boss=false;history=["初始：使用 Hard Reference；尚未加载生成器。"];draw()}
+function draw(){
+ el("mode").textContent=kind==="hard"?"当前：Hard Reference（硬引用）":"当前：Soft Reference（软引用）";
+ el("hint").textContent=kind==="hard"?"加载引用者时，可能沿着硬依赖关系引入 Boss 与它需要的资源。":"生成器先持有资产路径。Boss 由业务决定何时请求，但其他来源仍可能加载它。";
+ const area=el("nodes");area.textContent="";
+ names.forEach((name,i)=>{const loaded=i===0?spawner:boss;const d=document.createElement("div");d.className="node"+(loaded?" on":"");d.textContent=name;const s=document.createElement("span");s.textContent=loaded?"教学：已请求加载":"未加载";d.appendChild(s);area.appendChild(d)});
+ el("log").textContent=history.slice(-8).join("\n")
+}
+function say(s){history.push("• "+s);draw()}
+function change(s){kind=s;spawner=false;requested=false;boss=false;say("切换到 "+s+"；清空模型加载状态以公平对照。")}
+el("hard").onclick=function(){change("hard")};
+el("soft").onclick=function(){change("soft")};
+el("load").onclick=function(){spawner=true;boss=kind==="hard";say(kind==="hard"?"加载 Spawner：沿示意硬引用链引入 Boss/Mesh/Material/Texture。":"加载 Spawner：只持有 Boss 的软引用路径；当前不主动加载 Boss。")};
+el("req").onclick=function(){if(!spawner)return say("先加载 Spawner。");requested=true;boss=true;say("显式请求 Boss：假定加载成功，并加载它依赖的资产。")};
+el("release").onclick=function(){if(!requested)return say("当前没有显式加载请求。");requested=false;if(kind==="soft")boss=false;say(kind==="soft"?"请求已释放；模型中不再持有 Boss。真实释放受 GC、缓存和其他强引用约束。":"显式请求已释放，但 Spawner 仍硬引用 Boss。")};
+el("reset").onclick=reset;reset();
+</script></body></html>

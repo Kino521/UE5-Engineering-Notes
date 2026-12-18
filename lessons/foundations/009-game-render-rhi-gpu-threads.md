@@ -29,6 +29,13 @@ UE5 基础架构 · 渲染入门 · 历史讲义重整理版
 
 注意：Game Thread、Render Thread、RHI Thread 是常用的 CPU 职责/执行阶段描述；GPU 是另一类计算设备，不是第四个 CPU 线程。UE 的任务系统还会让部分工作在其他线程执行，不要把四个名字理解成整个引擎只有四条线程。
 
+![图 1：GameThread、RenderThread、RHI 与 GPU 处理不同帧的流水线示意](../../assets/advanced/009-thread-frame-pipeline.svg)
+
+*图 1 · 各阶段在同一时间可能处理不同帧。这里用并排的帧编号展示吞吐的原理，不代表 UE5 各线程固定落后多少帧；这是自绘教学示意图，非 UE 编辑器截图。*
+
+**离线交互实验：**[调整 Game / Render / RHI / GPU 耗时，观察理想流水线吞吐与帧排队](../../demos/advanced/009-thread-frame-pipeline-lab.html)。可尝试“Gameplay 计算慢”“Render Thread 繁忙”“同步等待”三个情景。
+
+
 ## 二、四个阶段分别负责什么？（12 分钟）
 
 | 阶段 | 主要职责 | 常见的数据/工作 | 不应该误解成 |
@@ -106,6 +113,11 @@ flowchart LR
 ### 工程取舍：为什么不把所有事情都扔给线程池？
 
 并行不是免费优化。有依赖的工作必须保证顺序，线程之间交换状态会增加复制、排队和同步开销。任务切得太碎也会产生调度成本。引擎选择有明确输入、输出和所有权的工作并行化，而不是让所有线程随意读写任意游戏对象。
+
+![图 2：GameThread 的 Actor 与 RenderThread 的 SceneProxy 数据所有权](../../assets/advanced/009-sceneproxy-ownership.svg)
+
+*图 2 · UObject 的状态更新与渲染侧使用通过受控交接联系；RT 随意访问 GT 的 Actor 会带来数据竞态和生命周期风险。自绘教学示意图。*
+
 
 ## 四、SceneProxy：为什么 RT 不应直接读取 Actor？（12 分钟）
 
@@ -281,3 +293,13 @@ CPU 和 GPU 执行在不同时间线上，不要把上述数字简单加总，�
 ---
 
 今天的结论：引擎拆分 Game、Render、RHI 与 GPU 的职责，是为了让不同性质的工作可以并行，同时隔离数据和平台细节。把数据交接、同步与资源所有权想清楚，才能判断慢帧真正卡在哪里。
+
+---
+
+## UE_DAY 配套图文与交互实验（2026-12-17）
+
+本课在保留原有历史课程、Blueprint/编辑器对照、关键源码、性能排查与复盘的基础上，补充两张中文自绘 SVG 和一个离线 HTML 操作实验。建议在阅读[Threaded Rendering（UE 5.8）](https://dev.epicgames.com/documentation/en-us/unreal-engine/threaded-rendering-in-unreal-engine?application_version=5.8)、[Stat Commands](https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine?application_version=5.8) 时，先操作模拟器，再用开发机上的 Unreal Insights / `stat unit` 寻找实际工作区间。
+
+这里的“理想重叠稳态出帧间隔”是纯教学模型，默认阶段独立、可完全重叠、无 VSync 和资源等待；不能用它替代 UE5 真实帧率和输入到显示延迟。Game/Draw/RHIT 高值也可能包含等待。历史原课所引用的 Epic 视频为 [New GPU Profiler and RHI Submission Pipeline · Unreal Fest Stockholm 2025](https://www.youtube.com/watch?v=vnbARZHccpQ)，公开资料对应 UE 5.6/5.7，不等于本次已经实测 UE 5.8 的线程调度。本次完成的是 GitHub 内容及路径核验，未运行 UE5.8 Editor / Android 真机测试，不能据此标记学习已掌握。
+
+[上一课](008-vertex-pixel-shader-draw-call-pso.md) · [下一课](010-debugging-tools.md) · [进阶课程目录](../README.md) · [归档进度](../../../ADVANCED_PROGRESS.md)

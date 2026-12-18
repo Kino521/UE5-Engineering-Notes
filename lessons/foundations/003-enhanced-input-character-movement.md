@@ -16,6 +16,13 @@ Input
 
 核心目标只有一个：**真正理解“键盘输入是怎么一路变成 Character 移动的”。**
 
+![图 1：按键 W 经增强输入转为 Character 移动](../../assets/advanced/003-enhanced-input-chain.svg)
+
+*图 1 · W → IMC → IA_Move → 移动事件 → CharacterMovement。自绘教学示意图，非真实 UE5 截图。*
+
+**配套离线互动：**[改键 / 禁用 IMC / 解除 Possess 模拟器](../../demos/advanced/003-enhanced-input-lab.html)。
+
+
 当前 UE5 官方文档把 `PlayerController` 描述为玩家与 Pawn 之间的控制接口；Controller 可以通过 `Possess` 控制一个 Pawn，而 Enhanced Input 则负责把键鼠、手柄等硬件输入转换成游戏中的 Input Action。 [Epic 文档 · Gameplay Framework](https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-framework-quick-reference-in-unreal-engine) · [Epic 文档 · Enhanced Input](https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine)
 
 ---
@@ -603,6 +610,10 @@ Character
 
 ---
 
+![图 2：镜头朝向改变移动方向的示意](../../assets/advanced/003-camera-relative-movement.svg)
+
+*图 2 · 镜头朝向与角色自身 Forward 是两种不同的运动参考系；自绘教学示意图。*
+
 ## 十二、Blueprint 实际结构
 
 第三人称模板里，你通常可以找到类似逻辑：
@@ -1093,3 +1104,12 @@ UE 到底是怎么决定
 ## 配套官方视频
 
 Unreal Engine 官方频道用手电筒开关演示如何把按键映射到 Input Action。对照本课的改键实验，观察按键改变时，接收动作的蓝图事件为什么仍能复用。[Introduction to Enhanced Input Action Mapping in Unreal Engine](https://www.youtube.com/watch?v=TiDo_J4VOFA) · [Epic 配套课程](https://dev.epicgames.com/documentation/en-us/unreal-engine/module-2-create-a-flashlight-with-enhanced-input)
+
+
+---
+
+## 迁移后补充 · 图文与交互练习
+
+本课已归档于 `Kino521/UE_DAY/engineering-notes`，保留第 3 课编号，不占用另一个独立体系的 Day003。2026-12-16 新增两张自绘中文 SVG 图和一个离线交互模拟器；Epic 的 [Enhanced Input 官方文档](https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8) 与 [官方 Enhanced Input 视频](https://www.youtube.com/watch?v=TiDo_J4VOFA) 已核对。上述 HTML 是教学模拟，不是 UE 源码运行环境；本次未执行编辑器或 Android 真机测试，学习完成度未确认。
+
+[上一课](002-uobject-actor-pawn-character.md) · [下一课](004-gamemode-default-pawn-player-start.md) · [进阶归档进度](../../../ADVANCED_PROGRESS.md)

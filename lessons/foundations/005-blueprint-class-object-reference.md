@@ -44,6 +44,12 @@ BP_Enemy Reference
 
 ---
 
+![图 1：一个 Class 对应多个不同状态的对象实例](../../assets/advanced/005-class-object-instances.svg)
+
+*图 1 · 类定义默认属性，实例保有各自状态；自绘教学示意图，非 UE5 编辑器截图。*
+
+**离线互动练习：**[选择 TargetEnemy、扣血、Spawn 新实例与 Accessed None 模拟器](../../demos/advanced/005-class-object-reference-lab.html)。
+
 ## 一、从类型、实例和引用看同一个敌人
 
 先记一句：
@@ -486,6 +492,10 @@ Set Actor Location
 ```
 
 ---
+
+![图 2：Class Reference 与 Object Reference 的职责对照](../../assets/advanced/005-class-vs-object-reference.svg)
+
+*图 2 · Class Reference 指向类型，Object Reference 指向具体已有对象；自绘教学示意图。*
 
 ## 八、Class Reference 又是什么？
 
@@ -1452,3 +1462,12 @@ Class Reference
 ```
 
 这会第一次把你现在学的 **Blueprint Reference** 正式连接到 **UE 内存、资源加载和包体管理**。
+
+
+---
+
+## UE_DAY 配套实验补充（2026-12-17）
+
+原第 5 课正文、蓝图实验、源码概念与官方课程保留；本次补充两张中文 SVG 及单文件离线交互模拟器。可结合 [Epic Actor Communication](https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-communication-in-unreal-engine?application_version=5.8) 与 [Blueprint Essentials: Object and Class Variables（Unreal Engine 官方视频，UE4.2 演示）](https://www.youtube.com/watch?v=xu7ymhN_7Lo) 阅读。交互器仅模拟对象创建、实例引用与状态变化，不模拟 Editor 对未覆盖实例默认值的传播，也不代替真实 Blueprint 执行。编辑器与 Android 真机行为本次未重新实测；发布不代表已学习或已掌握。
+
+[下一课](006-hard-soft-references-reference-viewer.md) · [进阶目录](../README.md) · [独立进度](../../../ADVANCED_PROGRESS.md)

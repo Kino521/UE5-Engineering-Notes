@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第14课 · GPU Readback 同步与异步模拟实验</title>
+<style>body{font:16px/1.6 "Microsoft YaHei",system-ui,sans-serif;background:#f5f7fb;color:#25364b;max-width:900px;margin:auto;padding:20px}*{box-sizing:border-box}h1{font-size:25px;margin:0}.muted{color:#65788c}.card{padding:16px;background:white;border:1px solid #d6e1ec;border-radius:13px;margin:14px 0}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{display:grid;gap:7px}select,button{padding:10px;border-radius:8px;border:1px solid #b4c6dc;font:inherit;color:#243d55}button{background:#f0f7ff;cursor:pointer}button:hover{background:#e3f0fb}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.stat{padding:10px;border:1px solid #d8e3ee;background:#f7faff;border-radius:8px}.stat b{font-size:21px;display:block}.log{white-space:pre-wrap;min-height:140px;background:#f7f9fc;border-radius:8px;padding:12px;font-size:14px}.stage{display:flex;align-items:center;gap:8px;margin:10px 0}.stage b{flex:0 0 140px}.progress{height:25px;flex:1;background:#f0f3f8;border-radius:7px;overflow:hidden}.bar{height:100%;background:#b8d8f5;width:0;transition:width .2s}.warning{padding:12px;background:#fff4e0;border-left:4px solid #d3ac64;border-radius:8px}
+@media(max-width:600px){.controls,.stats{grid-template-columns:1fr}h1{font-size:21px}.stage b{flex-basis:90px;font-size:13px}}</style></head>
+<body><h1>第 14 课 · GPU Readback 等待实验</h1><p class="muted">离线模拟器：用按钮推进“GPU 工作 / 拷贝 / 就绪”状态，不实际运行 GPU 或测量毫秒。目的是区分同步等结果与异步轮询。</p>
+<div class="card"><div class="controls"><label>读回分辨率<select id="size"><option value="256">256×256 RGBA8</option><option value="512">512×512 RGBA8</option><option value="1920">1920×1080 RGBA8</option></select></label><label>读取方式<select id="mode"><option value="sync">同步：立即等到结果</option><option value="async">异步：之后检查就绪</option></select></label></div>
+<div class="stats"><div class="stat"><small>理论像素载荷</small><b id="bytes"></b></div><div class="stat"><small>GPU 阶段</small><b id="gpuState"></b></div><div class="stat"><small>CPU 状态</small><b id="cpuState"></b></div></div>
+<div class="controls"><button id="request">提交读回请求</button><button id="advance">推进 GPU 一个阶段</button><button id="poll">检查 IsReady / 领取结果</button><button id="reset">清空实验</button></div>
+<p id="tip" class="warning"></p></div>
+<div class="card"><strong>概念时间线</strong><div class="stage"><b>GPU 工作</b><div class="progress"><div class="bar" id="gpuBar"></div></div></div><div class="stage"><b>CPU 结果</b><div class="progress"><div class="bar" id="cpuBar"></div></div></div></div>
+<div class="card"><strong>操作日志</strong><div id="log" class="log" role="status" aria-live="polite"></div></div>
+<p class="muted">理解边界：EnqueueCopy 是提交请求，不是拿到字节。IsReady 满足后，还必须在合法调用上下文 Lock、按 Row Pitch 拷贝、Unlock。模拟器只展示逻辑顺序。</p>
+<script>
+const E=id=>document.getElementById(id);let stage=0,asked=false,received=false,logs=[];
+function reset(){stage=0;asked=false;received=false;logs=["基线：尚未提交请求。"];draw()}
+function say(s){logs.push("• "+s);draw()}
+function draw(){
+let size=Number(E("size").value),w=size===1920?1920:size,h=size===1920?1080:size,bytes=w*h*4;
+E("bytes").textContent=(bytes/1048576).toFixed(2)+" MiB";
+E("gpuState").textContent=["空闲","排队中","复制中","已就绪"][stage];
+let mode=E("mode").value;
+E("cpuState").textContent=received?"已获取副本":!asked?"可运行":mode==="sync"&&stage<3?"需要等待": "可继续运行";
+E("gpuBar").style.width=(stage/3*100)+"%";E("cpuBar").style.width=received?"100%":"0%";
+E("tip").textContent=mode==="sync"?"同步假设：要求立即拿到最新 GPU 结果时，CPU 可能不得不等待队列完成，具体毫秒无法从载荷计算。":"异步假设：先提交复制，CPU 继续做别的工作；稍后再查 IsReady，可能接受较旧帧数据。";
+E("log").textContent=logs.slice(-9).join("\n")
+}
+E("request").onclick=()=>{asked=true;received=false;stage=1;say("EnqueueCopy：提交读回请求，GPU 尚未完成；实际命令可能排在其它 GPU 工作之后。")};
+E("advance").onclick=()=>{if(!asked)return say("请先提交请求。");stage=Math.min(3,stage+1);say(["","GPU 请求已排队","GPU 开始处理复制","GPU 复制完成，对应暂存数据就绪"][stage])};
+E("poll").onclick=()=>{if(!asked)return say("没有待处理的 Readback。");if(stage<3)return say("IsReady = false。"+(E("mode").value==="sync"?"如果本帧一定要值，CPU 只能等；不建议在每帧强制同步。":"此时返回 Not Ready，让游戏继续运行。"));received=true;say("IsReady=true → 合法上下文 Lock → 按 Row Pitch 拷贝 CPU Buffer → Unlock；结果可供业务使用。")};
+E("reset").onclick=reset;E("size").onchange=draw;E("mode").onchange=draw;reset();
+</script></body></html>

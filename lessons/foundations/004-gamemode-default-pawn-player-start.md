@@ -24,6 +24,13 @@ GameMode
 
 > **当你点击 Play 时，UE 到底怎么知道该创建哪个 PlayerController、哪个 Character，并把玩家放在哪里？**
 
+![图 1：GameMode 在正常启动流程中选择 Pawn 并生成角色](../../assets/advanced/004-gamemode-spawn-chain.svg)
+
+*图 1 · 规则、类型、出生点和控制权分别有不同职责。自绘教学示意图，非真实 UE5 截图。*
+
+**配套离线互动：**[GameMode Override / PlayerStart / 预放 Pawn 模拟器](../../demos/advanced/004-gamemode-spawn-lab.html)。
+
+
 在 UE 5.8 的 Gameplay Framework 中，`GameMode` 定义本局的规则和默认 Gameplay 类。单人游戏在本机创建这个实例。联网时，服务器为游戏世界创建权威 GameMode，玩家的出生流程由它组织。 [UE 5.8 API · AGameModeBase](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/AGameModeBase?application_version=5.8)
 
 ## 配套官方课程
@@ -390,6 +397,10 @@ GameMode Override
 ```
 
 ---
+
+![图 2：预放角色与默认生成 Pawn 的来源对照](../../assets/advanced/004-pawn-spawn-sources.svg)
+
+*图 2 · 看到两个角色时先追问谁创建了它们，再看 PlayerController Possess 谁。自绘教学示意图。*
 
 ## 九、为什么改了 GameMode，仍然生成旧角色？
 
@@ -959,3 +970,12 @@ BP_Enemy Class
 ```
 
 答案：不是。下一课会把这三个概念彻底拆开。
+
+
+---
+
+## 迁移后补充 · 图文与交互练习
+
+本课已归档于 `Kino521/UE_DAY/engineering-notes`，保留原第 4 课编号，不占用独立 50 天体系的 Day004。2026-12-16 新增两张自绘中文 SVG 和一个离线交互模拟器；Epic 的 [设置 GameMode 教程](https://dev.epicgames.com/documentation/zh-cn/unreal-engine/setting-up-a-game-mode-in-unreal-engine?application_version=5.8)、[Player Start 文档](https://dev.epicgames.com/documentation/en-us/unreal-engine/player-start-actor-in-unreal-engine?application_version=5.8) 与 [官方 GameMode 视频（UE4.8 演示）](https://www.youtube.com/watch?v=r2flZ-rqQ2k) 已核对。本次没有重新运行 UE Editor，故未实测画面与实际 Spawn 时序，用户学习掌握情况仍未确认。
+
+[上一课](003-enhanced-input-character-movement.md) · [进阶归档进度](../../../ADVANCED_PROGRESS.md)

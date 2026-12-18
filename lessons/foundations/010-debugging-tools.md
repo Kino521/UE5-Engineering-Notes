@@ -19,6 +19,13 @@ LogLesson10: Init complete
 
 再把测试同事的描述拆开。我们看到了两行文字，怀疑有两次调用，还怀疑它们造成了卡顿。每往前推一步，都缺一份证据。今天我们自己设计一套能把这三件事分开的调试系统。
 
+![图 1：两次请求进入，但去重后实际初始化只执行一次](../../assets/advanced/010-dedupe-requests-vs-work.svg)
+
+*图 1 · 两次 Enter 不一定代表两次 Work，关键是把真实工作计时范围放在去重分支之后。教学示意图，非 Unreal Insights 实测截图。*
+
+**离线交互实验：**[打开/关闭去重、切换日志接收端、比较 check / verify 求值行为](../../demos/advanced/010-log-trace-dedupe-lab.html)。
+
+
 ## 二、从零设计，先给每次调用编号（8 分钟）
 
 最简单的方案是在函数入口放一个局部静态计数器，随后打印序号。先假设所有调用都在游戏线程上。连续看到 1、2，说明这份计数器被递增了两次。若看到 1、1 呢？
@@ -44,6 +51,11 @@ LogLesson10: Init complete
 **第三个困难是时间。** 断点能找到第二次调用的发起者，但你停在那里读了半分钟，这一帧的耗时已经失去比较价值。如果目标是解释卡顿，就要让程序继续运行，保留带时间信息的事件。
 
 现在再看 UE 里的日志、断言和 Trace，每一组设施都有了具体的设计约束。这是根据需求做的教学推导，Epic 内部的开发先后顺序无法由这些接口推知。
+
+![图 2：UE_LOG、check / verify / ensure 与 CPU Trace 分别留下什么证据](../../assets/advanced/010-debugging-three-evidence-layers.svg)
+
+*图 2 · Logging 记录事实、断言负责不变量与失败策略、CPU Trace 测量实际工作区间。三个工具的证据层不同，不应用日志行数推断真实执行次数。自绘教学示意图。*
+
 
 ## 四、UE 怎样分配这些职责？（8 分钟）
 
@@ -249,3 +261,13 @@ void ALessonProbe::BeginPlay()
 - [Unreal Insights Trace Quick Start Guide（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/trace-quick-start-guide-in-unreal-engine?application_version=5.8)：启动、采集与打开 Trace 的图文教程。
 
 官方视频：[Profiling with Purpose: Performance Lessons from a Real Unreal Project | Unreal Fest Stockholm 2025](https://www.youtube.com/watch?v=C-AjCqjKRSs) · [Epic 学习页面](https://dev.epicgames.com/community/learning/tutorials/qEzo/unreal-engine-profiling-with-purpose-performance-lessons-from-a-real-unreal-project)。发布者为 Unreal Engine 官方，公开页面标注 UE 5.6/5.7；其主题是实际项目性能定位方法。已核实公开标题、版本与描述，未逐段观看或复核视频，不引用其具体实验数据。
+
+---
+
+## UE_DAY 配套图文与交互实验（2026-12-17）
+
+本课保留原架构推导版的日志接收链、断言编译配置、Trace 埋点、A/B 实验和 Android 真机排错步骤。新增两张中文 SVG 和一个无需外部依赖的交互 HTML：修改 `lesson10.Dedupe` 的教学模拟值，可比较 Enter/Work/Complete/Skip；改变日志接收端数，理解可见日志副本不必然对应两次调用；切换“检查开启/关闭”，观察模型中 `check` 与 `verify` 对包含副作用的表达式的区别。
+
+注意：此模拟器不执行真正的 UE C++ 宏，也不读取具体项目的编译配置；实际 `check` / `verify` / `ensure` 的行为须对照 [Epic 官方 Asserts（UE 5.8）](https://dev.epicgames.com/documentation/en-us/unreal-engine/asserts-in-unreal-engine?application_version=5.8)、源码预处理结果和构建设置。建议配合 [Unreal Insights 官方资料](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) 验证工作区间。对应官方视频 [Profiling with Purpose · Unreal Fest Stockholm 2025](https://www.youtube.com/watch?v=C-AjCqjKRSs) 是较接近的真实工程剖析实践，不是日志宏专项视频；不从其内容中推断本课实验的实测值。本次未编译运行 UE5.8 / Android 工程，学习掌握状态未确认。
+
+[上一课](009-game-render-rhi-gpu-threads.md) · [进阶课程目录](../README.md) · [归档进度](../../../ADVANCED_PROGRESS.md)

@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UE5 第12课 RDG Pass与瞬态纹理实验</title>
+<style>:root{font-family:"Microsoft YaHei",system-ui,sans-serif;color:#26364a;background:#f5f7fb}*{box-sizing:border-box}body{max-width:930px;margin:auto;padding:22px}h1{font-size:25px;margin:0}p{line-height:1.65}.muted{color:#68788b}.panel{background:#fff;border:1px solid #d6e0ec;padding:17px;border-radius:14px;margin:14px 0}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{font:inherit;padding:11px;border:1px solid #aabed7;background:#f4f9ff;color:#244262;border-radius:8px;cursor:pointer}button:hover{background:#e7f2ff}button.active{background:#e6f7ef;border-color:#17916e}.passlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pass{min-height:92px;background:#f1f5f9;border:1px solid #cad7e6;border-radius:9px;padding:12px 7px;text-align:center}.pass.active{background:#e7f8ee;border-color:#1b9572}.pass.culled{background:#fff1e0;border-color:#ddb678;text-decoration:line-through}.pass h3{font-size:16px;margin:2px}.pass small{font-size:12px;color:#53657b}.row{display:flex;gap:10px;align-items:center;margin:9px 0}.row strong{flex:0 0 103px}.timeline{position:relative;background:#f0f4f9;border-radius:8px;width:100%;height:39px;overflow:hidden}.bar{position:absolute;top:6px;height:27px;border-radius:7px;padding:4px;font-size:13px;text-align:center}.metric{background:#f7f9fc;border:1px solid #d6e0ea;padding:12px;border-radius:9px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}#log{white-space:pre-wrap;background:#f5f8fc;border-radius:9px;padding:10px;min-height:95px;line-height:1.6;font-size:14px}@media(max-width:620px){.passlist{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:1fr}h1{font-size:22px}}</style>
+</head><body><h1>第 12 课 · 画面没用到的 Pass，为什么还能删掉？</h1><p class="muted">离线 RDG 概念模拟器：声明 Pass 读写关系，观察无输出 Pass 被剪枝以及瞬态资源复用。不是 UE5.8 的真实 Render Graph、GPU 显存计数或完整调度器。</p>
+<section class="panel"><strong>一张简化的 Render Dependency Graph</strong><p>Depth 写 DepthTex；Base 写 SceneColor；Post 读取二者写 PostOutput；Present 读取 PostOutput；UnusedDebug 写从未被消费的 DebugTexture。</p><div class="passlist" id="passes"></div>
+<div class="buttons"><button id="cull">r.RDG.CullPasses 模拟：开</button><button id="sideeffect">让 UnusedDebug 带外部副作用：否</button><button id="immediate">ImmediateMode：关</button><button id="reset">恢复基线</button></div><p id="state"></p></section>
+<section class="panel"><strong>实验 B：瞬态纹理生命周期</strong><p>两个逻辑纹理各 8 MiB，A 只在 Pass 1～2 使用，B 只在 Pass 4～5 使用。区间不重叠并且兼容时，有机会复用同一份底层分配。</p><div class="row"><strong>Transient A</strong><div class="timeline"><div class="bar" style="left:0;width:35%;background:#b8d9ff">Pass 1～2</div></div></div>
+<div class="row"><strong>Transient B</strong><div class="timeline"><div class="bar" style="left:55%;width:35%;background:#b6e6c8">Pass 4～5</div></div></div>
+<div class="buttons"><button id="alias">允许兼容的别名分配：开</button><button id="overlap">让 A/B 生命周期重叠：否</button></div>
+<div class="metrics"><div class="metric"><strong>教学模型预计峰值分配</strong><p id="memory"></p></div><div class="metric"><strong>为什么不是永远省一半？</strong><p id="reason"></p></div></div></section>
+<section class="panel"><strong>调试提醒与操作记录</strong><div id="log" role="status"></div><p class="muted">在真正的 UE5.8 中，可以结合 RDG Insights 的 Pass Culling、Transient Memory、Resource Lifetime 轨道验证；切换 r.RDG.ImmediateMode 会改变图优化行为，只能用于诊断而非对比最终游戏性能。</p></section>
+<script>
+let cull=true,sideeffect=false,immediate=false,alias=true,overlap=false,logs=["初始：UnusedDebug 无外部消费，模型默认可剔除。"];
+const el=id=>document.getElementById(id);
+const passdef=[["Depth","写 DepthTex"],["Base","写 SceneColor"],["Post","读 Depth / Color"],["Present","输出屏幕"],["UnusedDebug","写无人读取的资源"]];
+function draw(){
+const removed=cull&&!immediate&&!sideeffect;
+const box=el("passes");box.textContent="";
+passdef.forEach((p,i)=>{const d=document.createElement("div");d.className="pass"+(i===4&&removed?" culled":" active");const h=document.createElement("h3");h.textContent=p[0];const s=document.createElement("small");s.textContent=i===4&&removed?"模拟被 Graph Cull":p[1];d.append(h,s);box.append(d)});
+el("state").textContent="Graph 设置：CullPasses="+(cull?"1":"0")+", ImmediateMode="+(immediate?"1":"0")+", UnusedDebug Side Effect="+(sideeffect?"有":"无")+"。"+(removed?"UnusedDebug 可以被丢弃（教学场景）。":"UnusedDebug 本轮保留，不能简单按“未被读取”断言所有场景都应被删除。");
+const canAlias=alias&&!overlap&&!immediate;
+el("memory").textContent=canAlias?"8 MiB（理想复用）":"16 MiB（不复用或区间重叠）";
+el("reason").textContent=immediate?"ImmediateMode 为调试跳过诸多 Graph 优化，不能用来判断正式构建的别名效率。":overlap?"A 与 B 同时活跃，无法复用这组示意资源的同一份分配。":alias?"生命周期不重叠仅是必要条件之一，格式、用途、设备支持和真实分配器还要兼容。":"关闭别名后，假设两张独立纹理各占 8 MiB。";
+el("cull").textContent="r.RDG.CullPasses 模拟："+(cull?"开":"关");
+el("sideeffect").textContent="UnusedDebug 带副作用："+(sideeffect?"是":"否");
+el("immediate").textContent="ImmediateMode："+(immediate?"开":"关");
+el("alias").textContent="兼容别名分配："+(alias?"开":"关");
+el("overlap").textContent="A/B 生命周期重叠："+(overlap?"是":"否");
+el("log").textContent=logs.slice(-8).join("\n");
+}
+function note(s){logs.push("• "+s);draw()}
+el("cull").onclick=()=>{cull=!cull;note("修改 Pass Culling 模型。")};
+el("sideeffect").onclick=()=>{sideeffect=!sideeffect;note("UnusedDebug 的外部副作用标志改变。真实 RDG 需通过 Pass Flags/输出和资源使用声明满足约束。")};
+el("immediate").onclick=()=>{immediate=!immediate;note("调试 ImmediateMode 切换：会影响 Graph 的编译、别名和 Pass Culling；不能用作同条件性能对比。")};
+el("alias").onclick=()=>{alias=!alias;note("是否允许两个兼容的非重叠瞬态分配复用。")};
+el("overlap").onclick=()=>{overlap=!overlap;note("调整 A/B 生命周期重叠：资源复用必须遵守真实依赖与使用区间。")};
+el("reset").onclick=()=>{cull=true;sideeffect=false;immediate=false;alias=true;overlap=false;logs=["重置：恢复纯教学模型的默认假设。"];draw()};
+draw();
+</script></body></html>

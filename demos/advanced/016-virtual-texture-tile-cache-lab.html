@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 16 课 · Streaming Virtual Texturing Tile 缓存</title>
+<style>
+:root{font-family:"Microsoft YaHei",system-ui,sans-serif;color:#25364b;background:#f5f7fb}*{box-sizing:border-box}
+body{max-width:920px;margin:auto;padding:22px}h1{font-size:25px;margin:0}p{line-height:1.65}.muted{color:#66788d}
+.panel{background:#fff;border:1px solid #d5dfeb;border-radius:13px;padding:17px;margin:14px 0}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+button,select{font:inherit;border:1px solid #a9c0dd;border-radius:8px;background:#f4f9ff;padding:11px;color:#284561;cursor:pointer}
+button:hover{background:#e6f3ff}
+.world{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-width:515px;margin:10px auto}
+.tile{aspect-ratio:1.0;padding:2px;border:1px solid #bdcbda;border-radius:5px;background:#e9edf4;font-size:12px}
+.tile.on{background:#b7e7cb;border-color:#389975}.tile.request{background:#ffe0a9;border-color:#da9e4f}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stat{padding:12px;background:#f5f9fe;border:1px solid #d9e3ed;border-radius:9px}
+.stat strong{display:block;font-size:24px}.cache{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.page{padding:6px 9px;border-radius:7px;background:#e6f7ec;border:1px solid #b5d6c1;font-size:13px}
+#log{white-space:pre-wrap;background:#f7f9fc;border-radius:9px;padding:11px;min-height:110px;font-size:14px;line-height:1.6}
+@media(max-width:640px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:21px}.tile{font-size:10px}}
+</style></head><body>
+<h1>第 16 课 · 如果 GPU 只看见一个角落，为什么还要缓存整张图？</h1>
+<p class="muted">本页是可离线操作的 Virtual Texture <b>逻辑页面缓存</b>模型。点击格子表示访问一个逻辑 Tile；绿色表示被物理缓存命中，黄色表示本轮新加载。真正的 UE5 Feedback、SVT Cook 数据、GPU Upload 和异步延迟更复杂。</p>
+<div class="panel">
+<strong>Physical Tile Pool 容量</strong>
+<p><label>页面数量 <select id="capacity"><option value="4">4 页（容易抖动）</option><option value="8">8 页</option><option value="16" selected>16 页</option><option value="32">32 页</option></select></label></p>
+<div class="controls">
+<button id="view">访问视野内 2×2 Tile</button>
+<button id="pan">将摄像机移到下一个区域</button>
+<button id="revisit">重新访问上一个区域</button>
+<button id="random">随机请求 6 个 Tile</button>
+<button id="clear">清空缓存与统计</button>
+<button id="reset">重置全部</button></div>
+<div class="world" id="world" aria-label="8×8 虚拟纹理 Tile 网格"></div>
+<p class="muted">橙色：本次刚载入的 Tile。绿色：当前已在物理页缓存中。灰色：缓存中不存在该 Tile。访问不意味着纹理资产必须立即变成清晰；这是简化的命中/淘汰演示。</p>
+</div>
+<div class="panel"><strong>教学统计</strong>
+<div class="stats">
+<div class="stat"><small>请求次数</small><strong id="requests">0</strong></div>
+<div class="stat"><small>命中</small><strong id="hits">0</strong></div>
+<div class="stat"><small>缺页</small><strong id="misses">0</strong></div>
+<div class="stat"><small>淘汰</small><strong id="evictions">0</strong></div>
+</div>
+<p id="status"></p>
+<strong>已驻留页面（从最早使用到最近使用）</strong><div id="cache" class="cache"></div>
+<div id="log" role="status" aria-live="polite"></div></div>
+<div class="panel"><strong>读懂示意后的工程问题</strong><p>如果 4 页物理缓存需要应付连续切换的多个 2×2 视野，可能会反复加载刚被淘汰的 Tile。真实 UE 调查应使用 <b>stat virtualtexturing</b>、<b>stat virtualtexturememory</b>、<b>r.VT.Residency.Show 1</b> 和 <b>r.VT.DumpPoolUsage</b>，确认是 Pool 不足、错误采样请求，还是 I/O 未完成。</p></div>
+<script>
+let resident=[],hits=0,misses=0,requests=0,evictions=0,viewX=0,viewY=0,prevX=null,prevY=null,recent=new Set(),history=[];
+const el=x=>document.getElementById(x);
+function key(x,y){return y*8+x}
+function label(id){return "("+id%8+","+Math.floor(id/8)+")"}
+function access(id){
+requests++;const i=resident.indexOf(id);
+if(i>=0){hits++;resident.splice(i,1);resident.push(id);return "命中 "+label(id)}
+misses++;const cap=Number(el("capacity").value);
+if(resident.length>=cap){const evicted=resident.shift();evictions++;resident.push(id);return "缺页 "+label(id)+"；淘汰 "+label(evicted)}
+resident.push(id);return "缺页 "+label(id)+"；占用一个物理缓存页"
+}
+function draw(){
+el("requests").textContent=requests;el("hits").textContent=hits;el("misses").textContent=misses;el("evictions").textContent=evictions;
+el("status").textContent="当前 Physical Pool： "+resident.length+" / "+el("capacity").value+" 页；命中率 "+(requests?Math.round(hits/requests*100):0)+"%。这是页面个数模型，非实际 GPU 字节数。";
+const box=el("world");box.textContent="";
+for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+const id=key(x,y),button=document.createElement("button");
+button.type="button";button.textContent=x+","+y;button.className="tile"+(recent.has(id)?" request":resident.includes(id)?" on":"");
+button.title="请求虚拟 Tile "+label(id);button.onclick=function(){recent=new Set();const before=resident.includes(id);history.push("• "+access(id));if(!before)recent.add(id);draw()};box.append(button)
+}
+const mem=el("cache");mem.textContent="";
+for(const id of resident){const tag=document.createElement("span");tag.className="page";tag.textContent=label(id);mem.append(tag)}
+el("log").textContent=history.slice(-9).join("\\n")||"点击 Tile 或下方按钮发起模拟页面请求。";
+}
+function requestView(x,y){recent=new Set();const msgs=[];for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const id=key(x+dx,y+dy),was=resident.includes(id);msgs.push(access(id));if(!was)recent.add(id)}history.push("• 本轮视野 "+x+","+y+" 共 4 个逻辑 Tile："+msgs.map(s=>s.split("；")[0]).join(" / "));draw()}
+function reset(){resident=[];hits=0;misses=0;requests=0;evictions=0;recent=new Set();history=[];viewX=0;viewY=0;prevX=null;prevY=null;el("capacity").value=16;draw()}
+el("view").onclick=function(){requestView(viewX,viewY)};
+el("pan").onclick=function(){prevX=viewX;prevY=viewY;viewX=(viewX+2)%8;viewY=(viewY+(viewX===0?2:0))%8;requestView(viewX,viewY)};
+el("revisit").onclick=function(){if(prevX===null){history.push("• 还没有前一个区域，先点击移动视野。");draw();return}requestView(prevX,prevY)};
+el("random").onclick=function(){recent=new Set();for(let i=0;i<6;i++){const id=Math.floor(Math.random()*64),was=resident.includes(id);history.push("• "+access(id));if(!was)recent.add(id)}draw()};
+el("clear").onclick=function(){resident=[];hits=0;misses=0;requests=0;evictions=0;recent=new Set();history=[];draw()};
+el("reset").onclick=reset;
+el("capacity").onchange=function(){const cap=Number(this.value);while(resident.length>cap){resident.shift();evictions++}history.push("• 调整缓存容量至 "+cap+" 页；超出部分按 LRU 淘汰。");recent=new Set();draw()};
+reset();
+</script></body></html>

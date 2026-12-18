@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img"><title>图13-1 Material Shader 和 Global Shader 的职责对照</title><desc>左边材质着色依赖 Mesh 和 Material，右边全局计算从 SRV 读取并向 UAV 输出，最终都由图形后端交给 GPU。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#24364a}.title{font-size:22px;font-weight:700}.main{font-size:19px;font-weight:700}.sub{font-size:15px}</style>
+<rect x="1" y="1" width="958" height="358" rx="16" fill="#fff" stroke="#d7e0ea"/>
+<text x="22" y="44" class="title">图 13-1 · 表面着色与独立 GPU 计算是不同职责</text>
+<rect x="27" y="68" width="439" height="241" rx="13" fill="#edf5ff" stroke="#b8d0ea"/>
+<rect x="495" y="68" width="439" height="241" rx="13" fill="#edfaf2" stroke="#b4d8c2"/>
+<text x="246" y="105" class="main" text-anchor="middle">Material Shader</text><text x="714" y="105" class="main" text-anchor="middle">Global Shader / Compute</text>
+<rect x="79" y="128" width="335" height="61" rx="9" fill="#dcecff" stroke="#b2cbe9"/>
+<text x="246" y="152" class="sub" text-anchor="middle">Mesh + Material Graph</text><text x="246" y="176" class="sub" text-anchor="middle">表面、纹理、材质参数</text>
+<rect x="546" y="128" width="335" height="61" rx="9" fill="#dcf3e4" stroke="#a6d3b9"/>
+<text x="714" y="152" class="sub" text-anchor="middle">FGlobalShader + HLSL</text><text x="714" y="176" class="sub" text-anchor="middle">输入 SRV，输出 UAV</text>
+<path d="M246 189 V215 M714 189 V215" stroke="#66778a" stroke-width="2.5"/>
+<rect x="79" y="215" width="335" height="65" rx="9" fill="#e4efff" stroke="#b2cbe9"/>
+<text x="246" y="244" class="main" text-anchor="middle">Mesh Pass / Shader</text><text x="246" y="268" class="sub" text-anchor="middle">参与可见几何的着色</text>
+<rect x="546" y="215" width="335" height="65" rx="9" fill="#e2f8eb" stroke="#a6d3b9"/>
+<text x="714" y="244" class="main" text-anchor="middle">RDG Compute Pass</text><text x="714" y="268" class="sub" text-anchor="middle">不必绑定某个特定网格</text>
+<text x="480" y="339" class="sub" text-anchor="middle">两种路径最终都可能通过 RHI / Vulkan / D3D12 / Metal 在 GPU 执行</text></svg>
