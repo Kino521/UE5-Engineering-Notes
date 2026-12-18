@@ -40,6 +40,8 @@
 | 127 | [游戏没重启，新下载的文件怎么就能读了？](packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15 · 连续案例版 |
 | 128 | [两个 Version.txt，谁说了算？](packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15 · 连续案例版 |
 | 129 | [补丁变小了，进地图怎么反而更卡了？](packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 · 连续案例版 |
+| 130 | [加密了，为什么还要签名？](packaging/130-pak-encryption-signing.md) | 已发布 · 2026-12-17 · 连续案例版 |
+| 131 | [从零写一个自己的 Pak 分析工具](packaging/131-pak-list-audit.md) | 已发布 · 2026-12-18 · 连续案例版 |
 
 ## 材质专项
 

@@ -34,6 +34,8 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | Pak 专项 | 127 | [游戏没重启，新下载的文件怎么就能读了？](lessons/packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15 · 连续案例版 |
 | Pak 专项 | 128 | [两个 Version.txt，谁说了算？](lessons/packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15 · 连续案例版 |
 | Pak 专项 | 129 | [补丁变小了，进地图怎么反而更卡了？](lessons/packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 · 连续案例版 |
+| Pak 专项 | 130 | [加密了，为什么还要签名？](lessons/packaging/130-pak-encryption-signing.md) | 已发布 · 2026-12-17 · 连续案例版 |
+| Pak 专项 | 131 | [从零写一个自己的 Pak 分析工具](lessons/packaging/131-pak-list-audit.md) | 已发布 · 2026-12-18 · 连续案例版 |
 | 关卡专题 | W01 | [UWorld、ULevel 与关卡加载架构：为什么打开地图不等于游戏已经开始？](lessons/world/001-world-level-loading-architecture.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W02 | [OpenLevel 与 LoadMap：为什么切关要重建游戏世界？](lessons/world/002-openlevel-loadmap-lifecycle.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W03 | [Seamless Travel：多人切关如何保留连接与状态？](lessons/world/003-seamless-travel-network-lifecycle.md) | 已发布 · 2026-12-15 |
