@@ -15,6 +15,7 @@
 | Pak 专项 | [129](lessons/packaging/129-pak-file-read-compression.md) | 逻辑读取、压缩块映射、ReaderPolicy、同步/异步、Oodle、编辑器 A/B 与 Android 性能 | 未确认 |
 | Pak 专项 | [130](lessons/packaging/130-pak-encryption-signing.md) | 摘要、AES、Pak 签名表、密钥 GUID、验证边界与版本授权 | 未确认 |
 | Pak 专项 | [131](lessons/packaging/131-pak-list-audit.md) | UnrealPak 清单、MountPoint、路径差集、退出码、证据边界、只读工具 | 未确认 |
+| Pak 专项 | [132](lessons/packaging/132-pak-iostore-zen-loader.md) | PackageId、FIoChunkId、Package Store、UTOC/UCAS、Zen Loader、IoDispatcher、双路径验证 | 未确认 |
 | 关卡专题 | [W01](lessons/world/001-world-level-loading-architecture.md) | UWorld、ULevel、FWorldContext、地图加载与流送状态边界 | 未确认 |
 | 关卡专题 | [W02](lessons/world/002-openlevel-loadmap-lifecycle.md) | Travel 请求、World 清理、LoadMap、Actor 与 Gameplay Framework 初始化、加载屏 | 未确认 |
 | 关卡专题 | [W03](lessons/world/003-seamless-travel-network-lifecycle.md) | ServerTravel、TransitionMap、FSeamlessTravelHandler、Actor 保留约束、玩家重新初始化 | 未确认 |
@@ -22,13 +23,13 @@
 | 关卡专题 | [W05](lessons/world/005-world-partition-runtime-streaming.md) | OFPA、Actor Descriptor、Runtime Hash/Cell、Streaming Source、Runtime Data Layer、HLOD | 未确认 |
 | 关卡专题 | [W06](lessons/world/006-map-cook-pak-iostore-android.md) | Cook 地图及依赖、Pak/IoStore 包访问边界、Mount 与 Package 可用性、Android 真机诊断 | 未确认 |
 
-[Pak 专项十课路线](lessons/packaging/PAK_SERIES.md) · 125–131 已发布连续案例，132–134 为课程设计，实际发布与学习验收分别记录。
+[Pak 专项十课路线](lessons/packaging/PAK_SERIES.md) · 125–132 已发布连续案例，133–134 为课程设计，实际发布与学习验收分别记录。
 
 [材质第一课 · 追踪一个像素](lessons/materials/trace-a-pixel/README.md) 已发布（2026-12-16）。先修实验涵盖 UV 采样、线性混合、延迟光照和着色器编译，学习状态未确认，不占主线课号。
 
 [材质加课 EX01 · 我只改了左边的颜色，为什么右边也变了？](lessons/materials/EX01-two-cubes-one-material.md) 已发布，学习状态未确认，不占用主线课号。
 
-当前已发布进阶最新课号：131。下一课计划：132，Pak 与 IoStore。第131课 Python 合成日志单测通过，实际 UE 验收未确认。Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座材质展厅](lessons/materials/MATERIAL_SERIES.md)，预计主线 135–146，M01–M12 目前仅有课表，学习状态未确认。其余渲染专题暂缓。
+当前已发布进阶最新课号：132。下一课计划：133，Android 热更新与回退。第132课引擎实验未验收。第131课 Python 合成日志单测通过，实际 UE 验收未确认。Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座材质展厅](lessons/materials/MATERIAL_SERIES.md)，预计主线 135–146，M01–M12 目前仅有课表，学习状态未确认。其余渲染专题暂缓。
 
 独立关卡专题：W01–W06 六课讲义均已发布，均附 UE 编辑器操作路径与验证练习；用户实际完成及掌握尚未确认。建议按 W01 → W06 依次完成实验，后续回到 Pak 专项主线，不占用进阶主线课号。
 
@@ -41,4 +42,4 @@
 
 第 13–16 课：Global Shader / GPU Readback / Texture Streaming / Streaming Virtual Texturing 为新编衔接课程，**原历史主题与原稿未经确认**；配套中文 SVG 与离线交互 HTML 已同步归位。上述各课学习掌握状态均为**未确认**。
 
-第 130、131 课为正式 Pak 连载，已发布；下一课计划第 132 课。第 131 课的 Python 合成日志测试结果不能代替 UE5.8 真实 Pak/Android 验收。唯一日常上传仓库为此仓库的 main 分支，见[归位记录](MIGRATION_STATUS.md)。
+第 130–132 课为正式 Pak 连载，已发布；下一课计划第 133 课。第 131 课的 Python 合成日志测试结果不能代替 UE5.8 真实 Pak/Android 验收。唯一日常上传仓库为此仓库的 main 分支，见[归位记录](MIGRATION_STATUS.md)。
