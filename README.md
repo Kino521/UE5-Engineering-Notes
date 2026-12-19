@@ -45,6 +45,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | Pak 专项 | 130 | [加密了，为什么还要签名？](lessons/packaging/130-pak-encryption-signing.md) | 已发布 · 2026-12-17 · 连续案例版 |
 | Pak 专项 | 131 | [从零写一个自己的 Pak 分析工具](lessons/packaging/131-pak-list-audit.md) · [Python 工具](lessons/packaging/131-tool/pak_audit.py) | 已发布 · 2026-12-18 · 连续案例版 |
 | Pak 专项 | 132 | [有了 Pak，为什么还要引入 IoStore？](lessons/packaging/132-pak-iostore-zen-loader.md) | 已发布 · 2026-12-18 · 连续案例版 |
+| Pak 专项 | 133 | [给手游设计一套能回退的热更新系统](lessons/packaging/133-android-patch-rollback.md) | 已发布 · 2026-12-19 · 连续案例版 |
 | 关卡专题 | W01 | [UWorld、ULevel 与关卡加载架构：为什么打开地图不等于游戏已经开始？](lessons/world/001-world-level-loading-architecture.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W02 | [OpenLevel 与 LoadMap：为什么切关要重建游戏世界？](lessons/world/002-openlevel-loadmap-lifecycle.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W03 | [Seamless Travel：多人切关如何保留连接与状态？](lessons/world/003-seamless-travel-network-lifecycle.md) | 已发布 · 2026-12-15 |
@@ -61,4 +62,4 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 
 ## 归档调整说明（2026-12-18）
 
-第 11–12 课属于根据已核实历史主题的重建版，原稿未找回；第 13–16 课为新编过渡课，原历史主题/正文未核实。第 130–132 课为已发表的 Pak 主线课程，下一课依实际状态接续第 133 课。所有课程是否经过本地 UE/Android 实测及用户是否真正掌握，仍按正文独立说明。后续只向本仓库提交。
+第 11–12 课属于根据已核实历史主题的重建版，原稿未找回；第 13–16 课为新编过渡课，原历史主题/正文未核实。第 130–133 课为已发表的 Pak 主线课程，下一课依实际状态接续第 134 课。所有课程是否经过本地 UE/Android 实测及用户是否真正掌握，仍按正文独立说明。后续只向本仓库提交。

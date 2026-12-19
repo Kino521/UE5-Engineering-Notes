@@ -56,6 +56,7 @@
 | 130 | [加密了，为什么还要签名？](packaging/130-pak-encryption-signing.md) | 已发布 · 2026-12-17 · 连续案例版 |
 | 131 | [从零写一个自己的 Pak 分析工具](packaging/131-pak-list-audit.md) · [Python 工具](packaging/131-tool/pak_audit.py) | 已发布 · 2026-12-18 · 连续案例版 |
 | 132 | [有了 Pak，为什么还要引入 IoStore？](packaging/132-pak-iostore-zen-loader.md) | 已发布 · 2026-12-18 · 连续案例版 |
+| 133 | [给手游设计一套能回退的热更新系统](packaging/133-android-patch-rollback.md) · [实验记录](packaging/133-lab-record.md) | 已发布 · 2026-12-19 · 连续案例版 |
 
 ## 材质专项
 
