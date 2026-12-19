@@ -57,6 +57,7 @@
 | 131 | [从零写一个自己的 Pak 分析工具](packaging/131-pak-list-audit.md) · [Python 工具](packaging/131-tool/pak_audit.py) | 已发布 · 2026-12-18 · 连续案例版 |
 | 132 | [有了 Pak，为什么还要引入 IoStore？](packaging/132-pak-iostore-zen-loader.md) | 已发布 · 2026-12-18 · 连续案例版 |
 | 133 | [给手游设计一套能回退的热更新系统](packaging/133-android-patch-rollback.md) · [实验记录](packaging/133-lab-record.md) | 已发布 · 2026-12-19 · 连续案例版 |
+| 134 | [玩家还在游戏里，怎么安全地换掉旧资源？](packaging/134-pak-unmount-lifecycle.md) · [实验记录](packaging/134-lab-record.md) | 已发布 · 2026-12-20 · 连续案例版 |
 
 ## 材质专项
 
