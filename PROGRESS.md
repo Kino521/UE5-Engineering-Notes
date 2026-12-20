@@ -24,6 +24,7 @@
 | 关卡专题 | [W04](lessons/world/004-level-streaming-state-lifecycle.md) | ULevelStreaming 状态、异步加载、AddToWorld、可见性、内存与卡顿 | 未确认 |
 | 关卡专题 | [W05](lessons/world/005-world-partition-runtime-streaming.md) | OFPA、Actor Descriptor、Runtime Hash/Cell、Streaming Source、Runtime Data Layer、HLOD | 未确认 |
 | 关卡专题 | [W06](lessons/world/006-map-cook-pak-iostore-android.md) | Cook 地图及依赖、Pak/IoStore 包访问边界、Mount 与 Package 可用性、Android 真机诊断 | 未确认 |
+| 材质专项 | [135](lessons/materials/135-material-slots-component-override.md) | M01：几何共享、Section/Slot、组件材质覆盖 | 未确认 |
 
 [Pak 专项十课路线](lessons/packaging/PAK_SERIES.md) · 125–134 已发布连续案例，实际发布与学习验收分别记录。
 
@@ -31,7 +32,7 @@
 
 [材质加课 EX01 · 我只改了左边的颜色，为什么右边也变了？](lessons/materials/EX01-two-cubes-one-material.md) 已发布，学习状态未确认，不占用主线课号。
 
-当前已发布进阶最新课号：134。下一课计划：135，材质 M01。第134课 C++、Blueprint、容器和真机实验待验收。第133课 C++ 与故障注入实验未验收。第132课引擎实验未验收。第131课 Python 合成日志单测通过，实际 UE 验收未确认。Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座材质展厅](lessons/materials/MATERIAL_SERIES.md)，预计主线 135–146，M01–M12 目前仅有课表，学习状态未确认。其余渲染专题暂缓。
+当前已发布进阶最新课号：135。下一课计划：136，材质 M02。第135课 C++、Blueprint、Android 和 Insights 实验待验收。第134课 C++、Blueprint、容器和真机实验待验收。第133课 C++ 与故障注入实验未验收。第132课引擎实验未验收。第131课 Python 合成日志单测通过，实际 UE 验收未确认。Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座材质展厅](lessons/materials/MATERIAL_SERIES.md)，预计主线 135–146，M01 已发布，M02–M12 待发布，学习状态未确认。其余渲染专题暂缓。
 
 独立关卡专题：W01–W06 六课讲义均已发布，均附 UE 编辑器操作路径与验证练习；用户实际完成及掌握尚未确认。建议按 W01 → W06 依次完成实验，后续回到 Pak 专项主线，不占用进阶主线课号。
 
@@ -44,4 +45,4 @@
 
 第 13–16 课：Global Shader / GPU Readback / Texture Streaming / Streaming Virtual Texturing 为新编衔接课程，**原历史主题与原稿未经确认**；配套中文 SVG 与离线交互 HTML 已同步归位。上述各课学习掌握状态均为**未确认**。
 
-第 130–134 课为正式 Pak 连载，已发布；下一课计划第 135 课（材质 M01）。第 131 课的 Python 合成日志测试结果不能代替 UE5.8 真实 Pak/Android 验收。唯一日常上传仓库为此仓库的 main 分支，见[归位记录](MIGRATION_STATUS.md)。
+第 130–134 课为正式 Pak 连载，已发布；第 135 课（材质 M01）已发布；下一课第 136 课（材质 M02）。第 131 课的 Python 合成日志测试结果不能代替 UE5.8 真实 Pak/Android 验收。唯一日常上传仓库为此仓库的 main 分支，见[归位记录](MIGRATION_STATUS.md)。
