@@ -65,11 +65,12 @@
 
 [材质加课 EX01 · 我只改了左边的颜色，为什么右边也变了？](materials/EX01-two-cubes-one-material.md)（已发布，独立实验）。
 
-[材质专项 M01–M12 · 从两个立方体到一座材质展厅](materials/MATERIAL_SERIES.md)。计划在 Pak 第 134 课后连续讲授，预计主线 135–146。M01 已发布，M02–M12 待发布。
+[材质专项 M01–M12 · 从两个立方体到一座材质展厅](materials/MATERIAL_SERIES.md)。计划在 Pak 第 134 课后连续讲授，预计主线 135–146。M01–M02 已发布，M03–M12 待发布。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
 | 135 / M01 | [假如让你从零发明材质系统](materials/135-material-slots-component-override.md) | 已发布 · 2026-12-21 |
+| 136 / M02 | [同样是黄色，为什么一个像黄铜，另一个像塑料？](materials/136-pbr-metallic-roughness.md) | 已发布 · 2026-12-22 |
 
 ## 关卡专题
 

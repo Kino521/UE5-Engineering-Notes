@@ -14,7 +14,7 @@
 
 [材质加课 EX01 · 我只改了左边的颜色，为什么右边也变了？](lessons/materials/EX01-two-cubes-one-material.md)（已发布，约 30 分钟）。
 
-Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座材质展厅](lessons/materials/MATERIAL_SERIES.md)（M01 已发布，M02–M12 为计划）。
+Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座材质展厅](lessons/materials/MATERIAL_SERIES.md)（M01–M02 已发布，M03–M12 为计划）。
 
 | 模块 | 课次 | 主题 | 状态 |
 | --- | --- | --- | --- |
@@ -48,6 +48,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | Pak 专项 | 133 | [给手游设计一套能回退的热更新系统](lessons/packaging/133-android-patch-rollback.md) | 已发布 · 2026-12-19 · 连续案例版 |
 | Pak 专项 | 134 | [玩家还在游戏里，怎么安全地换掉旧资源？](lessons/packaging/134-pak-unmount-lifecycle.md) | 已发布 · 2026-12-20 · 连续案例版 |
 | 材质专项 | 135 | [M01：假如让你从零发明材质系统](lessons/materials/135-material-slots-component-override.md) | 已发布 · 2026-12-21 |
+| 材质专项 | 136 | [M02：同样是黄色，为什么一个像黄铜，另一个像塑料？](lessons/materials/136-pbr-metallic-roughness.md) | 已发布 · 2026-12-22 |
 | 关卡专题 | W01 | [UWorld、ULevel 与关卡加载架构：为什么打开地图不等于游戏已经开始？](lessons/world/001-world-level-loading-architecture.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W02 | [OpenLevel 与 LoadMap：为什么切关要重建游戏世界？](lessons/world/002-openlevel-loadmap-lifecycle.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W03 | [Seamless Travel：多人切关如何保留连接与状态？](lessons/world/003-seamless-travel-network-lifecycle.md) | 已发布 · 2026-12-15 |
@@ -64,4 +65,4 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 
 ## 归档调整说明（2026-12-18）
 
-第 11–12 课属于根据已核实历史主题的重建版，原稿未找回；第 13–16 课为新编过渡课，原历史主题/正文未核实。第 130–134 课为已发表的 Pak 主线课程，第 135 课（材质 M01）已发布，下一课第 136 课（M02）。所有课程是否经过本地 UE/Android 实测及用户是否真正掌握，仍按正文独立说明。后续只向本仓库提交。
+第 11–12 课属于根据已核实历史主题的重建版，原稿未找回；第 13–16 课为新编过渡课，原历史主题/正文未核实。第 130–134 课为已发表的 Pak 主线课程，第 135 课（材质 M01）已发布，第 136 课（M02）已发布，下一课第 137 课（M03）。所有课程是否经过本地 UE/Android 实测及用户是否真正掌握，仍按正文独立说明。后续只向本仓库提交。
