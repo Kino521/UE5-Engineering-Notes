@@ -8,6 +8,7 @@
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
 | 渲染 | [124](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | Upload、动态分配、数据版本与安全复用 | 未确认 |
+| Pak 加课 | [Pak 分包实战 01 · 大厅和活动共用一张贴图，放哪个包？](lessons/packaging/EX01-shared-asset-chunk-rules.md) | PrimaryAssetLabel、共享依赖、Cook 分组与离线首启 | 未确认 |
 | Pak 专项 | [125](lessons/packaging/125-platform-file.md) | PlatformFile、文件系统链与 Pak 边界 | 未确认 |
 | Pak 专项 | [126](lessons/packaging/126-pak-format-index.md) | FPakInfo、FPakEntry、路径索引、压缩块、目录裁剪 | 未确认 |
 | Pak 专项 | [127](lessons/packaging/127-pak-platform-file-mount.md) | FPakPlatformFile、MountPak 委托、挂载生命周期、查找与实读验证 | 未确认 |

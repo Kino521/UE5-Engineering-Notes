@@ -8,6 +8,8 @@
 
 ## 课程索引
 
+[Pak 分包实战 01 · 大厅和活动共用一张贴图，放哪个包？](lessons/packaging/EX01-shared-asset-chunk-rules.md)
+
 [Pak 专项十课路线与实验记录](lessons/packaging/PAK_SERIES.md)
 
 [材质第一课 · 追踪一个像素](lessons/materials/trace-a-pixel/README.md)　从红车上的一道高光追到贴图采样、光照与着色器编译，附互动实验、PDF 和源码。

@@ -44,6 +44,8 @@
 
 ## Pak 专项
 
+[Pak 分包实战 01 · 大厅和活动共用一张贴图，放哪个包？](packaging/EX01-shared-asset-chunk-rules.md)
+
 [十课路线与实验记录](packaging/PAK_SERIES.md)
 
 | 课次 | 主题 | 状态 |
