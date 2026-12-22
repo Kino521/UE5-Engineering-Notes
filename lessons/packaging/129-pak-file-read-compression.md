@@ -1,6 +1,6 @@
 # 第 129 课 · 补丁变小了，进地图怎么反而更卡了？
 
-[十课路线与实验记录](PAK_SERIES.md) · [上一课](128-mount-point-path-pak-order.md) · [下一课设计](PAK_SERIES.md)
+[Pak 路线](PAK_SERIES.md) · [← 128](128-mount-point-path-pak-order.md) · [130 →](130-pak-encryption-signing.md)
 
 UE 5.8 · Pak 连载 5/10 · 含实验约 80 分钟
 
@@ -10,14 +10,9 @@ UE 5.8 · Pak 连载 5/10 · 含实验约 80 分钟
 
 ## 只挪 1 KiB，别改读取长度
 
-```text
-文件偏移          60   61        64   65 KiB
-                  │    │         │    │
-压缩块     ───────┴────┴─────────┼────┴─────────
-                 块 0            │    块 1
-请求 A            [──────────────)
-请求 B                 [──────────────)
-```
+![只移动 1 KiB，解码量为什么翻倍？](129-design.svg)
+
+*色条只放大块边界附近的 5 KiB。每块完整逻辑长度为 64 KiB。*
 
 请求 A 从 60 KiB 开始读 4 KiB，正好在边界停下。请求 B 从 61 KiB 开始，最后 1 KiB 落在了下一块。你站在调用者这边，两次都只收到 4 KiB。站在解码器这边，按上面的假设，一次要处理 64 KiB 的解压输出，另一次要处理 128 KiB。
 
@@ -43,6 +38,33 @@ const int64 Count = Last - First + 1;
 
 到 `IPlatformFilePak.h` 里找 `FPakEntry::CompressionBlockSize` 和 `CompressionBlocks`。前者帮你从逻辑偏移推到块编号，后者让你继续追查压缩区间。先确认条目确实启用了分块压缩，块长从实际元数据取。64 KiB 只是这次出题选的数字。
 
+## 沿着 4 KiB 请求做一笔账
+
+你可以把整张地图压成一个流。顺序读完时这很自然，可只想看中间一小段，就可能要从更早的位置开始解码。把文件切成独立块，便能限制随机访问牵连的范围。块越小，块表项越多，压缩器跨数据复用的机会也可能减少。
+
+**纸上推演**　以下是教学记录或伪代码。
+
+~~~text
+B = [61, 65) KiB
+块 0 贡献 [61, 64) → 目标缓冲区 [0, 3) KiB
+块 1 贡献 [64, 65) → 目标缓冲区 [3, 4) KiB
+复制合计 4 KiB，完整解码输出合计 128 KiB
+~~~
+
+### 哪一步把逻辑区间变成压缩区间？
+
+在 `Engine/Source` 目录用 ripgrep 查找，或在 IDE 中逐个搜索符号。先看定义，再查调用方。路径与重载以项目分支为准。
+
+~~~bash
+rg -n 'FPakFileHandle|CompressionBlocks|CompressionBlockSize' Runtime/PakFile
+~~~
+
+沿 `FPakFileHandle` 的同步读取路径找到实际 Reader Policy。先看是否选中了压缩策略，再看 `FPakEntry::CompressionBlocks` 的两项。用各自的 CompressedEnd 减 CompressedStart 算压缩区间长度，另记请求对齐和缓存命中。块偏移基准随格式变化，查版本判断后再换算。
+
+**断点记录**　分栏记录请求长度、解码输出和容器读取长度。
+
+**反例实验**　让 A 先跑再跑 B，然后换新进程让 B 先跑。若块 0 已缓存，B 可能只额外解码块 1。重启进程仍不保证系统页缓存为空，不能把这组耗时直接称作冷盘数据。
+
 ## 如果手机偏偏是第二次更快呢？
 
 先跑 A，再跑 B。A 有可能已经把第一个块留在缓存里。现在把顺序换过来，再把同一偏移连读两次。你已经有了三个比“开压缩就卡”更具体的问题。
@@ -57,14 +79,11 @@ const int64 Count = Last - First + 1;
 
 ---
 
-## 上机做一遍
+## 源码地图与上机实验
 
 验证边界，再单独比较压缩配置。先用 20 分钟读故事，20 分钟跟源码，35 分钟实验，最后 5 分钟复述判断依据。
 
 > 故事与数字用于教学推演，玩具容器只演示原理。下列实验沿用独立 UE 工程和各自的文件名，未在 UE 或 Android 真机上运行。图示表达职责与预期路径，项目分支的实际调用栈需本地核对。
-
-<details>
-<summary>展开源码导航、调用图与排错细节</summary>
 
 ### 从逻辑文件句柄到容器字节
 
@@ -187,10 +206,8 @@ sequenceDiagram
 
 把第二条箭头对应的相交块编号写出来，再从实际读取事件检查缓存影响。
 
-</details>
-
 <details>
-<summary>展开实验步骤、命令和代码</summary>
+<summary>上机实操 · 完整步骤、命令和代码</summary>
 
 测试对象为同一个已验证分块压缩的 Probe.bin，块长 B 至少 4096，文件足够长。
 
@@ -313,4 +330,8 @@ UE5.8 API 页面及可检索正文已核对：
 
 </details>
 
-[十课路线与实验记录](PAK_SERIES.md) · [上一课](128-mount-point-path-pak-order.md) · [下一课设计](PAK_SERIES.md)
+---
+
+**带走一个问题**　能解码出数据，凭什么相信它来自本次发布？
+
+[配套 Python 练习](pak_walk.py) · [Pak 路线](PAK_SERIES.md) · [← 128](128-mount-point-path-pak-order.md) · [130 →](130-pak-encryption-signing.md)

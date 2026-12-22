@@ -1,6 +1,6 @@
 # 第 130 课 · 加密了，为什么还要签名？
 
-[十课路线](PAK_SERIES.md) · [上一课](129-pak-file-read-compression.md) · [下一课设计](PAK_SERIES.md)
+[Pak 路线](PAK_SERIES.md) · [← 129](129-pak-file-read-compression.md) · [131 →](131-pak-list-audit.md)
 
 UE 5.8 · Pak 连载 6/10 · 约 80 分钟 · 2026-12-17
 
@@ -89,6 +89,36 @@ flowchart TD
 ~~~
 
 图2：职责级流程。实际初始化顺序、按需校验触发点、错误返回或 Fatal 分支须读本地代码；不能假定所有文件在 Mount 返回 true 时已逐字节检查，更不能据此认定业务版本已切换。
+
+## 给一份完全合法的旧包做验收
+
+运营撤下了 v1。设备离线期间缓存了这份发布物。它从未损坏，签名依然有效。若启动器只问“能挂载吗”，你会把撤下的版本重新放给玩家。把发布策略独立出来，便能在不改容器格式的前提下约束客户端版本与内容版本。代价是还要设计离线策略和修复入口。
+
+![三个独立判断，谁能批准上线？](130-design.svg)
+
+*同一份合法旧包，前两项可以通过，最后一项仍可能拒绝。*
+
+**纸上推演**　以下是教学记录或伪代码。
+
+~~~text
+假设可信策略要求内容版本至少为 2
+v1   来源通过   完整性通过   版本不允许 → 停止激活
+v2   来源通过   完整性通过   兼容性通过 → 进入业务试运行
+~~~
+
+### 密钥可用、索引就绪、数据验证各在什么时候发生？
+
+在 `Engine/Source` 目录用 ripgrep 查找，或在 IDE 中逐个搜索符号。先看定义，再查调用方。路径与重载以项目分支为准。
+
+~~~bash
+rg -n 'GetPakSignatureFile|RegisterEncryptionKey|LoadIndexInternal' Runtime/PakFile
+~~~
+
+先在 `UCryptoKeysSettings` 区分构建选项，再到 `FPakInfo` 看索引加密标志及密钥标识。沿 `FPakPlatformFile::Mount` 分开记录索引准备结果和签名相关回调。查 `FPakSignatureFile` 的使用者，确认当前构建实际何时验证目标数据。发布策略的判断要在项目启动代码中找到，不能从引擎的挂载返回值推断。
+
+**断点记录**　标明最早失败的阶段，以及仍然无法下结论的阶段。
+
+**反例实验**　保留两份自建、合法签名的历史制品。只切换测试发布清单允许的版本集合。若同一制品的激活结果随策略变化，记录拒绝发生在项目层的哪一行。只记版本号、阶段和结果，日志不要输出密钥。
 
 ## 源码课：从一次 Mount 失败追到两类安全失败（20 分钟）
 
@@ -236,4 +266,8 @@ static void ProbeVersion()
 
 </details>
 
-[十课路线](PAK_SERIES.md) · [上一课](129-pak-file-read-compression.md)
+---
+
+**带走一个问题**　即使是获准发布的新包，也可能漏了文件。谁来检查？
+
+[Pak 路线](PAK_SERIES.md) · [← 129](129-pak-file-read-compression.md) · [131 →](131-pak-list-audit.md)

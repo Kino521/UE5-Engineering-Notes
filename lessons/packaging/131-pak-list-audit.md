@@ -1,6 +1,6 @@
 # 第131课 · 从零写一个自己的 Pak 分析工具
 
-[十课路线](PAK_SERIES.md) · [上一课：加密与签名](130-pak-encryption-signing.md)
+[Pak 路线](PAK_SERIES.md) · [← 130](130-pak-encryption-signing.md) · [132 →](132-pak-iostore-zen-loader.md)
 
 UE5.8 · Pak 连载 7/10 · 约 80 分钟 · 2026-12-18
 
@@ -48,6 +48,37 @@ flowchart TD
 图2：工具的数据流，而非 UE 内部逐行调用栈。没有向包写入、提取、挂载或密钥参数。
 
 路径键为什么不只取文件名？例如 UI/Version.txt 和 Config/Version.txt 同名却不等价。也不能擅自把 ../../../ 删除，或用 Windows 的 os.path.abspath 转成宿主机目录：这是容器内的命名空间。教学工具仅统一斜杠、保持大小写，完整保留 MountPoint，再拼接合法相对条目；遇到不支持格式直接报未验证。它不模拟 UE 全部路径规范化与移动端文件系统语义。
+
+## 先决定什么情况下工具必须拒绝下结论
+
+第一版工具把实际输出按行切开，只找末尾的 Version.txt。今天 UI 和 Debug 目录恰好各有一份，漏掉 UI 也会通过。换用规范化的完整相对路径可以解决重名，但输出格式变了，解析器又可能得到一个空集合。需要为“无法取得可靠清单”保留独立状态。
+
+![路径都在，为什么验收仍会出错？](131-design.svg)
+
+*清单能区分 B。要区分 A 和 C，还得检查内容。*
+
+**纸上推演**　以下是教学记录或伪代码。
+
+~~~text
+期望  {UI/Version.txt, Notice.txt}
+实际  {Debug/Version.txt, Notice.txt}
+缺少  {UI/Version.txt}
+多出  {Debug/Version.txt}
+~~~
+
+### 哪一步把容器里的名字变成工具输出行？
+
+在 `Engine/Source` 目录用 ripgrep 查找，或在 IDE 中逐个搜索符号。先看定义，再查调用方。路径与重载以项目分支为准。
+
+~~~bash
+rg -n 'ExecuteUnrealPak|ListFilesInPak|HasFilenames' Developer/PakFileUtilities Programs/UnrealPak Runtime/PakFile
+~~~
+
+在 `ExecuteUnrealPak` 搜索处理 List 参数的分支，跟到打开容器、枚举条目、格式化路径的实际位置。把索引中的相对名、挂载根、打印行和 Python 解析结果并排写下。若输出根变了，在解析边界处理，别让业务期望清单跟着错误产物重建。
+
+**断点记录**　保留一条原始记录及其规范化结果。
+
+**反例实验**　给工具喂一行只有同名 Debug 文件的合成记录，再喂一行无法识别的输出。前者不得满足 UI 的期望，后者不得报告发布成功。若需要发现重复记录，先保留原始行和计数，再转换为集合。
 
 ## 源码导航：进程入口与容器数据层（20分钟）
 
@@ -167,3 +198,9 @@ Android 用 adb logcat，iOS 用 Xcode 设备日志检查实际进程；首先�
 公开文档已核对；没有完整授权 UE5.8 源码，本课私有源码分派是本地导航任务；Python 单元测试与语法检查已执行，真实 UE5.8/Android/iOS 未执行，所有引擎实验结论均为预期。
 
 </details>
+
+---
+
+**带走一个问题**　如果地图根本不在这类清单中，工具的适用范围在哪里？
+
+[Pak 路线](PAK_SERIES.md) · [← 130](130-pak-encryption-signing.md) · [132 →](132-pak-iostore-zen-loader.md)

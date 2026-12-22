@@ -1,6 +1,6 @@
 # 第134课 · 玩家还在游戏里，怎么安全地换掉旧资源？
 
-[十课路线](PAK_SERIES.md) · [上一课：候选激活与回退](133-android-patch-rollback.md)
+[Pak 路线](PAK_SERIES.md) · [← 133](133-android-patch-rollback.md) · [EX01 →](EX01-shared-asset-chunk-rules.md)
 
 UE5.8 · Pak 连载 10/10 · 85 分钟主动学习（构建等待另计） · 2026-12-20
 
@@ -52,6 +52,37 @@ flowchart TD
 给每次版本请求附 generation，在切换时关闭旧 generation 的入口；晚到的回调即使完成，也不能再刷新新界面的数据。但丢弃回调结果不等于请求完成或底层资源可删。取消必须遵循该 API 的契约。IAsyncReadRequest::Cancel 是异步操作，不能紧跟 delete；先确认完成且回调不再使用关联内存。FStreamableHandle::ReleaseHandle 在完成前调用可能延迟释放；其他持有者或合并的加载请求也可能仍存在。FlushAsyncLoading 仅面向异步 Package 加载，不是全局 I/O 或 GPU 屏障。禁止在 Game Thread 每帧强行 GC、同步 flush、阻塞等待 GPU 来掩盖所有权错误。对等待有超时、失败记录、冷启动回退策略；不要阻塞必须运行才能完成请求的线程。
 
 IoStore 要额外核对 Package Store 与 IoDispatcher backend 的注册、撤销、共享依赖和容器组。不能把普通文件的 Pak 卸载测试推广成 UTOC/UCAS 任意热卸载；公开 API 没有承诺通用同名 UObject 替换。平台不支持或无法证明旧制品不再被使用时，保留 v1，按第133课在冷启动选择 v2。Android 即使某次删除返回成功，也不能据此断定打开的文件描述符或旧资源已停止使用；Windows 上也可能因句柄拒绝删除。生产环境不直接覆盖挂载中的文件，不强杀其他工作，不删除唯一确认版本。
+
+## 一个最容易漏测的时序
+
+把蓝色图标的读取故意延迟。切换到红色后，旧回调才执行。即使当前文件系统每次都选对新包，最后写入控件的仍可能是旧请求。给业务请求带上递增的代次，在拥有界面的线程上检查它，才能判断这次写入是否仍然有效。
+
+![最后到达的回调，应该更新谁？](134-design.svg)
+
+*旧结果不再更新界面，读者和缓冲区仍要按契约清理。*
+
+**纸上推演**　以下是教学记录或伪代码。
+
+~~~text
+提交时捕获 generation=17 和界面弱引用
+切换时在界面线程将 generation 增至 18
+完成时转到界面线程，核对弱引用和 generation
+仅匹配时应用结果；所有路径都按契约回收请求资源
+~~~
+
+### 哪一条引用或异步工作仍需访问旧数据？
+
+在 `Engine/Source` 目录用 ripgrep 查找，或在 IDE 中逐个搜索符号。先看定义，再查调用方。路径与重载以项目分支为准。
+
+~~~bash
+rg -n 'Unmount\\(|PollCompletion|ReleaseHandle' Runtime/PakFile Runtime/Core/Public/Async Runtime/Engine/Private/StreamableManager.cpp
+~~~
+
+在 `IAsyncReadRequest::Cancel` 的调用处停下，再找最终完成通知。分别记取消请求、真正完成、缓冲区最后一次使用。接着在 `FStreamableHandle::ReleaseHandle` 处查控件是否另有强引用。最后看 `FPakPlatformFile::Unmount` 的结果。四个时刻可能不同，代次检查只解决界面写入。
+
+**断点记录**　给每一个旧读者标出最后使用点和负责人。
+
+**反例实验**　让 18 先完成、17 后完成。验收既要看到最终仍是红色，也要看到旧请求数最终归零。若无法证明所有旧读者已退出，采取保留旧制品并下次冷启动切换的方案。
 
 ## 在源码里找到每一条边界（15分钟）
 
@@ -127,3 +158,9 @@ static void CompareVersion134(const FString& Snapshot)
 图为自绘，安全退役协议为工程推导，并非 Epic 提供的事务保证。未访问完整授权 UE5.8 源码，未编译 C++、未执行手机和编辑器实验；用户实际掌握未确认。
 
 </details>
+
+---
+
+**带走一个问题**　再回到首包设计。如果从一开始就把共享资源分好，哪些内容根本不用跟着活动更新？
+
+[配套 Python 练习](pak_walk.py) · [Pak 路线](PAK_SERIES.md) · [← 133](133-android-patch-rollback.md) · [EX01 →](EX01-shared-asset-chunk-rules.md)

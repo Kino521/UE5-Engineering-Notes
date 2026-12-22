@@ -1,6 +1,6 @@
 # 第 126 课 · 30 万个文件，怎么找到那 9 个字节？
 
-[十课路线与实验记录](PAK_SERIES.md) · [上一课](125-platform-file.md) · [下一课](127-pak-platform-file-mount.md)
+[Pak 路线](PAK_SERIES.md) · [← 125](125-platform-file.md) · [127 →](127-pak-platform-file-mount.md)
 
 UE 5.8 · Pak 连载 2/10 · 含实验约 80 分钟
 
@@ -20,12 +20,9 @@ UE 5.8 · Pak 连载 2/10 · 含实验约 80 分钟
 
 ## 把最后才知道的事，写在最后
 
-```text
-用来推演的玩具格式，偏移从 0 开始
+![读者先去文件尾，再回来取正文](126-design.svg)
 
-[ABCDEFVersion=1BEEP][名字、偏移、长度……][表长，4 字节]
- 0     6        15  19                     ↑ 从结尾倒退 4 字节
-```
+*写入从左向右，首次定位按右、中、左的顺序进行。图中长度未按比例绘制。*
 
 这里有个小小的设计技巧。表可以一直长，只要读者知道如何找到末尾那段信息。下面的 Python 可以直接运行，最后四字节只属于我们的练习格式。
 
@@ -47,9 +44,37 @@ assert pak[offset:offset+count] == b"Version=1"
 print(start, offset, count, pak[offset:offset+count])
 ```
 
-现在做个小改动。只把表里的 Version.txt 改成 Channel.txt，查找时仍用旧名。你会得到 KeyError。原来的 9 个字节一个都没动。
+现在做个小改动。只改表里的 Version.txt 改成 Channel.txt，查找时仍用旧名。你会得到 KeyError。原来的 9 个字节一个都没动。
 
 这就解释了一个常见争论。有人在包里搜到了某段文本，另一个人说运行时找不到文件。两个人的观察完全可以同时成立。
+
+## 先找到表，再相信表里的偏移
+
+如果手机只收到了正文，尾部四字节恰好是 BEEP。把这四字节无条件当长度，读取位置很可能跑到文件开头之前。先验证边界，才能谈随机访问。下面专门给练习格式加两道检查。
+
+**纸上推演**　以下是教学记录或伪代码。
+
+~~~text
+require total >= 4
+require 0 <= N <= total - 4
+indexStart = total - 4 - N
+require 0 <= offset <= indexStart
+require 0 <= count <= indexStart - offset
+~~~
+
+### 一次打开容器和一次查文件，各自需要读哪些信息？
+
+在 `Engine/Source` 目录用 ripgrep 查找，或在 IDE 中逐个搜索符号。先看定义，再查调用方。路径与重载以项目分支为准。
+
+~~~bash
+rg -n 'LoadIndexInternal|FindLocationFromIndex|GetPakEntry' Runtime/PakFile
+~~~
+
+在 `PakFile.cpp` 看 `FPakFile` 如何取得 `FPakInfo`，再进 `LoadIndexInternal`。把 `IndexOffset`、`IndexSize` 标在索引那一段。随后对一个已知文件跟进 `Find` 和条目定位，区分索引中的位置、条目所在的容器偏移以及调用者的读位置。查名字并不要求把每份正文都读进内存，代价是必须维护可查找的索引。
+
+**断点记录**　在图上标出表的位置、条目位置和读游标。
+
+**反例实验**　在 Python 样例中把配置长度改成 10。上述边界检查仍会通过，因为 6 + 10 没有越过正文末端。实际会多读一个 `B`。这说明合法的区间也可能描述了错误的内容，业务断言仍要保留。
 
 ## 翻开 UE 源码，找三个完全不同的位置
 
@@ -73,14 +98,11 @@ flowchart LR
 
 ---
 
-## 上机做一遍
+## 源码地图与上机实验
 
 用 UnrealPak 和自己的小索引对照。先用 20 分钟读故事，20 分钟跟源码，35 分钟实验，最后 5 分钟复述判断依据。
 
 > 故事与数字用于教学推演，玩具容器只演示原理。下列实验沿用独立 UE 工程和各自的文件名，未在 UE 或 Android 真机上运行。图示表达职责与预期路径，项目分支的实际调用栈需本地核对。
-
-<details>
-<summary>展开源码导航、调用图与排错细节</summary>
 
 ### 三个层次
 
@@ -171,10 +193,8 @@ sequenceDiagram
 
 初次加载索引和后续查询分开计时，顺序图将二者放在一次观察窗口内。
 
-</details>
-
 <details>
-<summary>展开实验步骤、命令和代码</summary>
+<summary>上机实操 · 完整步骤、命令和代码</summary>
 
 测试对象为同一测试 Pak 中的 A.txt。
 
@@ -256,4 +276,8 @@ void RunPakIndexModel()
 
 </details>
 
-[十课路线与实验记录](PAK_SERIES.md) · [上一课](125-platform-file.md) · [下一课](127-pak-platform-file-mount.md)
+---
+
+**带走一个问题**　索引随容器交付了。游戏怎样知道下载目录里多了一张表？
+
+[配套 Python 练习](pak_walk.py) · [Pak 路线](PAK_SERIES.md) · [← 125](125-platform-file.md) · [127 →](127-pak-platform-file-mount.md)

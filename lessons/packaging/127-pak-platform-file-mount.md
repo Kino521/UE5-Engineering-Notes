@@ -1,6 +1,6 @@
 # 第 127 课 · 游戏没重启，新下载的文件怎么就能读了？
 
-[十课路线与实验记录](PAK_SERIES.md) · [上一课](126-pak-format-index.md) · [下一课](128-mount-point-path-pak-order.md)
+[Pak 路线](PAK_SERIES.md) · [← 126](126-pak-format-index.md) · [128 →](128-mount-point-path-pak-order.md)
 
 UE 5.8 · Pak 连载 3/10 · 含实验约 80 分钟
 
@@ -15,6 +15,36 @@ UE 5.8 · Pak 连载 3/10 · 含实验约 80 分钟
 再想一步。下载到 99% 时，目录项已经存在。第 126 课里我们最后才写的那一段数据，此刻在哪里？
 
 这下问题具体了。下载器知道何时写完，容器代码知道怎样理解索引，登录界面只知道它要读一个名字。让下载流程在候选文件准备好之后，明确请求文件系统接纳它。这个动作就是我们要研究的 Mount。
+
+## 把一次挂载拆给两个线程看
+
+假设下载完成回调已经在工作线程排队，游戏线程这时打开登录页。如果只记一条“下载 100%”，两条时间线在日志里会长得完全一样。解决办法是让读取依赖准备结果，并给同一轮操作分配一个编号。代价是要处理等待、失败和回调晚到。
+
+![谁把下载好的包交给读者？](127-design.svg)
+
+*实验分开记录落盘、加入候选和重新读取三个时刻。*
+
+**纸上推演**　以下是教学记录或伪代码。
+
+~~~text
+request 42   文件关闭 → 提交挂载请求 → 等待结果
+UI           首次读取 1                   ↓
+request 42                         确认候选 → 重新读取 ?
+~~~
+
+### 启动扫描和运行时下载各从哪里进入挂载？
+
+在 `Engine/Source` 目录用 ripgrep 查找，或在 IDE 中逐个搜索符号。先看定义，再查调用方。路径与重载以项目分支为准。
+
+~~~bash
+rg -n 'MountPak|MountAllPakFiles|GetMountedPakFilenames' Runtime/Core/Public/Misc Runtime/PakFile
+~~~
+
+在 `CoreDelegates.h` 查当前分支的 `MountPak` 签名，查找绑定位置，从实际回调进入 `FPakPlatformFile::Mount`。在准备索引前和挂载流程返回后分别观察，返回后再用 `GetMountedPakFilenames` 查完整容器路径。若是启动扫描已挂载，先追 `MountAllPakFiles`。别在持锁断点中再次调用可能取同一把锁的函数。
+
+**断点记录**　给同一次请求留下挂载前后的两份候选列表。
+
+**反例实验**　把独有文件 `Probe.txt` 和同名配置一起打进补丁。若独有文件可读、配置仍旧，说明新包至少有一条路径已接通。停止重试下载，把两个配置的实际路径和顺序交给下一课。
 
 ## 你会把断点放在哪里？
 
@@ -56,14 +86,11 @@ sequenceDiagram
 
 ---
 
-## 上机做一遍
+## 源码地图与上机实验
 
 把第一次失败和第二次成功放进同一段日志。先用 20 分钟读故事，20 分钟跟源码，35 分钟实验，最后 5 分钟复述判断依据。
 
 > 故事与数字用于教学推演，玩具容器只演示原理。下列实验沿用独立 UE 工程和各自的文件名，未在 UE 或 Android 真机上运行。图示表达职责与预期路径，项目分支的实际调用栈需本地核对。
-
-<details>
-<summary>展开源码导航、调用图与排错细节</summary>
 
 ### 这四个角色到底是什么关系？
 
@@ -245,10 +272,8 @@ sequenceDiagram
 
 准备完成后再发起独立的文本读取。把这两个返回值分别记下。
 
-</details>
-
 <details>
-<summary>展开实验步骤、命令和代码</summary>
+<summary>上机实操 · 完整步骤、命令和代码</summary>
 
 测试对象为未被启动扫描的 Lesson127.pak 与其中独有的 Probe.txt。
 
@@ -384,4 +409,8 @@ void RunPakLab127(const FString& PakPath)
 
 </details>
 
-[十课路线与实验记录](PAK_SERIES.md) · [上一课](126-pak-format-index.md) · [下一课](128-mount-point-path-pak-order.md)
+---
+
+**带走一个问题**　同一个查询有两个可能的答案，怎么选？
+
+[配套 Python 练习](pak_walk.py) · [Pak 路线](PAK_SERIES.md) · [← 126](126-pak-format-index.md) · [128 →](128-mount-point-path-pak-order.md)

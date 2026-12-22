@@ -1,6 +1,6 @@
 # 第 125 课 · 假如让你从零发明 Pak
 
-[十课路线与实验记录](PAK_SERIES.md) · [上一课](../rendering/124-gpu-upload-dynamic-buffer.md) · [下一课](126-pak-format-index.md)
+[Pak 路线](PAK_SERIES.md) · [← 124](../rendering/124-gpu-upload-dynamic-buffer.md) · [126 →](126-pak-format-index.md)
 
 UE 5.8 · Pak 连载 1/10 · 含实验约 80 分钟
 
@@ -16,14 +16,11 @@ UE 5.8 · Pak 连载 1/10 · 含实验约 80 分钟
 
 拿一份 6 字节的假图片数据，一份版本配置，再加 4 字节的假音频数据。你把它们依次写进 Game.pak。先别管 UE 的格式，看看自己的第一版能不能工作。
 
-```text
-偏移    0      6         15   19
-        |      |         |    |
-        ABCDEF Version=1 BEEP
-        图片    配置       音频
-```
+![谁负责把文件名变成一段字节？](125-design.svg)
 
-图中空格仅用于分隔。现在，把打包程序关掉。假设你是另一位同事，拿到这 19 个字节，怎么知道音频从哪儿开始？
+*句柄从 0 开始计数，配置却从容器的第 6 字节偏移处开始。*
+
+现在，把打包程序关掉。假设你是另一位同事，拿到这 19 个字节，怎么知道音频从哪儿开始？
 
 你当然可以搜 BEEP。下一版音频换成别的内容呢？
 
@@ -67,6 +64,33 @@ flowchart TD
 
 现在你可以回答测试同事了。把计数层放在最上面，统计业务打开了多少次。移到 Pak 层下面，统计经过那里的底层打开动作。两种放法都合理，数字却可能相差很大。容器读句柄可以复用，打开十个逻辑文件未必重新打开十次容器。
 
+## 给配置文件单独开一扇窗
+
+想象音频和登录页同时打开同一个容器。登录页刚把光标移到 6，音频线程就把光标推到了 15。两边的偏移计算都对，读出的内容还能错。给每次打开保留独立的逻辑位置，可以让上层继续按普通文件的方式工作。底层若共用可变光标，还需要同步、独立读者或按偏移读取。
+
+**纸上推演**　以下是教学记录或伪代码。
+
+~~~text
+open("Version.txt") → view(base=6, length=9, cursor=0)
+seek(8)            → cursor=8
+read(1)            → body[6+8] = "1"
+read(1)            → 已到视图末尾，不能把音频的 B 交给调用者
+~~~
+
+### 从顶层到下一层，哪一个对象真正创建了这次返回的句柄？
+
+在 `Engine/Source` 目录用 ripgrep 查找，或在 IDE 中逐个搜索符号。先看定义，再查调用方。路径与重载以项目分支为准。
+
+~~~bash
+rg -n 'IPlatformFile|OpenRead|GetLowerLevel' Runtime/Core/Public/GenericPlatform Runtime/PakFile
+~~~
+
+从 Core 的 `IPlatformFile::OpenRead` 跟进实际虚函数。先看返回的 `IFileHandle` 由谁创建，再进 `Size`、`Seek` 和 `Read`。如果句柄报告 19，业务就看见了整个容器。对这份配置，它应该只看见 9。UE 的真实 Pak 还要处理条目头和压缩，不能直接套用这里的加法。
+
+**断点记录**　记录顶层类型、句柄类型与逻辑长度。
+
+**反例实验**　在同一线程交替操作两个独立打开的配置句柄。A 定位到 8，B 定位到 0，依次各读一字节，应得到 `1` 与 `V`。若两个结果都跟最后一次 Seek 走，先查是否误用了同一个句柄。
+
 ## 这时再看 UE 的接口
 
 打开 `GenericPlatform/GenericPlatformFile.h`，先沿着 `IPlatformFile::OpenRead` 的返回类型看一眼。调用者拿到一个 `IFileHandle`。现在问个具体的问题，**登录界面对这个句柄执行 Seek(0)，应该读到 A 还是 V？**
@@ -86,14 +110,11 @@ flowchart TD
 
 ---
 
-## 上机做一遍
+## 源码地图与上机实验
 
 打印文件链，再对比两种读取入口。先用 20 分钟读故事，20 分钟跟源码，35 分钟实验，最后 5 分钟复述判断依据。
 
 > 故事与数字用于教学推演，玩具容器只演示原理。下列实验沿用独立 UE 工程和各自的文件名，未在 UE 或 Android 真机上运行。图示表达职责与预期路径，项目分支的实际调用栈需本地核对。
-
-<details>
-<summary>展开源码导航、调用图与排错细节</summary>
 
 ### 系统边界与调用链
 
@@ -160,10 +181,8 @@ sequenceDiagram
 
 命中时和允许回退时分别画一次，标出哪次会继续向下。
 
-</details>
-
 <details>
-<summary>展开实验步骤、命令和代码</summary>
+<summary>上机实操 · 完整步骤、命令和代码</summary>
 
 测试对象为ProjectContentDir 下的独立测试文本。
 
@@ -247,4 +266,8 @@ void TestPlatformFile()
 
 </details>
 
-[十课路线与实验记录](PAK_SERIES.md) · [上一课](../rendering/124-gpu-upload-dynamic-buffer.md) · [下一课](126-pak-format-index.md)
+---
+
+**带走一个问题**　在没有纸质索引的另一台机器上，谁还知道 6 和 9？
+
+[配套 Python 练习](pak_walk.py) · [Pak 路线](PAK_SERIES.md) · [← 124](../rendering/124-gpu-upload-dynamic-buffer.md) · [126 →](126-pak-format-index.md)

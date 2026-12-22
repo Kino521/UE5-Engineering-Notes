@@ -46,20 +46,20 @@
 
 [Pak 分包实战 01 · 大厅和活动共用一张贴图，放哪个包？](packaging/EX01-shared-asset-chunk-rules.md)
 
-[十课路线与实验记录](packaging/PAK_SERIES.md)
+[Pak 源码研读 · 第 125–134 课、分包加课与 Python 实验](packaging/PAK_SERIES.md)
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
-| 125 | [假如让你从零发明 Pak](packaging/125-platform-file.md) | 已发布 · 2026-12-14 · 连续案例版 |
-| 126 | [30 万个文件，怎么找到那 9 个字节？](packaging/126-pak-format-index.md) | 已发布 · 2026-12-15 · 连续案例版 |
-| 127 | [游戏没重启，新下载的文件怎么就能读了？](packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15 · 连续案例版 |
-| 128 | [两个 Version.txt，谁说了算？](packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15 · 连续案例版 |
-| 129 | [补丁变小了，进地图怎么反而更卡了？](packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 · 连续案例版 |
-| 130 | [加密了，为什么还要签名？](packaging/130-pak-encryption-signing.md) | 已发布 · 2026-12-17 · 连续案例版 |
-| 131 | [从零写一个自己的 Pak 分析工具](packaging/131-pak-list-audit.md) · [Python 工具](packaging/131-tool/pak_audit.py) | 已发布 · 2026-12-18 · 连续案例版 |
-| 132 | [有了 Pak，为什么还要引入 IoStore？](packaging/132-pak-iostore-zen-loader.md) | 已发布 · 2026-12-18 · 连续案例版 |
-| 133 | [给手游设计一套能回退的热更新系统](packaging/133-android-patch-rollback.md) · [实验记录](packaging/133-lab-record.md) | 已发布 · 2026-12-19 · 连续案例版 |
-| 134 | [玩家还在游戏里，怎么安全地换掉旧资源？](packaging/134-pak-unmount-lifecycle.md) · [实验记录](packaging/134-lab-record.md) | 已发布 · 2026-12-20 · 连续案例版 |
+| 125 | [假如让你从零发明 Pak](packaging/125-platform-file.md) | 已发布 · 2026-12-14 · 源码推演版 |
+| 126 | [30 万个文件，怎么找到那 9 个字节？](packaging/126-pak-format-index.md) | 已发布 · 2026-12-15 · 源码推演版 |
+| 127 | [游戏没重启，新下载的文件怎么就能读了？](packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15 · 源码推演版 |
+| 128 | [两个 Version.txt，谁说了算？](packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15 · 源码推演版 |
+| 129 | [补丁变小了，进地图怎么反而更卡了？](packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 · 源码推演版 |
+| 130 | [加密了，为什么还要签名？](packaging/130-pak-encryption-signing.md) | 已发布 · 2026-12-17 · 源码推演版 |
+| 131 | [从零写一个自己的 Pak 分析工具](packaging/131-pak-list-audit.md) · [Python 工具](packaging/131-tool/pak_audit.py) | 已发布 · 2026-12-18 · 源码推演版 |
+| 132 | [有了 Pak，为什么还要引入 IoStore？](packaging/132-pak-iostore-zen-loader.md) | 已发布 · 2026-12-18 · 源码推演版 |
+| 133 | [给手游设计一套能回退的热更新系统](packaging/133-android-patch-rollback.md) · [实验记录](packaging/133-lab-record.md) | 已发布 · 2026-12-19 · 源码推演版 |
+| 134 | [玩家还在游戏里，怎么安全地换掉旧资源？](packaging/134-pak-unmount-lifecycle.md) · [实验记录](packaging/134-lab-record.md) | 已发布 · 2026-12-20 · 源码推演版 |
 
 ## 材质专项
 

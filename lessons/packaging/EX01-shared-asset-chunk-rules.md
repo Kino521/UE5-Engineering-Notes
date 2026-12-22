@@ -1,6 +1,8 @@
 # Pak 分包实战 01 · 大厅和活动共用一张贴图，放哪个包？
 
-[返回 Pak 专项](PAK_SERIES.md) · 建议 70 分钟 · 先修 [125 文件层](125-platform-file.md) 和 [126 索引](126-pak-format-index.md)
+[Pak 路线](PAK_SERIES.md) · [← 134](134-pak-unmount-lifecycle.md) · [回到第一课](125-platform-file.md)
+
+建议 70 分钟 · 先修 125、126
 
 策划说，活动要下周才开，今天别让玩家下载活动资源。美术把活动界面全移进 Event 目录。第二天看首包，只小了 2 MiB。打开大厅，那个金色边框还在。
 
@@ -43,6 +45,36 @@ flowchart TD
 | 共享依赖由谁管理？ | Priority | 递归规则会受更高优先级管理者约束。为共享内容单独表达意图 |
 
 这里的 Priority 影响构建时管理关系。[第 128 课](128-mount-point-path-pak-order.md)里的 PakOrder 影响运行时同路径查找。一个根本没交付的文件，调高挂载顺序也读不到。
+
+## 一张海报怎么拖大了首包
+
+给大厅加一个预览按钮。设计稿上它只有 96 像素宽，材质却直接采样活动的 60 MiB 原图。把按钮缩得更小不会改变依赖。先检查大厅的依赖图，再看分组计算，最后验证交付清单。三个观察点能分开定位美术引用、管理规则和制包流程的问题。
+
+![一张边框的三种交付成本](EX01-design.svg)
+
+*单位为 MiB。右侧方案成立的前提是活动总能使用首包。*
+
+**纸上推演**　以下是教学记录或伪代码。
+
+~~~text
+大厅 → 预览材质 → T_Poster        首屏可能依赖大图
+大厅 → 预览材质 → T_Thumb         首屏只需缩略图
+活动 → 活动材质 → T_Poster        安装完成后才打开
+~~~
+
+### 规则、已有分配和最终容器清单为什么要分开看？
+
+在 `Engine/Source` 目录用 ripgrep 查找，或在 IDE 中逐个搜索符号。先看定义，再查调用方。路径与重载以项目分支为准。
+
+~~~bash
+rg -n 'GetPackageChunkIds|GetPrimaryAssetSetChunkIds|FPrimaryAssetRules' Runtime/Engine
+~~~
+
+在 `GetPackageChunkIds` 入口同时跟踪 T_Thumb 与 T_Poster，记录各自已有的分配。进 `GetPrimaryAssetSetChunkIds` 对照管理者集合。若两者仍由同一大厅标签管理，先查目录勾选和显式资产列表。移除一条引用不会自动消除独立的管理规则。
+
+**断点记录**　追踪同一共享贴图在两次构建中的归属。
+
+**反例实验**　只替换大厅预览材质的贴图输入，保持标签不变。先看 Reference Viewer 的直接引用消失了没有，再比较两次构建的最终分组。若大图仍在首包，就沿已有分配和其他管理者追查。
 
 ## 跟着一张贴图走进源码（15 分钟）
 
@@ -115,3 +147,9 @@ foreach ($pak in $containers) {
 - [FPrimaryAssetRules 字段](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/FPrimaryAssetRules)
 - [GetPackageChunkIds 参数和源码位置](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UAssetManager/GetPackageChunkIds)
 - [GetPrimaryAssetSetChunkIds 重载与调用者](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UAssetManager/GetPrimaryAssetSetChunkIds)
+
+---
+
+**带走一个问题**　用一台没有活动包的设备离线启动，验证首屏的每一张图。
+
+[Pak 路线](PAK_SERIES.md) · [← 134](134-pak-unmount-lifecycle.md) · [回到第一课](125-platform-file.md)

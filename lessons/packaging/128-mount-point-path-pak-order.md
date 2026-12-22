@@ -1,6 +1,6 @@
 # 第 128 课 · 两个 Version.txt，谁说了算？
 
-[十课路线与实验记录](PAK_SERIES.md) · [上一课](127-pak-platform-file-mount.md) · [下一课](129-pak-file-read-compression.md)
+[Pak 路线](PAK_SERIES.md) · [← 127](127-pak-platform-file-mount.md) · [129 →](129-pak-file-read-compression.md)
 
 UE 5.8 · Pak 连载 4/10 · 含实验约 80 分钟
 
@@ -48,6 +48,36 @@ flowchart TD
  B -->|失败| E["查候选列表、路径和删除记录"]
 ```
 
+## 为什么优先级很高也可能找不到
+
+给每个包画一本自己的目录。调用者拿的是全地址，包内索引用的是相对名。让每个候选包按自己的根做换算，可以让整个目录随挂载根迁移。代价是调试时必须同时拿到根和条目名。只截取文件名末尾会把两个目录的结果混在一起。
+
+![同一个请求，两个完全不同的相对名](128-design.svg)
+
+*若条目名仍是 UI/Version.txt，就多了一层 UI。*
+
+**纸上推演**　以下是教学记录或伪代码。
+
+~~~text
+Q = Content/UI/Version.txt
+Base    根 Content/     → 查 UI/Version.txt → 命中
+Update  根 Content/UI/  → 查 Version.txt    → 原始错误布局未命中
+~~~
+
+### 哪个条件让当前候选退出，哪个条件让整次搜索结束？
+
+在 `Engine/Source` 目录用 ripgrep 查找，或在 IDE 中逐个搜索符号。先看定义，再查调用方。路径与重载以项目分支为准。
+
+~~~bash
+rg -n 'FindFileInPakFiles|GetRelativePathFromMountInline|EFindResult' Runtime/PakFile
+~~~
+
+进入 `FindFileInPakFiles`，用同一个 Q 记录每轮候选的实际 ReadOrder。进 `FPakFile::Find`，在相对路径换算后抄下查询键。回到调用者观察找到、未找到、删除记录分别如何影响后续迭代。上面按包列出推演结果，实际循环可能在命中后提前结束。
+
+**断点记录**　逐包记下查询键、有效顺序与命中结果。
+
+**反例实验**　只改 Update 的条目名，保持顺序不变。修好后再只改有效顺序。第一轮验证能否参加竞争，第二轮验证参加后谁先被选中。若正文已变而控件没变，在 UI 设置文本的位置下断点。
+
 ## 到源码里验证自己的选择
 
 在 `FPakPlatformFile::FindFileInPakFiles` 的候选查询处，选中你自己的请求。每看一轮，只写下容器、实际根、送进 Find 的名字和结果。把调用方给的 PakOrder 单独记在旁边，再检查运行时的 ReadOrder。自动扫描、文件名规则和手动挂载参数需要分开看。
@@ -62,14 +92,11 @@ flowchart TD
 
 ---
 
-## 上机做一遍
+## 源码地图与上机实验
 
 让两个包轮流胜出。先用 20 分钟读故事，20 分钟跟源码，35 分钟实验，最后 5 分钟复述判断依据。
 
 > 故事与数字用于教学推演，玩具容器只演示原理。下列实验沿用独立 UE 工程和各自的文件名，未在 UE 或 Android 真机上运行。图示表达职责与预期路径，项目分支的实际调用栈需本地核对。
-
-<details>
-<summary>展开源码导航、调用图与排错细节</summary>
 
 ### 五种地址不要混在一起
 
@@ -255,10 +282,8 @@ sequenceDiagram
 
 图只展开候选检查，命中前可能查询多个容器。
 
-</details>
-
 <details>
-<summary>展开实验步骤、命令和代码</summary>
+<summary>上机实操 · 完整步骤、命令和代码</summary>
 
 测试对象为两个容器的 Version.txt，分别写 1 和 2。
 
@@ -398,4 +423,8 @@ void RunPakLab128(const FString& BasePath,
 
 </details>
 
-[十课路线与实验记录](PAK_SERIES.md) · [上一课](127-pak-platform-file-mount.md) · [下一课](129-pak-file-read-compression.md)
+---
+
+**带走一个问题**　拿到正确条目后，一次 Read 到底要做多少工作？
+
+[配套 Python 练习](pak_walk.py) · [Pak 路线](PAK_SERIES.md) · [← 127](127-pak-platform-file-mount.md) · [129 →](129-pak-file-read-compression.md)
