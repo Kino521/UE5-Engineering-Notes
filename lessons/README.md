@@ -19,6 +19,15 @@
 | 9 | [Game Thread、Render Thread、RHI Thread、GPU 到底谁在干什么？](foundations/009-game-render-rhi-gpu-threads.md) · [离线交互实验](../demos/advanced/009-thread-frame-pipeline-lab.html) · [Epic Threaded Rendering（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/threaded-rendering-in-unreal-engine?application_version=5.8) · [官方视频（UE 5.6/5.7）](https://www.youtube.com/watch?v=vnbARZHccpQ) | 已补录（重整理版） · 2026-12-15 |
 | 10 | [UE5 如何设计调试体系？从两条相同的初始化日志说起](foundations/010-debugging-tools.md) · [离线交互实验](../demos/advanced/010-log-trace-dedupe-lab.html) · [Epic Asserts（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/asserts-in-unreal-engine?application_version=5.8) · [官方视频（UE 5.6/5.7）](https://www.youtube.com/watch?v=C-AjCqjKRSs) | 已补录（架构推导版） · 2026-12-16 |
 
+## C++ 基础续课
+
+接续第 16 课，从纹理驻留走到对象生命周期。这两课是新编练习，独立于进阶连载。
+
+| 课次 | 主题 | 状态 |
+| --- | --- | --- |
+| 17 | [关掉背包，谁还在留着图标？](foundations/017-uobject-gc.md) · [离线实验](../demos/advanced/017-uobject-gc.html) | 新编 · 2026-12-24 |
+| 18 | [快速滑动背包，为什么图标会显示错位？](foundations/018-async-icon.md) · [离线实验](../demos/advanced/018-async-icon.html) | 新编 · 2026-12-24 |
+
 ## 渲染
 
 **历史课程补录：** 第 11、12 课的主题可从历史对话核实，但原始 Markdown 未找回；因此现有两篇是按官方资料重建的讲义。**第 13、14 课历史主题和原稿目前都无法核实**，以下新增的 Global Shader / GPU Readback 是根据 RDG 后续知识关系设计的**新编衔接稿**，不能当作历史课原文或原主题恢复。它们也不是 UE_DAY 的 Day013/Day014。第 122 课则继续深入 RHI/Vulkan 的工程职责。

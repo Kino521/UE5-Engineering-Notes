@@ -38,6 +38,8 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | 新编衔接专题（原历史主题待查） | 14 | [GPU Readback：为什么读一个像素也可能卡顿？](lessons/rendering/014-gpu-readback-sync-async.md) · [交互模拟](demos/advanced/014-gpu-readback-latency-lab.html) | **新编，不是历史原文** · 2026-12-17 |
 | 新编衔接专题（原历史主题待查） | 15 | [Texture Streaming：为什么地面先糊后清晰？](lessons/rendering/015-texture-streaming-mip-budget.md) · [交互模拟](demos/advanced/015-texture-streaming-budget-lab.html) | **新编，不是历史原文** · 2026-12-17 |
 | 新编衔接专题（原历史主题待查） | 16 | [Streaming Virtual Texturing：为什么按 Tile 加载？](lessons/rendering/016-streaming-virtual-texturing-tile-pool.md) · [交互模拟](demos/advanced/016-virtual-texture-tile-cache-lab.html) | **新编，不是历史原文** · 2026-12-17 |
+| C++ 基础 | 17 | [关掉背包，谁还在留着图标？](lessons/foundations/017-uobject-gc.md) · [离线实验](demos/advanced/017-uobject-gc.html) | 新编 · 2026-12-24 |
+| C++ 基础 | 18 | [快速滑动背包，为什么图标会显示错位？](lessons/foundations/018-async-icon.md) · [离线实验](demos/advanced/018-async-icon.html) | 新编 · 2026-12-24 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
