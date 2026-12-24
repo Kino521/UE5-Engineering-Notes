@@ -113,4 +113,4 @@ void BindIcon(TSoftObjectPtr<UTexture2D> Source)
 
 **动手复盘**　将上方 HTML 下载至本地浏览器打开。先让盾返回，再让剑返回。打开编号检查，重复同一顺序。 图示与网页为教学模型。源码以 UE 5.8 为阅读目标，官方链接可能默认展示新版。尚未在定制分支编译或完成设备验证。
 
-[返回目录](../README.md)
+[继续第 19 课 · 智能指针与所有权](019-smart-pointer-ownership.md) · [返回目录](../README.md)

@@ -21,12 +21,14 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。这两课是新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–20 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
 | 17 | [关掉背包，谁还在留着图标？](foundations/017-uobject-gc.md) · [离线实验](../demos/advanced/017-uobject-gc.html) | 新编 · 2026-12-24 |
 | 18 | [快速滑动背包，为什么图标会显示错位？](foundations/018-async-icon.md) · [离线实验](../demos/advanced/018-async-icon.html) | 新编 · 2026-12-24 |
+| 19 | [背包关了，为什么 C++ 数据还活着？](foundations/019-smart-pointer-ownership.md) · [离线实验](../demos/advanced/019-smart-pointer-ownership.html) | 新编 · 2026-12-24 |
+| 20 | [背包开了三次，为什么一次更新响三次？](foundations/020-delegate-lambda-lifetime.md) · [离线实验](../demos/advanced/020-delegate-lambda-lifetime.html) | 新编 · 2026-12-24 |
 
 ## 渲染
 

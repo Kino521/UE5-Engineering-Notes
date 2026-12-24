@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>背包开了三次，为什么一次更新响三次？</title><style>*{box-sizing:border-box}body{margin:5vh auto;padding:20px;max-width:720px;background:#102335;color:#eef6ff;font:17px/1.65 system-ui}small{color:#85dfcf}h1{font-size:clamp(24px,5vw,34px)}article{background:#203b52;border-radius:16px;padding:22px;margin:20px 0;white-space:pre-line}button{font:inherit;color:#102335;background:#8ce4d1;padding:10px 14px;border:0;border-radius:8px;margin:4px}button:disabled{opacity:.35}#log{font-size:15px;white-space:pre-line}input{width:20px;height:20px;vertical-align:middle}</style><small>UE5　/　基础实验 20</small><h1>背包开了三次，为什么一次更新响三次？</h1><p>反复开关三轮，再广播。格子一直存活。勾选下方选项自动重置，再比较接收次数。</p><label><input type="checkbox" id="mode"> 关闭时移除订阅</label><article id="status" aria-live="polite"></article><button id="b0">打开</button><button id="b1">关闭</button><button id="b2">广播一次</button><button id="reset">重置</button><p id="log"></p><small>离线教学模型 · 不调用 UE</small><script>
+const el=id=>document.getElementById(id),b=n=>el('b'+n),note=s=>el('log').textContent=s+'\n'+el('log').textContent;
+let visible,ids,seq,last;
+function reset(){visible=false;ids=[];seq=0;last='尚未广播';el('log').textContent='';draw()}
+function draw(){b(0).disabled=visible;b(1).disabled=!visible;el('status').textContent=(visible?'已打开':'已关闭')+' · 订阅 '+ids.length+' 条\n'+last}
+b(0).onclick=()=>{visible=true;ids.push(++seq);note('登记 #'+seq);draw()};
+b(1).onclick=()=>{visible=false;if(el('mode').checked)ids.pop();note('关闭后剩余 '+ids.length+' 条');draw()};
+b(2).onclick=()=>{last='本次收到 '+ids.length+' 次';note(last+' '+ids.map(x=>'#'+x).join(' '));draw()};
+el('mode').onchange=reset;
+el('reset').onclick=reset;reset()
+</script></html>

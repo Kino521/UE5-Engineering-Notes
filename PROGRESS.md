@@ -7,6 +7,7 @@
 | 模块 | 已归档课程 | 知识点 | 学习完成 |
 | --- | --- | --- | --- |
 | C++ 基础续课 | [017](lessons/foundations/017-uobject-gc.md) · [018](lessons/foundations/018-async-icon.md) | UObject 可达性、弱引用、异步加载、列表复用。离线模型逻辑已测，UE 编译与真机待验收 | 未确认 |
+| C++ 基础续课 | [019](lessons/foundations/019-smart-pointer-ownership.md) · [020](lessons/foundations/020-delegate-lambda-lifetime.md) | 共享所有权、弱引用、循环引用、原生多播委托、Lambda 捕获和退订。离线模型逻辑已测，UE 编译与真机待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
