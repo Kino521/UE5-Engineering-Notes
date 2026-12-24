@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="575" viewBox="0 0 1000 575" role="img" aria-labelledby="t d">
+<title id="t">材质图到 GPU：颜色乘法</title><desc id="d">Tint 和 Gain 连接 Multiply 并输出 Emissive，图被编译成 IR 与 HLSL，运行时参数送入已编译程序。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#46627a"/></marker></defs>
+<rect width="1000" height="575" rx="20" fill="#f3f6fa"/>
+<g font-family="sans-serif" fill="#17283c"><text x="30" y="42" font-size="24" font-weight="bold">图1 · 一根材质连线怎样变成 GPU 程序？</text><text x="30" y="70" font-size="16">自绘教学示意，非真实编辑器截图</text>
+<g fill="#fff" stroke="#90a5ba" stroke-width="2"><rect x="30" y="92" width="245" height="72" rx="8"/><rect x="30" y="182" width="245" height="72" rx="8"/><rect x="350" y="132" width="190" height="84" rx="8"/><rect x="620" y="132" width="350" height="84" rx="8"/></g>
+<g font-size="19" font-weight="bold"><text x="48" y="119">Tint · 线性 RGB</text><text x="48" y="209">Gain · 标量</text><text x="377" y="166">Multiply A × B</text><text x="642" y="164">Emissive Color</text></g>
+<g font-size="17"><text x="48" y="146">(0.8, 0.5, 0.1)</text><text x="48" y="235">0.5</text><text x="377" y="193">逐分量相乘</text><text x="642" y="193">(0.4, 0.25, 0.05)</text></g>
+<g stroke="#46627a" stroke-width="2.4" fill="none" marker-end="url(#arrow)"><path d="M275 128H312V153H350"/><path d="M275 218H312V195H350"/><path d="M540 174H620"/></g>
+<path d="M30 278H970" stroke="#90a5ba" stroke-dasharray="8 5"/><text x="30" y="307" font-size="18" font-weight="bold">编译阶段 · 生成程序（以 MIR 路径为例）</text>
+<g stroke="#39798d" stroke-width="2" fill="#e1f1f5"><rect x="30" y="323" width="190" height="62" rx="8"/><rect x="272" y="323" width="190" height="62" rx="8"/><rect x="514" y="323" width="190" height="62" rx="8"/><rect x="756" y="323" width="214" height="62" rx="8"/></g>
+<g font-size="18" text-anchor="middle"><text x="125" y="349">表达式 Build</text><text x="125" y="373" font-size="15">语义检查</text><text x="367" y="349">MIR 模块</text><text x="367" y="373" font-size="15">值与操作</text><text x="609" y="349">HLSL 翻译</text><text x="609" y="373" font-size="15">模板与编译环境</text><text x="863" y="349">目标平台编译</text><text x="863" y="373" font-size="15">Shader Map / 制品</text></g>
+<g stroke="#46627a" stroke-width="2.4" fill="none" marker-end="url(#arrow)"><path d="M220 354H272"/><path d="M462 354H514"/><path d="M704 354H756"/><path d="M863 385V464"/></g>
+<path d="M30 420H970" stroke="#90a5ba" stroke-dasharray="8 5"/><text x="30" y="447" font-size="18" font-weight="bold">运行阶段 · 更新数据，执行程序</text>
+<g fill="#fff" stroke="#90a5ba" stroke-width="2"><rect x="30" y="464" width="300" height="62" rx="8"/><rect x="570" y="464" width="400" height="62" rx="8"/></g>
+<g font-size="18" text-anchor="middle"><text x="180" y="490">MID 参数：Gain = 1</text><text x="180" y="514" font-size="15">普通参数值改变</text><text x="770" y="490">绘制：绑定数据 + 已编译程序</text><text x="770" y="514" font-size="15">不是每像素调用 UObject::Build</text></g><path d="M330 495H570" fill="none" stroke="#46627a" stroke-width="2.4" marker-end="url(#arrow)"/><text x="30" y="553" font-size="15">最终显示还受曝光、色调映射、平台及渲染路径影响；流程不代表固定调用栈。</text></g></svg>
