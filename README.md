@@ -18,7 +18,7 @@
 
 [材质加课 EX01 · 我只改了左边的颜色，为什么右边也变了？](lessons/materials/EX01-two-cubes-one-material.md)（已发布，约 30 分钟）。
 
-Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座材质展厅](lessons/materials/MATERIAL_SERIES.md)（M01–M05 已发布，M06–M12 为计划）。
+Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座材质展厅](lessons/materials/MATERIAL_SERIES.md)（M01–M06 已发布，M07–M12 为计划）。
 
 | 模块 | 课次 | 主题 | 状态 |
 | --- | --- | --- | --- |
@@ -60,6 +60,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | 材质专项 | 137 | [M03：把金属立方体搬到阴影里，颜色去哪儿了？](lessons/materials/137-material-lighting-and-reflections.md) | 已发布 · 2026-12-23 |
 | 材质专项 | 138 | [M04：一根材质连线，怎样变成 Shader 里的计算？](lessons/materials/138-material-graph-to-shader.md) | 已发布 · 2026-12-24 |
 | 材质专项 | 139 | [M05：每种表面复制一份材质，改一次磨损效果要改几处？](lessons/materials/139-material-instance-inheritance.md) | 已发布 · 2026-12-25 |
+| 材质专项 | 140 | [M06：展灯持续变色，是否需要每帧创建新实例？](lessons/materials/140-mid-lifetime-and-animation.md) | 已发布 · 2026-12-26 |
 | 关卡专题 | W01 | [UWorld、ULevel 与关卡加载架构：为什么打开地图不等于游戏已经开始？](lessons/world/001-world-level-loading-architecture.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W02 | [OpenLevel 与 LoadMap：为什么切关要重建游戏世界？](lessons/world/002-openlevel-loadmap-lifecycle.md) | 已发布 · 2026-12-15 |
 | 关卡专题 | W03 | [Seamless Travel：多人切关如何保留连接与状态？](lessons/world/003-seamless-travel-network-lifecycle.md) | 已发布 · 2026-12-15 |
@@ -76,4 +77,4 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 
 ## 归档调整说明（2026-12-18）
 
-第 11–12 课属于根据已核实历史主题的重建版，原稿未找回；第 13–16 课为新编过渡课，原历史主题/正文未核实。第 130–134 课为已发表的 Pak 主线课程，第 135 课（材质 M01）已发布，第 136 课（M02）已发布，第 137 课（M03）已发布，第 138 课（M04）已发布，第 139 课（M05）已发布，下一课第 140 课（M06）。所有课程是否经过本地 UE/Android 实测及用户是否真正掌握，仍按正文独立说明。后续只向本仓库提交。
+第 11–12 课属于根据已核实历史主题的重建版，原稿未找回；第 13–16 课为新编过渡课，原历史主题/正文未核实。第 130–134 课为已发表的 Pak 主线课程，第 135 课（材质 M01）已发布，第 136 课（M02）已发布，第 137 课（M03）已发布，第 138 课（M04）已发布，第 139 课（M05）已发布，第 140 课（M06）已发布，下一课第 141 课（M07）。所有课程是否经过本地 UE/Android 实测及用户是否真正掌握，仍按正文独立说明。后续只向本仓库提交。
