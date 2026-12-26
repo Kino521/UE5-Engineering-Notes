@@ -56,6 +56,7 @@
 | C++ 基础续课 | [067](lessons/foundations/067-input-context.md) | Enhanced Input、本地玩家与映射上下文。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [068](lessons/foundations/068-input-trigger-events.md) | Hold 触发器、事件转换与一次性提交。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [069](lessons/foundations/069-widget-lifetime.md) | UUserWidget 初始化、Slate 重建与订阅配对。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [070](lessons/foundations/070-ui-input-focus.md) | UMG 用户焦点、输入模式与事件处理。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
