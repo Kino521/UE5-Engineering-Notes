@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–38 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–39 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -47,6 +47,7 @@
 | 36 | [只找传说装备，得把每件配置都加载一次吗？](foundations/036-asset-registry-tags.md) · [离线实验](../demos/advanced/036-asset-registry-tags.html) | 新编 · 2026-12-26 |
 | 37 | [列表只要图标，怎样让预览网格晚一点加载？](foundations/037-asset-bundles.md) · [离线实验](../demos/advanced/037-asset-bundles.html) | 新编 · 2026-12-26 |
 | 38 | [关掉详情页，为什么商店预览也没了？](foundations/038-shared-bundle-state.md) · [离线实验](../demos/advanced/038-shared-bundle-state.html) | 新编 · 2026-12-26 |
+| 39 | [商店还没点开，值得提前加载下一把剑吗？](foundations/039-preload-handle.md) · [离线实验](../demos/advanced/039-preload-handle.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
