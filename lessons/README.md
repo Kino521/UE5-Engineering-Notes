@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–66 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–67 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -75,6 +75,7 @@
 | 64 | [宝箱离场又回来，旧回调为什么还能点亮它？](foundations/064-actor-end-play.md) · [离线实验](../demos/advanced/064-actor-end-play.html) | 新编 · 2026-12-26 |
 | 65 | [箭头总慢一帧，该让谁先 Tick？](foundations/065-tick-prerequisites.md) · [离线实验](../demos/advanced/065-tick-prerequisites.html) | 新编 · 2026-12-26 |
 | 66 | [附近有多少宝箱，需要每帧都查吗？](foundations/066-gameplay-timers.md) · [离线实验](../demos/advanced/066-gameplay-timers.html) | 新编 · 2026-12-26 |
+| 67 | [按一次确认，怎么把背包外的宝箱也开了？](foundations/067-input-context.md) · [离线实验](../demos/advanced/067-input-context.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
