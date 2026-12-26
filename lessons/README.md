@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–102 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–103 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -111,6 +111,7 @@
 | 100 | [优化了三周，怎么证明这版背包真的更顺？](foundations/100-mobile-performance-review.md) · [离线实验](../demos/advanced/100-mobile-performance-review.html) | 新编 · 2026-12-26 |
 | 101 | [一瓶药能不能堆到 99，为什么要等打包后才发现？](foundations/101-automation-rule-test.md) · [离线实验](../demos/advanced/101-automation-rule-test.html) | 新编 · 2026-12-26 |
 | 102 | [策划把上限填成 0，能不能在提交前指出具体资产？](foundations/102-asset-data-validation.md) · [离线实验](../demos/advanced/102-asset-data-validation.html) | 新编 · 2026-12-26 |
+| 103 | [验证全绿，怎么证明它真的扫到了四份资产？](foundations/103-editor-python-inventory.md) · [离线实验](../demos/advanced/103-editor-python-inventory.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 

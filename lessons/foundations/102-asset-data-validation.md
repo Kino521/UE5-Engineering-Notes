@@ -84,4 +84,4 @@ UnrealEditor-Cmd.exe "D:\Lab\BagGame.uproject" -run=DataValidation -unattended
 
 以 UE 5.8 为研读目标，在线资料可能显示更新版本。HTML 下载后离线打开。图与实验为教学模型，未在项目分支编译或采集真机数据。
 
-[返回目录](../README.md)
+[下一课 · 验证全绿，怎么证明它真的扫到了四份资产？](103-editor-python-inventory.md) · [返回目录](../README.md)
