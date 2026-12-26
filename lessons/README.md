@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–30 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–31 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -39,6 +39,7 @@
 | 28 | [给背包装一个 TMap，为什么还是找错装备？](foundations/028-tmap-instance-index.md) · [离线实验](../demos/advanced/028-tmap-instance-index.html) | 新编 · 2026-12-26 |
 | 29 | [批量选择三次，为什么只有两件装备？](foundations/029-tset-selection.md) · [离线实验](../demos/advanced/029-tset-selection.html) | 新编 · 2026-12-26 |
 | 30 | [IronSword 和 ironsword，在 UE 里算同一个名字吗？](foundations/030-fname-fstring.md) · [离线实验](../demos/advanced/030-fname-fstring.html) | 新编 · 2026-12-26 |
+| 31 | [切到英文后，为什么背包还在说“获得了”？](foundations/031-ftext-localization.md) · [离线实验](../demos/advanced/031-ftext-localization.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 

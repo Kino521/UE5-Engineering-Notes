@@ -17,6 +17,7 @@
 | C++ 基础续课 | [028](lessons/foundations/028-tmap-instance-index.md) | TMap 的键、哈希冲突、Find 与二级索引维护。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [029](lessons/foundations/029-tset-selection.md) | TSet 去重、实例身份、稳定展示与选择失效。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [030](lessons/foundations/030-fname-fstring.md) | FString 显式比较、FName 的语义与导入冲突。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [031](lessons/foundations/031-ftext-localization.md) | FText 本地化身份、命名参数、文本历史与打包验证。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
