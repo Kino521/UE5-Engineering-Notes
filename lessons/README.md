@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–107 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–108 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -116,6 +116,7 @@
 | 105 | [只检查这次 P4 改动，为什么还是漏了重复 ID？](foundations/105-perforce-change-scope.md) · [离线实验](../demos/advanced/105-perforce-change-scope.html) | 新编 · 2026-12-26 |
 | 106 | [流水线亮了绿灯，为什么一条测试都没跑？](foundations/106-ci-buildgraph.md) · [离线实验](../demos/advanced/106-ci-buildgraph.html) | 新编 · 2026-12-26 |
 | 107 | [宝箱已经移动，渲染线程为什么还要一份代理？](foundations/107-primitive-scene-proxy.md) · [离线实验](../demos/advanced/107-primitive-scene-proxy.html) | 新编 · 2026-12-26 |
+| 108 | [主相机看得到宝箱，小地图里为什么没有？](foundations/108-view-relevance.md) · [离线实验](../demos/advanced/108-view-relevance.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 

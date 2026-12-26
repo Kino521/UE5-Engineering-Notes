@@ -129,6 +129,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | C++ 基础 | 105 | [只检查这次 P4 改动，为什么还是漏了重复 ID？](lessons/foundations/105-perforce-change-scope.md) · [离线实验](demos/advanced/105-perforce-change-scope.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 106 | [流水线亮了绿灯，为什么一条测试都没跑？](lessons/foundations/106-ci-buildgraph.md) · [离线实验](demos/advanced/106-ci-buildgraph.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 107 | [宝箱已经移动，渲染线程为什么还要一份代理？](lessons/foundations/107-primitive-scene-proxy.md) · [离线实验](demos/advanced/107-primitive-scene-proxy.html) | 新编 · 2026-12-26 |
+| C++ 基础 | 108 | [主相机看得到宝箱，小地图里为什么没有？](lessons/foundations/108-view-relevance.md) · [离线实验](demos/advanced/108-view-relevance.html) | 新编 · 2026-12-26 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
