@@ -8,6 +8,8 @@
 
 ## 课程索引
 
+[按主题跳转](lessons/README.md) · [第 1 课起步](lessons/foundations/001-actor-and-component.md) · [第 23 课起的基础续课](lessons/foundations/023-thread-pool.md) · [第 121 课衔接 PSO](lessons/foundations/121-shader-compilation-pso.md) · [学习进度](PROGRESS.md)
+
 [从第 125 课开始 · 假如让你从零发明 Pak](lessons/packaging/125-platform-file.md)
 
 [Pak 分包实战 01 · 大厅和活动共用一张贴图，放哪个包？](lessons/packaging/EX01-shared-asset-chunk-rules.md)

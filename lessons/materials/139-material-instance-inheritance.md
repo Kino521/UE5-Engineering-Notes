@@ -135,3 +135,5 @@ static void Probe139(UStaticMeshComponent* C)
 图为自绘，公式和解析图为教学推导。未读取授权私有源码、未编译 C++、未运行 Blueprint、UE/Android/iOS 或 GPU/Insights 实验。未测性能数字，用户掌握未确认。
 
 </details>
+
+[课程目录](../README.md) · [下一课 · 第 140 课](140-mid-lifetime-and-animation.md)

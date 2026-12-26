@@ -148,3 +148,5 @@ Android Development 打包复测：让两个材质通过测试关卡或显式资
 无完整授权引擎源码或设备；调用关系是公开接口支持的架构推导，具体私有实现待本地验证。C++ 未编译，Blueprint、Android 和 Insights 未实测；所有结果为预期，学习掌握未确认。图为自绘，未冒充真实编辑器。
 
 </details>
+
+[课程目录](../README.md) · [下一课 · 第 136 课](136-pbr-metallic-roughness.md)

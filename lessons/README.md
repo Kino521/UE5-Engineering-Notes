@@ -4,6 +4,10 @@
 
 课程按技术模块归档，课号沿用原系列。首次阅读可以从第 1 课开始，也可以按模块查找工程问题。
 
+**按主题跳转**
+
+[1 引擎入门](foundations/001-actor-and-component.md) · [11 渲染基础](rendering/011-rhi-render-hardware-interface.md) · [17 对象与引用](foundations/017-uobject-gc.md) · [23 任务调度](foundations/023-thread-pool.md) · [27 数据结构](foundations/027-tarray-storage.md) · [35 资产管理](foundations/035-primary-asset-id.md) · [41 模块与插件](foundations/041-module-boundary.md) · [53 配置与存档](foundations/053-developer-settings.md) · [59 生命周期](foundations/059-game-instance.md) · [65 Tick 与输入](foundations/065-tick-prerequisites.md) · [71 UMG 与 Slate](foundations/071-list-view-items.md) · [77 性能分析](foundations/077-frame-budget.md) · [83 Android 打包](foundations/083-uat-build-cook-run.md) · [89 JNI 与启动](foundations/089-android-launch-activity.md) · [95 真机排障](foundations/095-android-save-path.md) · [101 工具与测试](foundations/101-automation-rule-test.md) · [107 网格绘制](foundations/107-primitive-scene-proxy.md) · [113 移动渲染](foundations/113-mobile-shading-path.md) · [117 Shader 与 PSO](foundations/117-shader-permutations.md) · [122 RHI 与 Vulkan](rendering/122-rhi-vulkan.md) · [125 Pak 专项](packaging/125-platform-file.md) · [135 材质专项](materials/135-material-slots-component-override.md)
+
 ## 基础架构
 
 | 课次 | 主题 | 状态 |
@@ -18,6 +22,19 @@
 | 8 | [Vertex Shader、Pixel Shader、Draw Call 与 PSO](foundations/008-vertex-pixel-shader-draw-call-pso.md) · [离线交互实验](../demos/advanced/008-shader-pso-drawcall-lab.html) · [Epic Shader Development（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/shader-development-in-unreal-engine?application_version=5.8) · [官方视频：Shader Stuttering](https://www.youtube.com/live/i35yf-wh3Bs) | 已补录（重整理版） · 2026-12-15 |
 | 9 | [Game Thread、Render Thread、RHI Thread、GPU 到底谁在干什么？](foundations/009-game-render-rhi-gpu-threads.md) · [离线交互实验](../demos/advanced/009-thread-frame-pipeline-lab.html) · [Epic Threaded Rendering（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/threaded-rendering-in-unreal-engine?application_version=5.8) · [官方视频（UE 5.6/5.7）](https://www.youtube.com/watch?v=vnbARZHccpQ) | 已补录（重整理版） · 2026-12-15 |
 | 10 | [UE5 如何设计调试体系？从两条相同的初始化日志说起](foundations/010-debugging-tools.md) · [离线交互实验](../demos/advanced/010-log-trace-dedupe-lab.html) · [Epic Asserts（UE 5.8）](https://dev.epicgames.com/documentation/unreal-engine/asserts-in-unreal-engine?application_version=5.8) · [官方视频（UE 5.6/5.7）](https://www.youtube.com/watch?v=C-AjCqjKRSs) | 已补录（架构推导版） · 2026-12-16 |
+
+## 渲染
+
+**历史课程补录：** 第 11、12 课的主题可从历史对话核实，但原始 Markdown 未找回；因此现有两篇是按官方资料重建的讲义。**第 13、14 课历史主题和原稿目前都无法核实**，以下新增的 Global Shader / GPU Readback 是根据 RDG 后续知识关系设计的**新编衔接稿**，不能当作历史课原文或原主题恢复。它们也不是 UE_DAY 的 Day013/Day014。第 122 课则继续深入 RHI/Vulkan 的工程职责。
+
+| 课次 | 主题 | 状态 |
+| --- | --- | --- |
+| 11 | [RHI：为什么同一渲染器能驱动 D3D12、Vulkan 与 Metal？](rendering/011-rhi-render-hardware-interface.md) · [交互实验](../demos/advanced/011-rhi-backend-lab.html) · [Epic 官方 RHI 视频](https://dev.epicgames.com/community/learning/tutorials/7Ox6/unreal-engine-new-gpu-profiler-and-rhi-submission-pipeline) | **历史主题重建版** · 2026-12-17 · 原文未找回 |
+| 12 | [RDG：为什么 UE5 不让每个 Pass 自己管理所有 GPU 纹理？](rendering/012-rdg-render-dependency-graph.md) · [交互实验](../demos/advanced/012-rdg-dependency-memory-lab.html) · [Epic 官方 RDG 文档](https://dev.epicgames.com/documentation/en-us/unreal-engine/render-dependency-graph-in-unreal-engine?application_version=5.8) | **历史主题重建版** · 2026-12-17 · 原文未找回 |
+| 13 | [Global Shader / RDG Compute：为什么 GPU 计算不一定要经过 Material？](rendering/013-global-shader-compute-rdg.md) · [离线交互](../demos/advanced/013-global-shader-dispatch-lab.html) | **新编衔接稿** · 2026-12-17 · 原历史主题未查明 |
+| 14 | [GPU Readback：为什么读一个像素也可能卡顿？](rendering/014-gpu-readback-sync-async.md) · [离线交互](../demos/advanced/014-gpu-readback-latency-lab.html) | **新编衔接稿** · 2026-12-17 · 原历史主题未查明 |
+| 15 | [Texture Streaming：为什么地面先糊后清晰？](rendering/015-texture-streaming-mip-budget.md) · [交互实验](../demos/advanced/015-texture-streaming-budget-lab.html) | **新编衔接稿，历史原题未知** · 2026-12-17 |
+| 16 | [Streaming Virtual Texturing：为什么超大贴图按 Tile 加载？](rendering/016-streaming-virtual-texturing-tile-pool.md) · [交互实验](../demos/advanced/016-virtual-texture-tile-cache-lab.html) | **新编衔接稿，历史原题未知** · 2026-12-17 |
 
 ## C++ 基础续课
 
@@ -131,20 +148,7 @@
 | 120 | [预缓存开了，第一次打开宝箱为什么还会卡？](foundations/120-pso-precache-validation.md) · [离线实验](../demos/advanced/120-pso-precache-validation.html) | 新编 · 2026-12-26 |
 | 121 | [着色器已经打进包，怎样把第一次绘制的等待提前？](foundations/121-shader-compilation-pso.md) · [离线实验](../demos/advanced/121-shader-compilation-pso.html) | 新编 · 2026-12-26 |
 
-## 渲染
-
-**历史课程补录：** 第 11、12 课的主题可从历史对话核实，但原始 Markdown 未找回；因此现有两篇是按官方资料重建的讲义。**第 13、14 课历史主题和原稿目前都无法核实**，以下新增的 Global Shader / GPU Readback 是根据 RDG 后续知识关系设计的**新编衔接稿**，不能当作历史课原文或原主题恢复。它们也不是 UE_DAY 的 Day013/Day014。第 122 课则继续深入 RHI/Vulkan 的工程职责。
-
-| 课次 | 主题 | 状态 |
-| --- | --- | --- |
-| 11 | [RHI：为什么同一渲染器能驱动 D3D12、Vulkan 与 Metal？](rendering/011-rhi-render-hardware-interface.md) · [交互实验](../demos/advanced/011-rhi-backend-lab.html) · [Epic 官方 RHI 视频](https://dev.epicgames.com/community/learning/tutorials/7Ox6/unreal-engine-new-gpu-profiler-and-rhi-submission-pipeline) | **历史主题重建版** · 2026-12-17 · 原文未找回 |
-| 12 | [RDG：为什么 UE5 不让每个 Pass 自己管理所有 GPU 纹理？](rendering/012-rdg-render-dependency-graph.md) · [交互实验](../demos/advanced/012-rdg-dependency-memory-lab.html) · [Epic 官方 RDG 文档](https://dev.epicgames.com/documentation/en-us/unreal-engine/render-dependency-graph-in-unreal-engine?application_version=5.8) | **历史主题重建版** · 2026-12-17 · 原文未找回 |
-| 13 | [Global Shader / RDG Compute：为什么 GPU 计算不一定要经过 Material？](rendering/013-global-shader-compute-rdg.md) · [离线交互](../demos/advanced/013-global-shader-dispatch-lab.html) | **新编衔接稿** · 2026-12-17 · 原历史主题未查明 |
-| 14 | [GPU Readback：为什么读一个像素也可能卡顿？](rendering/014-gpu-readback-sync-async.md) · [离线交互](../demos/advanced/014-gpu-readback-latency-lab.html) | **新编衔接稿** · 2026-12-17 · 原历史主题未查明 |
-| 15 | [Texture Streaming：为什么地面先糊后清晰？](rendering/015-texture-streaming-mip-budget.md) · [交互实验](../demos/advanced/015-texture-streaming-budget-lab.html) | **新编衔接稿，历史原题未知** · 2026-12-17 |
-| 16 | [Streaming Virtual Texturing：为什么超大贴图按 Tile 加载？](rendering/016-streaming-virtual-texturing-tile-pool.md) · [交互实验](../demos/advanced/016-virtual-texture-tile-cache-lab.html) | **新编衔接稿，历史原题未知** · 2026-12-17 |
-
-### 第 122 课起的渲染进阶
+## 第 122 课起的渲染进阶
 
 第 121 课介绍了着色器与管线状态对象（PSO）。第 122 课从这里接着问：当 UE 发起一次绘制，哪些工作由 RHI 描述，哪些工作由 Vulkan 后端完成？
 

@@ -288,3 +288,5 @@ Epic [Dealing with a GPU Crash](https://dev.epicgames.com/documentation/en-us/un
 [New GPU Profiler and RHI Submission Pipeline — Unreal Fest Stockholm 2025](https://dev.epicgames.com/community/learning/tutorials/7Ox6/unreal-engine-new-gpu-profiler-and-rhi-submission-pipeline)，Luke Thatcher（Epic Staff），2025-12-09 发布，课程标记 UE 5.6/5.7。重点讲 RHI 提交架构和新版 GPU Profiler，适合作为本课线程与提交部分的官方视频。另见[发布者的官方论坛原帖](https://forums.unrealengine.com/t/tutorial-new-gpu-profiler-and-rhi-submission-pipeline/2683365)。
 
 本次未找到可核实且覆盖 UE 5.8 VulkanRHI 全部 Descriptor、Barrier 和提交私有实现的官方专项视频，因此以上述演讲和 5.8 API、Khronos 规范结合阅读。所有实验、时间数据和架构简图均为教学设计，未在实际硬件运行。
+
+[下一课 · 第 123 课](123-gpu-resource-lifetime-fence.md)

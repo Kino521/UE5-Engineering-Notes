@@ -172,3 +172,5 @@ r.Streaming.PoolSize 1000
 **Epic 官方视频（主题最接近）：** [Virtualize Everything: Polygons, Shadows, and Textures, Oh My! | Unreal Fest Gold Coast 2024](https://dev.epicgames.com/community/learning/talks-and-demos/R4mw/unreal-engine-virtualize-everything-polygons-shadows-and-textures-oh-my-unreal-fest-gold-coast-2024)。该演讲由 Epic 收录，涉及虚拟纹理和显存预算诊断，页面标注 UE5.4/5.5。**它不是传统 Mip Streamer 的 UE5.8 源码逐函数视频**，因此本课以对应 5.8 官方文档为准。
 
 **下一课：** 从按整层 Mip 加载变成按局部 Tile 加载，需要哪些 GPU Page Table、Feedback 和 Physical Pool？
+
+[下一课 · 第 16 课](016-streaming-virtual-texturing-tile-pool.md)

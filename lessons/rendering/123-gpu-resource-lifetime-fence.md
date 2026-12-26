@@ -121,3 +121,5 @@ GC 解决 UObject 可达性；RDG 管理图内资源依赖；RHI 管理底层资
 - [FRHIGPUFence 5.8](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/RHI/FRHIGPUFence?application_version=5.8)：Poll 与 Wait。
 
 官方视频：[New GPU Profiler and RHI Submission Pipeline](https://dev.epicgames.com/community/learning/tutorials/7Ox6/unreal-engine-new-gpu-profiler-and-rhi-submission-pipeline)，Unreal Fest Stockholm，Luke Thatcher，2025-12-09 官方论坛发布，涉及 UE5.6 引入的 GPU Profiler 与 RHI 提交架构。[官方论坛原帖](https://forums.unrealengine.com/t/tutorial-new-gpu-profiler-and-rhi-submission-pipeline/2683365) 已核实主题及作者；课程页面正文不可读取，未播放验证。未找到可完整核实的 UE5.8 GPU 延迟删除专项视频，以上为最接近的官方演讲。
+
+[下一课 · 第 124 课](124-gpu-upload-dynamic-buffer.md)

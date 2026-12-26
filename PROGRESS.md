@@ -1,11 +1,15 @@
 # 学习进度与知识体系
 
+[主线课程目录](lessons/README.md) · 第 23–121 课共 99 篇新编讲义已逐课归档，含 SVG 图示和离线交互实验。[第 121 课](lessons/foundations/121-shader-compilation-pso.md) 接续至 [第 122 课](lessons/rendering/122-rhi-vulkan.md)。模型验证与 UE 项目验收分开记录。
+
 2026-12-22 · [Pak 第 125–134 课及分包 EX01](lessons/packaging/PAK_SERIES.md) 已按设计推演、源码定位、反例实验重整。新增 11 张图，Python 教学模型 6 项、清单工具 4 项测试通过。UE/Android 实验待验证，掌握状态未确认。
 
 更新：2026-12-26。课程发布不等于学习完成或掌握；未收到用户验收结果的课程统一标记「未确认」。
 
 | 模块 | 已归档课程 | 知识点 | 学习完成 |
 | --- | --- | --- | --- |
+| 基础架构 | [001](lessons/foundations/001-actor-and-component.md) · [002](lessons/foundations/002-uobject-actor-pawn-character.md) · [003](lessons/foundations/003-enhanced-input-character-movement.md) · [004](lessons/foundations/004-gamemode-default-pawn-player-start.md) · [005](lessons/foundations/005-blueprint-class-object-reference.md) · [006](lessons/foundations/006-hard-soft-references-reference-viewer.md) · [007](lessons/foundations/007-static-mesh-to-screen.md) · [008](lessons/foundations/008-vertex-pixel-shader-draw-call-pso.md) · [009](lessons/foundations/009-game-render-rhi-gpu-threads.md) · [010](lessons/foundations/010-debugging-tools.md) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
+| 渲染基础 | [011](lessons/rendering/011-rhi-render-hardware-interface.md) · [012](lessons/rendering/012-rdg-render-dependency-graph.md) · [013](lessons/rendering/013-global-shader-compute-rdg.md) · [014](lessons/rendering/014-gpu-readback-sync-async.md) · [015](lessons/rendering/015-texture-streaming-mip-budget.md) · [016](lessons/rendering/016-streaming-virtual-texturing-tile-pool.md) | RHI、RDG、Compute、GPU 回读与纹理驻留。第 11–12 课按历史主题重建，第 13–16 课为新编衔接稿 | 未确认 |
 | C++ 基础续课 | [017](lessons/foundations/017-uobject-gc.md) · [018](lessons/foundations/018-async-icon.md) | UObject 可达性、弱引用、异步加载、列表复用。离线模型逻辑已测，UE 编译与真机待验收 | 未确认 |
 | C++ 基础续课 | [019](lessons/foundations/019-smart-pointer-ownership.md) · [020](lessons/foundations/020-delegate-lambda-lifetime.md) | 共享所有权、弱引用、循环引用、原生多播委托、Lambda 捕获和退订。离线模型逻辑已测，UE 编译与真机待验收 | 未确认 |
 | C++ 基础续课 | [021](lessons/foundations/021-thread-safety.md) · [022](lessons/foundations/022-task-dependencies.md) | 数据竞争、原子读改写、作用域锁、快照、UE Tasks 依赖与游戏线程提交。[独立 C++17 实验](demos/advanced/bag_lab.cpp)和网页逻辑已测，UE 编译与真机待验收 | 未确认 |
@@ -108,7 +112,6 @@
 | C++ 基础续课 | [119](lessons/foundations/119-graphics-pso.md) | 图形 PSO、固定功能状态与兼容性。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [120](lessons/foundations/120-pso-precache-validation.md) | PSO Precaching、遗漏与就绪时间。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [121](lessons/foundations/121-shader-compilation-pso.md) | Shader Compilation、PSO 采集与随包缓存验证。离线模型已测，UE 待验收 | 未确认 |
-| 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
 | 渲染 | [124](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | Upload、动态分配、数据版本与安全复用 | 未确认 |

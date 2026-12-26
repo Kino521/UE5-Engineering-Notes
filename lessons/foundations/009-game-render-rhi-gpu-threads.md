@@ -302,4 +302,4 @@ CPU 和 GPU 执行在不同时间线上，不要把上述数字简单加总，�
 
 这里的“理想重叠稳态出帧间隔”是纯教学模型，默认阶段独立、可完全重叠、无 VSync 和资源等待；不能用它替代 UE5 真实帧率和输入到显示延迟。Game/Draw/RHIT 高值也可能包含等待。历史原课所引用的 Epic 视频为 [New GPU Profiler and RHI Submission Pipeline · Unreal Fest Stockholm 2025](https://www.youtube.com/watch?v=vnbARZHccpQ)，公开资料对应 UE 5.6/5.7，不等于本次已经实测 UE 5.8 的线程调度。本次完成的是 GitHub 内容及路径核验，未运行 UE5.8 Editor / Android 真机测试，不能据此标记学习已掌握。
 
-[上一课](008-vertex-pixel-shader-draw-call-pso.md) · [下一课](010-debugging-tools.md) · [进阶课程目录](../README.md) · [归档进度](../../../ADVANCED_PROGRESS.md)
+[上一课](008-vertex-pixel-shader-draw-call-pso.md) · [下一课](010-debugging-tools.md) · [进阶课程目录](../README.md) · [归档进度](../../PROGRESS.md)

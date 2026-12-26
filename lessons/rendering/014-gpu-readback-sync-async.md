@@ -189,3 +189,5 @@ UE5.8 的 FRHIGPUMemoryReadback API 明确描述了 Staging Buffer 与 GPU Fence
 - [Render Dependency Graph — UE5.8](https://dev.epicgames.com/documentation/en-us/unreal-engine/render-dependency-graph-in-unreal-engine?application_version=5.8)
 
 **Epic / Unreal Engine 官方视频（最近似）：**[New GPU Profiler and RHI Submission Pipeline | Unreal Fest Stockholm 2025](https://dev.epicgames.com/community/learning/tutorials/7Ox6/unreal-engine-new-gpu-profiler-and-rhi-submission-pipeline)。Luke Thatcher 的 Epic 官方演讲介绍 RHI 工作提交和 GPU 性能调查（资料标注 UE5.6/5.7）。**此视频并非专讲 UE5.8 FRHIGPUTextureReadback 的编程教程**；最适合作为本课 CPU/GPU 等待与性能定位的进阶参考。本文的 API 以 UE5.8 文档为准。
+
+[下一课 · 第 15 课](015-texture-streaming-mip-budget.md)

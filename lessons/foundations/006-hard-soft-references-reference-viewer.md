@@ -244,4 +244,6 @@ Map → BP_MonsterSpawner → BP_Monster → SK_Boss → M_Boss → T_ExampleBod
 
 保留原第 6 课的 Reference Viewer、Hard/Soft、同步与异步加载、资产依赖和蓝图对照练习；新增两张中文 SVG 与单文件离线互动演示。参考 [Epic Referencing Assets](https://dev.epicgames.com/documentation/en-us/unreal-engine/referencing-assets-in-unreal-engine?application_version=5.8)、[Reference Viewer](https://dev.epicgames.com/documentation/en-us/unreal-engine/reference-viewer-in-unreal-engine?application_version=5.8) 和 [Demystifying Soft Object References | Inside Unreal（Unreal Engine 官方视频）](https://www.youtube.com/watch?v=K0ENnLV19Cw)。模拟器的“加载状态”只是教学假设；实际资产可能被其他来源引用或加载，Soft Reference 并不单独保证资产被 Cook，GPU Mip 驻留也需单独测量。编辑器与 Android 真机行为本次未重新实测；学习掌握状态仍未确认。
 
-[上一课](005-blueprint-class-object-reference.md) · [进阶目录](../README.md) · [独立进度](../../../ADVANCED_PROGRESS.md)
+[上一课](005-blueprint-class-object-reference.md) · [进阶目录](../README.md) · [独立进度](../../PROGRESS.md)
+
+[下一课 · 第 7 课](007-static-mesh-to-screen.md)

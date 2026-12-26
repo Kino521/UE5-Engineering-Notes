@@ -1470,4 +1470,4 @@ Class Reference
 
 原第 5 课正文、蓝图实验、源码概念与官方课程保留；本次补充两张中文 SVG 及单文件离线交互模拟器。可结合 [Epic Actor Communication](https://dev.epicgames.com/documentation/en-us/unreal-engine/actor-communication-in-unreal-engine?application_version=5.8) 与 [Blueprint Essentials: Object and Class Variables（Unreal Engine 官方视频，UE4.2 演示）](https://www.youtube.com/watch?v=xu7ymhN_7Lo) 阅读。交互器仅模拟对象创建、实例引用与状态变化，不模拟 Editor 对未覆盖实例默认值的传播，也不代替真实 Blueprint 执行。编辑器与 Android 真机行为本次未重新实测；发布不代表已学习或已掌握。
 
-[下一课](006-hard-soft-references-reference-viewer.md) · [进阶目录](../README.md) · [独立进度](../../../ADVANCED_PROGRESS.md)
+[下一课](006-hard-soft-references-reference-viewer.md) · [进阶目录](../README.md) · [独立进度](../../PROGRESS.md)

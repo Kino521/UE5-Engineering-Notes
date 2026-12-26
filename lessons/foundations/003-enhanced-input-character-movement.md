@@ -1112,4 +1112,4 @@ Unreal Engine 官方频道用手电筒开关演示如何把按键映射到 Input
 
 本课已归档于 `Kino521/UE_DAY/engineering-notes`，保留第 3 课编号，不占用另一个独立体系的 Day003。2026-12-16 新增两张自绘中文 SVG 图和一个离线交互模拟器；Epic 的 [Enhanced Input 官方文档](https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8) 与 [官方 Enhanced Input 视频](https://www.youtube.com/watch?v=TiDo_J4VOFA) 已核对。上述 HTML 是教学模拟，不是 UE 源码运行环境；本次未执行编辑器或 Android 真机测试，学习完成度未确认。
 
-[上一课](002-uobject-actor-pawn-character.md) · [下一课](004-gamemode-default-pawn-player-start.md) · [进阶归档进度](../../../ADVANCED_PROGRESS.md)
+[上一课](002-uobject-actor-pawn-character.md) · [下一课](004-gamemode-default-pawn-player-start.md) · [进阶归档进度](../../PROGRESS.md)

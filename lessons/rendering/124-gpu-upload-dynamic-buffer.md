@@ -142,3 +142,5 @@ None 允许 RDG 保存初始数据副本，局部数组返回后不会被当成�
 - [New GPU Profiler and RHI Submission Pipeline — Unreal Fest Stockholm 2025](https://www.youtube.com/watch?v=vnbARZHccpQ)：Unreal Engine 官方频道，2025-12-02 发布，介绍 UE5.6 起的提交机制与性能分析。[Epic 课程页](https://dev.epicgames.com/community/learning/tutorials/7Ox6/unreal-engine-new-gpu-profiler-and-rhi-submission-pipeline)标注 UE5.6/5.7，Luke Thatcher，2025-12-09。两个视频页面正文未能完整访问，已用官方检索索引核对标题和发布者，未播放验证。未找到可核实且专讲 UE5.8 动态顶点分配器的官方视频，以上为相关提交与性能分析补充。
 
 本课未读取私有引擎源码、未实机编译、未测量 Android 性能；架构图、容量和实验均为原创教学设计。
+
+[下一课 · 第 125 课](../packaging/125-platform-file.md)

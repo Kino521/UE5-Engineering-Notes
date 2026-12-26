@@ -164,3 +164,5 @@ static void CompareVersion134(const FString& Snapshot)
 **带走一个问题**　再回到首包设计。如果从一开始就把共享资源分好，哪些内容根本不用跟着活动更新？
 
 [配套 Python 练习](pak_walk.py) · [Pak 路线](PAK_SERIES.md) · [← 133](133-android-patch-rollback.md) · [EX01 →](EX01-shared-asset-chunk-rules.md)
+
+[课程目录](../README.md) · [下一课 · 第 135 课](../materials/135-material-slots-component-override.md)

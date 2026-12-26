@@ -978,4 +978,6 @@ BP_Enemy Class
 
 本课已归档于 `Kino521/UE_DAY/engineering-notes`，保留原第 4 课编号，不占用独立 50 天体系的 Day004。2026-12-16 新增两张自绘中文 SVG 和一个离线交互模拟器；Epic 的 [设置 GameMode 教程](https://dev.epicgames.com/documentation/zh-cn/unreal-engine/setting-up-a-game-mode-in-unreal-engine?application_version=5.8)、[Player Start 文档](https://dev.epicgames.com/documentation/en-us/unreal-engine/player-start-actor-in-unreal-engine?application_version=5.8) 与 [官方 GameMode 视频（UE4.8 演示）](https://www.youtube.com/watch?v=r2flZ-rqQ2k) 已核对。本次没有重新运行 UE Editor，故未实测画面与实际 Spawn 时序，用户学习掌握情况仍未确认。
 
-[上一课](003-enhanced-input-character-movement.md) · [进阶归档进度](../../../ADVANCED_PROGRESS.md)
+[上一课](003-enhanced-input-character-movement.md) · [进阶归档进度](../../PROGRESS.md)
+
+[课程目录](../README.md) · [下一课 · 第 5 课](005-blueprint-class-object-reference.md)

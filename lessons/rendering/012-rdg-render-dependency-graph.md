@@ -248,3 +248,5 @@ RHI 解决底层接口，RDG 管全图关系；CreateTexture 首先登记逻辑�
 ---
 
 **与后续课程连接：** 现在你已经能区分 **GameThread 的对象 → RenderThread 的场景状态 → RDG 的 Pass/资源依赖 → RHI 的平台命令 → GPU 的真实执行**。第 13 课以后必须以能够恢复的历史主题为准继续补录，不擅自把 50 天体系的 Day013 当作开放式第 13 课。
+
+[课程目录](../README.md) · [下一课 · 第 13 课](013-global-shader-compute-rdg.md)

@@ -300,4 +300,6 @@ Epic 工程团队在 2025 年 2 月的[技术文章](https://www.unrealengine.co
 
 演示中的理论绘制提交数量只讨论单 Pass、指定 Section、假设没有或存在理想实例化的对照模型，不能据此推算 `stat rhi`、Draw Call 或 FPS。普通 MID Scalar 变化不能直接等同于更换编译期 Shader 变体或 Blend Mode。PSO 首次使用也不必然卡顿：实际还可能受到预缓存、驱动缓存、时序与平台策略的影响。未运行 UE5.8 / Android 真机，学习掌握状态未确认。
 
-[上一课](007-static-mesh-to-screen.md) · [课程目录](../README.md) · [独立进度](../../../ADVANCED_PROGRESS.md)
+[上一课](007-static-mesh-to-screen.md) · [课程目录](../README.md) · [独立进度](../../PROGRESS.md)
+
+[下一课 · 第 9 课](009-game-render-rhi-gpu-threads.md)

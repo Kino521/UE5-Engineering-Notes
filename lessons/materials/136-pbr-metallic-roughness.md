@@ -174,3 +174,5 @@ static void ProbePBR136(UMaterialInstanceDynamic* MID,
 图为原创示意；公开文档已核对，未访问完整 UE5.8 授权源代码，未运行 UE、Blueprint、C++、Android、iOS 或 Insights。公式为传统模型教学近似，非测量值；实际掌握未确认。
 
 </details>
+
+[课程目录](../README.md) · [下一课 · 第 137 课](137-material-lighting-and-reflections.md)

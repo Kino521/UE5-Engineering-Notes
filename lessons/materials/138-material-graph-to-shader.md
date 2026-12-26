@@ -159,3 +159,5 @@ static void SetGain138(UMaterialInstanceDynamic* MID, float Gain)
 图与 IR 为自绘/教学推导。未读取授权私有源码，未执行 UE 编辑器、C++、Android、GPU 捕获或 Insights 实验；用户掌握未确认。没有测量性能数字。
 
 </details>
+
+[课程目录](../README.md) · [下一课 · 第 139 课](139-material-instance-inheritance.md)

@@ -557,3 +557,5 @@ Character = 为典型人物准备的Pawn
 ## 配套官方视频
 
 读完汽车换乘的例子后，留意视频中 Controller、角色和 HUD 各自负责哪一部分。Epic 教学团队使用 UE 5.0 演示了这几类对象在 Gameplay Framework 中的配合。[Begin Play · Gameplay](https://dev.epicgames.com/community/learning/tutorials/l21z/unreal-engine-begin-play-gameplay)
+
+[课程目录](../README.md) · [下一课 · 第 3 课](003-enhanced-input-character-movement.md)

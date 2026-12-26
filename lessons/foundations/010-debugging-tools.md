@@ -270,4 +270,6 @@ void ALessonProbe::BeginPlay()
 
 注意：此模拟器不执行真正的 UE C++ 宏，也不读取具体项目的编译配置；实际 `check` / `verify` / `ensure` 的行为须对照 [Epic 官方 Asserts（UE 5.8）](https://dev.epicgames.com/documentation/en-us/unreal-engine/asserts-in-unreal-engine?application_version=5.8)、源码预处理结果和构建设置。建议配合 [Unreal Insights 官方资料](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) 验证工作区间。对应官方视频 [Profiling with Purpose · Unreal Fest Stockholm 2025](https://www.youtube.com/watch?v=C-AjCqjKRSs) 是较接近的真实工程剖析实践，不是日志宏专项视频；不从其内容中推断本课实验的实测值。本次未编译运行 UE5.8 / Android 工程，学习掌握状态未确认。
 
-[上一课](009-game-render-rhi-gpu-threads.md) · [进阶课程目录](../README.md) · [归档进度](../../../ADVANCED_PROGRESS.md)
+[上一课](009-game-render-rhi-gpu-threads.md) · [进阶课程目录](../README.md) · [归档进度](../../PROGRESS.md)
+
+[下一课 · 第 11 课](../rendering/011-rhi-render-hardware-interface.md)

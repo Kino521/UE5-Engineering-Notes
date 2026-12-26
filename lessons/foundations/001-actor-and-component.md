@@ -657,3 +657,5 @@ World = Actor 生存的世界
 - 读完第五节后，比较三类组件，再用 *Attachment* 一节解释第二个实验中灯光的运动。[Epic 文档 · Components](https://dev.epicgames.com/documentation/en-us/unreal-engine/components-in-unreal-engine)
 - 在 API 页查找 `GetRootComponent` 和 `GetActorLocation`，把编辑器里的根节点对应到 C++ 接口。[UE 5.8 C++ API · AActor](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/AActor?application_version=5.8)
 - Epic 教学团队的课程章节讨论何时创建独立 Actor、何时把行为放进组件。演示使用 UE 4.23，可用来对照本课的组合设计。[官方课程 · Actors vs Components](https://dev.epicgames.com/community/learning/courses/KJ/unreal-engine-converting-blueprint-to-c/Xd9/unreal-engine-actors-vs-components)
+
+[课程目录](../README.md) · [下一课 · 第 2 课](002-uobject-actor-pawn-character.md)

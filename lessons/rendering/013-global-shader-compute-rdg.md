@@ -196,3 +196,5 @@ FComputeShaderUtils::AddPass(
 **相关 Epic / Unreal Engine 官方视频：** [The Bright Future of Mobile Ray Tracing in Unreal Engine — Unreal Fest 2023](https://dev.epicgames.com/community/learning/tutorials/Jp4l/the-bright-future-of-mobile-ray-tracing-in-unreal-engine-unreal-fest-2023)。这是 Epic Developer Community 所收录的 Unreal Fest 演讲，介绍 Android Vulkan / Snapdragon 上的 Compute 优化。**它是最接近本课移动端 Compute 场景、能够核实的官方视频，不是专讲 UE5.8 FGlobalShader + RDG AddPass 的视频**；相关 C++ 接口以本节 UE5.8 文档为准。
 
 **下一课（新编衔接稿）：** GPU 已经算出一张纹理，为什么 Read Render Target Pixel 只读一个点也可能造成卡顿？
+
+[下一课 · 第 14 课](014-gpu-readback-sync-async.md)

@@ -209,3 +209,5 @@ r.VT.DumpPoolUsage
 **Epic / Unreal Engine 官方视频：** [Virtual Texturing | Live from HQ | Inside Unreal（Unreal Engine 官方 YouTube）](https://www.youtube.com/watch?v=fhoZ2qMAfa4)。Ben Ingram 和 Jeremy Moore 直接讲解 Virtual Texture 的导入、采样、UDIM、RVT 与性能取舍。**注意：视频发布于 2019-09-19，以 UE 4.23 为演示背景，不是 UE5.8 的最新菜单逐项教程**；涉及的设置和源码应以以上 UE5.8 文档为准。另有较新的 [Unreal Fest Gold Coast 2024 虚拟化与内存预算演讲](https://dev.epicgames.com/community/learning/talks-and-demos/R4mw/unreal-engine-virtualize-everything-polygons-shadows-and-textures-oh-my-unreal-fest-gold-coast-2024)。
 
 **下节可以继续：** 当 VT 页缓存满、纹理清晰度不稳定时，怎样使用 Unreal Insights 的 Memory/Timing Tracks、GPU Profiler 与实际 Android 驱动指标，把“内存不够”和“加载太慢”分开查？
+
+[下一课 · 第 17 课](../foundations/017-uobject-gc.md)
