@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–59 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–60 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -68,6 +68,7 @@
 | 57 | [新版把药水改名，老玩家的 7 瓶去了哪里？](foundations/057-save-migration.md) · [离线实验](../demos/advanced/057-save-migration.html) | 新编 · 2026-12-26 |
 | 58 | [连续捡了三瓶药，为什么最后只存下一瓶？](foundations/058-save-queue.md) · [离线实验](../demos/advanced/058-save-queue.html) | 新编 · 2026-12-26 |
 | 59 | [背包关了，谁来等存档写完？](foundations/059-game-instance.md) · [离线实验](../demos/advanced/059-game-instance.html) | 新编 · 2026-12-26 |
+| 60 | [三个插件都想接管 GameInstance，怎么办？](foundations/060-game-instance-subsystem.md) · [离线实验](../demos/advanced/060-game-instance-subsystem.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
