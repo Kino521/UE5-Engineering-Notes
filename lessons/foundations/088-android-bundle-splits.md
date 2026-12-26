@@ -80,4 +80,4 @@ Get-ChildItem .\Lab88Extract -Recurse -Filter *.apk | ForEach-Object {
 
 以 UE 5.8 为研读目标，在线资料可能显示更新版本。HTML 下载后离线打开。图与实验为教学模型，未在项目分支编译或采集真机数据。
 
-[返回目录](../README.md)
+[下一课 · 点下桌面图标，第一段游戏代码在哪里？](089-android-launch-activity.md) · [返回目录](../README.md)

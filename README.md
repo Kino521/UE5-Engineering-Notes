@@ -110,6 +110,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | C++ 基础 | 86 | [我没加过这个 AAR，它怎么进了安装包？](lessons/foundations/086-gradle-dependency.md) · [离线实验](demos/advanced/086-gradle-dependency.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 87 | [插件写进了 XML，为什么最终清单里没有？](lessons/foundations/087-android-upl-manifest.md) · [离线实验](demos/advanced/087-android-upl-manifest.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 88 | [base.apk 里没有游戏 so，手机怎么还能运行？](lessons/foundations/088-android-bundle-splits.md) · [离线实验](demos/advanced/088-android-bundle-splits.html) | 新编 · 2026-12-26 |
+| C++ 基础 | 89 | [点下桌面图标，第一段游戏代码在哪里？](lessons/foundations/089-android-launch-activity.md) · [离线实验](demos/advanced/089-android-launch-activity.html) | 新编 · 2026-12-26 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
