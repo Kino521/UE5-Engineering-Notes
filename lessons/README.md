@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–70 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–71 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -79,6 +79,7 @@
 | 68 | [按住一秒，为什么喝掉了六瓶药？](foundations/068-input-trigger-events.md) · [离线实验](../demos/advanced/068-input-trigger-events.html) | 新编 · 2026-12-26 |
 | 69 | [背包开关三次，为什么刷新回调来了三遍？](foundations/069-widget-lifetime.md) · [离线实验](../demos/advanced/069-widget-lifetime.html) | 新编 · 2026-12-26 |
 | 70 | [鼠标能点，为什么手柄确认键没反应？](foundations/070-ui-input-focus.md) · [离线实验](../demos/advanced/070-ui-input-focus.html) | 新编 · 2026-12-26 |
+| 71 | [三千件物品，要创建三千个背包控件吗？](foundations/071-list-view-items.md) · [离线实验](../demos/advanced/071-list-view-items.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
