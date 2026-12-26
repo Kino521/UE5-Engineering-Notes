@@ -116,6 +116,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | C++ 基础 | 92 | [Android 回调到了，为什么不能直接改背包？](lessons/foundations/092-jni-thread-handoff.md) · [离线实验](demos/advanced/092-jni-thread-handoff.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 93 | [弹窗一出现就停渲染，焦点能代表前后台吗？](lessons/foundations/093-android-surface-focus.md) · [离线实验](demos/advanced/093-android-surface-focus.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 94 | [回到游戏后，为什么背包动画有时不动，有时跑两倍？](lessons/foundations/094-application-lifecycle.md) · [离线实验](demos/advanced/094-application-lifecycle.html) | 新编 · 2026-12-26 |
+| C++ 基础 | 95 | [手机里找不到存档，游戏怎么还能读到？](lessons/foundations/095-android-save-path.md) · [离线实验](demos/advanced/095-android-save-path.html) | 新编 · 2026-12-26 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
