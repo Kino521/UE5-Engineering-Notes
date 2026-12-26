@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–51 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–52 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -60,6 +60,7 @@
 | 49 | [把背包工具拷到另一个项目，为什么插件能看到却用不了？](foundations/049-plugin-descriptor.md) · [离线实验](../demos/advanced/049-plugin-descriptor.html) | 新编 · 2026-12-26 |
 | 50 | [插件里的默认图标，为什么用 /Game 找不到？](foundations/050-plugin-content-paths.md) · [离线实验](../demos/advanced/050-plugin-content-paths.html) | 新编 · 2026-12-26 |
 | 51 | [插件里有一份文本，为什么打包后找不到了？](foundations/051-runtime-dependencies.md) · [离线实验](../demos/advanced/051-runtime-dependencies.html) | 新编 · 2026-12-26 |
+| 52 | [改了 DefaultGame.ini，为什么手机还在用旧值？](foundations/052-config-hierarchy.md) · [离线实验](../demos/advanced/052-config-hierarchy.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
