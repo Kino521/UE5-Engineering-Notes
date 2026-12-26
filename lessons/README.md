@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–104 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–105 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -113,6 +113,7 @@
 | 102 | [策划把上限填成 0，能不能在提交前指出具体资产？](foundations/102-asset-data-validation.md) · [离线实验](../demos/advanced/102-asset-data-validation.html) | 新编 · 2026-12-26 |
 | 103 | [验证全绿，怎么证明它真的扫到了四份资产？](foundations/103-editor-python-inventory.md) · [离线实验](../demos/advanced/103-editor-python-inventory.html) | 新编 · 2026-12-26 |
 | 104 | [两份物品都合法，为什么组合起来就出错？](foundations/104-audit-commandlet.md) · [离线实验](../demos/advanced/104-audit-commandlet.html) | 新编 · 2026-12-26 |
+| 105 | [只检查这次 P4 改动，为什么还是漏了重复 ID？](foundations/105-perforce-change-scope.md) · [离线实验](../demos/advanced/105-perforce-change-scope.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
