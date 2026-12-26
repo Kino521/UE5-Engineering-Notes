@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–33 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–34 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -42,6 +42,7 @@
 | 31 | [切到英文后，为什么背包还在说“获得了”？](foundations/031-ftext-localization.md) · [离线实验](../demos/advanced/031-ftext-localization.html) | 新编 · 2026-12-26 |
 | 32 | [策划把攻击力改到 50，为什么背包仍显示 42？](foundations/032-data-table-rows.md) · [离线实验](../demos/advanced/032-data-table-rows.html) | 新编 · 2026-12-26 |
 | 33 | [只显示四个格子，为什么表里的图标都来了？](foundations/033-table-icon-loading.md) · [离线实验](../demos/advanced/033-table-icon-loading.html) | 新编 · 2026-12-26 |
+| 34 | [三把传奇武器需要专属展示，要给全表加字段吗？](foundations/034-data-asset-boundary.md) · [离线实验](../demos/advanced/034-data-asset-boundary.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 

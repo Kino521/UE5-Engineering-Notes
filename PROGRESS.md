@@ -20,6 +20,7 @@
 | C++ 基础续课 | [031](lessons/foundations/031-ftext-localization.md) | FText 本地化身份、命名参数、文本历史与打包验证。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [032](lessons/foundations/032-data-table-rows.md) | UDataTable、行结构、导入、查表与缓存失效。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [033](lessons/foundations/033-table-icon-loading.md) | 数据表内资产引用、按需加载与冷启动对照。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [034](lessons/foundations/034-data-asset-boundary.md) | UDataAsset、配置粒度、资产边界与共享编辑。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
