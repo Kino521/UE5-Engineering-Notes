@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–41 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–42 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -50,6 +50,7 @@
 | 39 | [商店还没点开，值得提前加载下一把剑吗？](foundations/039-preload-handle.md) · [离线实验](../demos/advanced/039-preload-handle.html) | 新编 · 2026-12-26 |
 | 40 | [编辑器里能预览，为什么 Android 手机上只有占位图？](foundations/040-asset-delivery-audit.md) · [离线实验](../demos/advanced/040-asset-delivery-audit.html) | 新编 · 2026-12-26 |
 | 41 | [只搬了一个评分函数，为什么工程就编不过了？](foundations/041-module-boundary.md) · [离线实验](../demos/advanced/041-module-boundary.html) | 新编 · 2026-12-26 |
+| 42 | [依赖明明加了，为什么另一个模块仍然编不过？](foundations/042-build-cs-dependencies.md) · [离线实验](../demos/advanced/042-build-cs-dependencies.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
