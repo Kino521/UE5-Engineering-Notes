@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–110 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–111 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -119,6 +119,7 @@
 | 108 | [主相机看得到宝箱，小地图里为什么没有？](foundations/108-view-relevance.md) · [离线实验](../demos/advanced/108-view-relevance.html) | 新编 · 2026-12-26 |
 | 109 | [一个宝箱分两种材质，到底要画几次？](foundations/109-mesh-batch-elements.md) · [离线实验](../demos/advanced/109-mesh-batch-elements.html) | 新编 · 2026-12-26 |
 | 110 | [拿到顶点编号 4，GPU 怎么找到它的 UV？](foundations/110-vertex-factory.md) · [离线实验](../demos/advanced/110-vertex-factory.html) | 新编 · 2026-12-26 |
+| 111 | [同一块锁扣，为什么在不同 Pass 里画法不同？](foundations/111-mesh-pass-processor.md) · [离线实验](../demos/advanced/111-mesh-pass-processor.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
