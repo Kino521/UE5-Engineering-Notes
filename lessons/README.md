@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–80 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–81 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -89,6 +89,7 @@
 | 78 | [平均帧率很高，怎么还看得见卡顿？](foundations/078-frame-percentiles.md) · [离线实验](../demos/advanced/078-frame-percentiles.html) | 新编 · 2026-12-26 |
 | 79 | [同样是 45 帧，为什么换块屏幕就顺了？](foundations/079-mobile-frame-pacing.md) · [离线实验](../demos/advanced/079-mobile-frame-pacing.html) | 新编 · 2026-12-26 |
 | 80 | [关掉背包，内存为什么没回到原点？](foundations/080-llm-memory-tags.md) · [离线实验](../demos/advanced/080-llm-memory-tags.html) | 新编 · 2026-12-26 |
+| 81 | [净增长只有 3 MiB，为什么能查到 11 MiB 新分配？](foundations/081-memory-insights.md) · [离线实验](../demos/advanced/081-memory-insights.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
