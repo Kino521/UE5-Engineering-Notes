@@ -58,6 +58,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | C++ 基础 | 34 | [三把传奇武器需要专属展示，要给全表加字段吗？](lessons/foundations/034-data-asset-boundary.md) · [离线实验](demos/advanced/034-data-asset-boundary.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 35 | [内容浏览器里有两把武器，为什么主资产列表为空？](lessons/foundations/035-primary-asset-id.md) · [离线实验](demos/advanced/035-primary-asset-id.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 36 | [只找传说装备，得把每件配置都加载一次吗？](lessons/foundations/036-asset-registry-tags.md) · [离线实验](demos/advanced/036-asset-registry-tags.html) | 新编 · 2026-12-26 |
+| C++ 基础 | 37 | [列表只要图标，怎样让预览网格晚一点加载？](lessons/foundations/037-asset-bundles.md) · [离线实验](demos/advanced/037-asset-bundles.html) | 新编 · 2026-12-26 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
