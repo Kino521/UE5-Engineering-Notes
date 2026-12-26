@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–28 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–29 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -37,6 +37,7 @@
 | 26 | [评分只算了 2 ms，为什么背包要等 18 ms？](foundations/026-insights-task-timing.md) · [离线实验](../demos/advanced/026-insights-task-timing.html) | 新编 · 2026-12-26 |
 | 27 | [背包扩容后，保存的装备地址还能用吗？](foundations/027-tarray-storage.md) · [离线实验](../demos/advanced/027-tarray-storage.html) | 新编 · 2026-12-26 |
 | 28 | [给背包装一个 TMap，为什么还是找错装备？](foundations/028-tmap-instance-index.md) · [离线实验](../demos/advanced/028-tmap-instance-index.html) | 新编 · 2026-12-26 |
+| 29 | [批量选择三次，为什么只有两件装备？](foundations/029-tset-selection.md) · [离线实验](../demos/advanced/029-tset-selection.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
