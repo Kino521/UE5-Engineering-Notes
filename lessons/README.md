@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–49 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–50 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -58,6 +58,7 @@
 | 47 | [点了三次 Play，StartupModule 应该执行几次？](foundations/047-startup-module-count.md) · [离线实验](../demos/advanced/047-startup-module-count.html) | 新编 · 2026-12-26 |
 | 48 | [把启动阶段调晚，为什么反而收不到通知？](foundations/048-module-loading-phase.md) · [离线实验](../demos/advanced/048-module-loading-phase.html) | 新编 · 2026-12-26 |
 | 49 | [把背包工具拷到另一个项目，为什么插件能看到却用不了？](foundations/049-plugin-descriptor.md) · [离线实验](../demos/advanced/049-plugin-descriptor.html) | 新编 · 2026-12-26 |
+| 50 | [插件里的默认图标，为什么用 /Game 找不到？](foundations/050-plugin-content-paths.md) · [离线实验](../demos/advanced/050-plugin-content-paths.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
