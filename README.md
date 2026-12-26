@@ -83,6 +83,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | C++ 基础 | 59 | [背包关了，谁来等存档写完？](lessons/foundations/059-game-instance.md) · [离线实验](demos/advanced/059-game-instance.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 60 | [三个插件都想接管 GameInstance，怎么办？](lessons/foundations/060-game-instance-subsystem.md) · [离线实验](demos/advanced/060-game-instance-subsystem.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 61 | [点的是第二个窗口，怎么改了第一个背包？](lessons/foundations/061-pie-world-context.md) · [离线实验](demos/advanced/061-pie-world-context.html) | 新编 · 2026-12-26 |
+| C++ 基础 | 62 | [地牢卸载后，寻路提示怎么还指向旧宝箱？](lessons/foundations/062-world-subsystem.md) · [离线实验](demos/advanced/062-world-subsystem.html) | 新编 · 2026-12-26 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |

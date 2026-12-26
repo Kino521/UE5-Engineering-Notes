@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–61 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–62 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -70,6 +70,7 @@
 | 59 | [背包关了，谁来等存档写完？](foundations/059-game-instance.md) · [离线实验](../demos/advanced/059-game-instance.html) | 新编 · 2026-12-26 |
 | 60 | [三个插件都想接管 GameInstance，怎么办？](foundations/060-game-instance-subsystem.md) · [离线实验](../demos/advanced/060-game-instance-subsystem.html) | 新编 · 2026-12-26 |
 | 61 | [点的是第二个窗口，怎么改了第一个背包？](foundations/061-pie-world-context.md) · [离线实验](../demos/advanced/061-pie-world-context.html) | 新编 · 2026-12-26 |
+| 62 | [地牢卸载后，寻路提示怎么还指向旧宝箱？](foundations/062-world-subsystem.md) · [离线实验](../demos/advanced/062-world-subsystem.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
