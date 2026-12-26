@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–78 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–79 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -87,6 +87,7 @@
 | 76 | [明明只要一瓶药，为什么显示了整张图集？](foundations/076-atlas-region.md) · [离线实验](../demos/advanced/076-atlas-region.html) | 新编 · 2026-12-26 |
 | 77 | [背包首开卡了 42 毫秒，先查谁？](foundations/077-frame-budget.md) · [离线实验](../demos/advanced/077-frame-budget.html) | 新编 · 2026-12-26 |
 | 78 | [平均帧率很高，怎么还看得见卡顿？](foundations/078-frame-percentiles.md) · [离线实验](../demos/advanced/078-frame-percentiles.html) | 新编 · 2026-12-26 |
+| 79 | [同样是 45 帧，为什么换块屏幕就顺了？](foundations/079-mobile-frame-pacing.md) · [离线实验](../demos/advanced/079-mobile-frame-pacing.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
