@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–116 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–117 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -125,6 +125,7 @@
 | 114 | [多写了几张 GBuffer，为什么外存带宽没翻倍？](foundations/114-tile-memory.md) · [离线实验](../demos/advanced/114-tile-memory.html) | 新编 · 2026-12-26 |
 | 115 | [宝箱没多画几个，为什么开光晕就掉帧？](foundations/115-mobile-overdraw.md) · [离线实验](../demos/advanced/115-mobile-overdraw.html) | 新编 · 2026-12-26 |
 | 116 | [分辨率降到 80%，为什么帧时间只省了两毫秒？](foundations/116-resolution-budget.md) · [离线实验](../demos/advanced/116-resolution-budget.html) | 新编 · 2026-12-26 |
+| 117 | [只加三个开关，为什么着色器编译量突然变大？](foundations/117-shader-permutations.md) · [离线实验](../demos/advanced/117-shader-permutations.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
