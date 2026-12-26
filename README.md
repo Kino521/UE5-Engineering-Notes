@@ -140,6 +140,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | C++ 基础 | 116 | [分辨率降到 80%，为什么帧时间只省了两毫秒？](lessons/foundations/116-resolution-budget.md) · [离线实验](demos/advanced/116-resolution-budget.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 117 | [只加三个开关，为什么着色器编译量突然变大？](lessons/foundations/117-shader-permutations.md) · [离线实验](demos/advanced/117-shader-permutations.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 118 | [编辑器秒开材质，为什么 Android 包还会缺 Shader？](lessons/foundations/118-shader-map-cook.md) · [离线实验](demos/advanced/118-shader-map-cook.html) | 新编 · 2026-12-26 |
+| C++ 基础 | 119 | [顶点和像素着色器都一样，为什么还要第二条管线？](lessons/foundations/119-graphics-pso.md) · [离线实验](demos/advanced/119-graphics-pso.html) | 新编 · 2026-12-26 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
