@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–96 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–97 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -105,6 +105,7 @@
 | 94 | [回到游戏后，为什么背包动画有时不动，有时跑两倍？](foundations/094-application-lifecycle.md) · [离线实验](../demos/advanced/094-application-lifecycle.html) | 新编 · 2026-12-26 |
 | 95 | [手机里找不到存档，游戏怎么还能读到？](foundations/095-android-save-path.md) · [离线实验](../demos/advanced/095-android-save-path.html) | 新编 · 2026-12-26 |
 | 96 | [没有看到那条 UE_LOG，就能判定函数没执行吗？](foundations/096-android-logcat.md) · [离线实验](../demos/advanced/096-android-logcat.html) | 新编 · 2026-12-26 |
+| 97 | [崩溃栈只有 so 名和 pc，怎么回到自己的 C++？](foundations/097-android-native-symbols.md) · [离线实验](../demos/advanced/097-android-native-symbols.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 

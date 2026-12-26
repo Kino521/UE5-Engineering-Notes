@@ -83,6 +83,7 @@
 | C++ 基础续课 | [094](lessons/foundations/094-application-lifecycle.md) | 应用生命周期委托、幂等恢复与退出边界。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [095](lessons/foundations/095-android-save-path.md) | Android 应用目录、平台文件与存档槽位。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [096](lessons/foundations/096-android-logcat.md) | 日志类别、Logcat 过滤与跨进程时间线。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [097](lessons/foundations/097-android-native-symbols.md) | Android 原生崩溃、Build ID 与 ndk-stack。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
