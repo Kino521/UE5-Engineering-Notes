@@ -64,4 +64,4 @@ r.MeshDrawCommands.LogDynamicInstancingStats 1
 
 以 UE 5.8 为研读目标，在线资料可能显示更新版本。HTML 下载后离线打开。图与实验为教学模型，未在项目分支编译或采集真机数据。
 
-[返回目录](../README.md)
+[下一课 · 手机用的是 Vulkan，怎么还要问前向还是延迟？](113-mobile-shading-path.md) · [返回目录](../README.md)

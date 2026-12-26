@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–112 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–113 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -121,6 +121,7 @@
 | 110 | [拿到顶点编号 4，GPU 怎么找到它的 UV？](foundations/110-vertex-factory.md) · [离线实验](../demos/advanced/110-vertex-factory.html) | 新编 · 2026-12-26 |
 | 111 | [同一块锁扣，为什么在不同 Pass 里画法不同？](foundations/111-mesh-pass-processor.md) · [离线实验](../demos/advanced/111-mesh-pass-processor.html) | 新编 · 2026-12-26 |
 | 112 | [命令已经缓存，为什么每帧还在画二十只箱子？](foundations/112-mesh-draw-cache.md) · [离线实验](../demos/advanced/112-mesh-draw-cache.html) | 新编 · 2026-12-26 |
+| 113 | [手机用的是 Vulkan，怎么还要问前向还是延迟？](foundations/113-mobile-shading-path.md) · [离线实验](../demos/advanced/113-mobile-shading-path.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
