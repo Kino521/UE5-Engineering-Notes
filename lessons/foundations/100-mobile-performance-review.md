@@ -69,4 +69,4 @@ python3 bag_frame_report.py sample.csv --fps 60
 
 以 UE 5.8 为研读目标，在线资料可能显示更新版本。HTML 下载后离线打开。图与实验为教学模型，未在项目分支编译或采集真机数据。
 
-[返回目录](../README.md)
+[下一课 · 一瓶药能不能堆到 99，为什么要等打包后才发现？](101-automation-rule-test.md) · [返回目录](../README.md)
