@@ -133,6 +133,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | C++ 基础 | 109 | [一个宝箱分两种材质，到底要画几次？](lessons/foundations/109-mesh-batch-elements.md) · [离线实验](demos/advanced/109-mesh-batch-elements.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 110 | [拿到顶点编号 4，GPU 怎么找到它的 UV？](lessons/foundations/110-vertex-factory.md) · [离线实验](demos/advanced/110-vertex-factory.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 111 | [同一块锁扣，为什么在不同 Pass 里画法不同？](lessons/foundations/111-mesh-pass-processor.md) · [离线实验](demos/advanced/111-mesh-pass-processor.html) | 新编 · 2026-12-26 |
+| C++ 基础 | 112 | [命令已经缓存，为什么每帧还在画二十只箱子？](lessons/foundations/112-mesh-draw-cache.md) · [离线实验](demos/advanced/112-mesh-draw-cache.html) | 新编 · 2026-12-26 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
