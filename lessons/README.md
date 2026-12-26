@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–85 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–86 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -94,6 +94,7 @@
 | 83 | [打包显示成功，手机上为什么还是昨天的背包？](foundations/083-uat-build-cook-run.md) · [离线实验](../demos/advanced/083-uat-build-cook-run.html) | 新编 · 2026-12-26 |
 | 84 | [Android Studio 能编译，为什么 UE 说 SDK 不可用？](foundations/084-turnkey-toolchain.md) · [离线实验](../demos/advanced/084-turnkey-toolchain.html) | 新编 · 2026-12-26 |
 | 85 | [提高 targetSdk，老手机就一定装不上了吗？](foundations/085-android-api-levels.md) · [离线实验](../demos/advanced/085-android-api-levels.html) | 新编 · 2026-12-26 |
+| 86 | [我没加过这个 AAR，它怎么进了安装包？](foundations/086-gradle-dependency.md) · [离线实验](../demos/advanced/086-gradle-dependency.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
