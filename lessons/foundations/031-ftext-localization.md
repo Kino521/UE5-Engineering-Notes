@@ -96,4 +96,4 @@ const FText Frozen = FText::AsCultureInvariant(SavedCharacters);
 
 以 UE 5.8 为研读目标，在线资料可能显示更新版本。HTML 下载后离线打开。图与实验为教学模型，未在项目分支编译或采集真机数据。
 
-[返回目录](../README.md)
+[下一课 · 策划把攻击力改到 50，为什么背包仍显示 42？](032-data-table-rows.md) · [返回目录](../README.md)
