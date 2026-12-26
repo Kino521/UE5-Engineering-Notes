@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–87 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–88 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -96,6 +96,7 @@
 | 85 | [提高 targetSdk，老手机就一定装不上了吗？](foundations/085-android-api-levels.md) · [离线实验](../demos/advanced/085-android-api-levels.html) | 新编 · 2026-12-26 |
 | 86 | [我没加过这个 AAR，它怎么进了安装包？](foundations/086-gradle-dependency.md) · [离线实验](../demos/advanced/086-gradle-dependency.html) | 新编 · 2026-12-26 |
 | 87 | [插件写进了 XML，为什么最终清单里没有？](foundations/087-android-upl-manifest.md) · [离线实验](../demos/advanced/087-android-upl-manifest.html) | 新编 · 2026-12-26 |
+| 88 | [base.apk 里没有游戏 so，手机怎么还能运行？](foundations/088-android-bundle-splits.md) · [离线实验](../demos/advanced/088-android-bundle-splits.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
