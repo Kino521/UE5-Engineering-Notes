@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–83 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–84 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -92,6 +92,7 @@
 | 81 | [净增长只有 3 MiB，为什么能查到 11 MiB 新分配？](foundations/081-memory-insights.md) · [离线实验](../demos/advanced/081-memory-insights.html) | 新编 · 2026-12-26 |
 | 82 | [明明配了低档，为什么手机还在用高档参数？](foundations/082-android-device-profile.md) · [离线实验](../demos/advanced/082-android-device-profile.html) | 新编 · 2026-12-26 |
 | 83 | [打包显示成功，手机上为什么还是昨天的背包？](foundations/083-uat-build-cook-run.md) · [离线实验](../demos/advanced/083-uat-build-cook-run.html) | 新编 · 2026-12-26 |
+| 84 | [Android Studio 能编译，为什么 UE 说 SDK 不可用？](foundations/084-turnkey-toolchain.md) · [离线实验](../demos/advanced/084-turnkey-toolchain.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
