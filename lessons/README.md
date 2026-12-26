@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–46 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–47 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -55,6 +55,7 @@
 | 44 | [找不到 generated.h，是谁忘了提交文件？](foundations/044-uht-generated-headers.md) · [离线实验](../demos/advanced/044-uht-generated-headers.html) | 新编 · 2026-12-26 |
 | 45 | [没改过的 .cpp 为什么今天突然编不过？](foundations/045-unity-pch-iwyu.md) · [离线实验](../demos/advanced/045-unity-pch-iwyu.html) | 新编 · 2026-12-26 |
 | 46 | [声明和实现都有，链接器为什么还说找不到？](foundations/046-linker-module-api.md) · [离线实验](../demos/advanced/046-linker-module-api.html) | 新编 · 2026-12-26 |
+| 47 | [点了三次 Play，StartupModule 应该执行几次？](foundations/047-startup-module-count.md) · [离线实验](../demos/advanced/047-startup-module-count.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 

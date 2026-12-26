@@ -33,6 +33,7 @@
 | C++ 基础续课 | [044](lessons/foundations/044-uht-generated-headers.md) | UBT 与 UHT、反射生成、清单和首次失败定位。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [045](lessons/foundations/045-unity-pch-iwyu.md) | Unity Build、PCH、IWYU 与独立翻译单元。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [046](lessons/foundations/046-linker-module-api.md) | 链接输入、重载签名、模块 API 与符号检查。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [047](lessons/foundations/047-startup-module-count.md) | 模块实例、进程、PIE 与重复初始化取证。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
