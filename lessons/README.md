@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–89 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–90 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -98,6 +98,7 @@
 | 87 | [插件写进了 XML，为什么最终清单里没有？](foundations/087-android-upl-manifest.md) · [离线实验](../demos/advanced/087-android-upl-manifest.html) | 新编 · 2026-12-26 |
 | 88 | [base.apk 里没有游戏 so，手机怎么还能运行？](foundations/088-android-bundle-splits.md) · [离线实验](../demos/advanced/088-android-bundle-splits.html) | 新编 · 2026-12-26 |
 | 89 | [点下桌面图标，第一段游戏代码在哪里？](foundations/089-android-launch-activity.md) · [离线实验](../demos/advanced/089-android-launch-activity.html) | 新编 · 2026-12-26 |
+| 90 | [已经进了 JNI_OnLoad，为什么游戏还没开始？](foundations/090-android-native-entry.md) · [离线实验](../demos/advanced/090-android-native-entry.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
