@@ -59,6 +59,7 @@
 | C++ 基础续课 | [070](lessons/foundations/070-ui-input-focus.md) | UMG 用户焦点、输入模式与事件处理。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [071](lessons/foundations/071-list-view-items.md) | UListView、Item 与 Entry 的身份边界。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [072](lessons/foundations/072-list-entry-reuse.md) | 条目复用、状态复位与异步回填。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [073](lessons/foundations/073-list-item-notify.md) | 结构刷新、条目通知和可见行订阅。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |

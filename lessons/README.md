@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–72 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–73 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -81,6 +81,7 @@
 | 70 | [鼠标能点，为什么手柄确认键没反应？](foundations/070-ui-input-focus.md) · [离线实验](../demos/advanced/070-ui-input-focus.html) | 新编 · 2026-12-26 |
 | 71 | [三千件物品，要创建三千个背包控件吗？](foundations/071-list-view-items.md) · [离线实验](../demos/advanced/071-list-view-items.html) | 新编 · 2026-12-26 |
 | 72 | [滚动背包后，药水怎么戴上了头盔的红点？](foundations/072-list-entry-reuse.md) · [离线实验](../demos/advanced/072-list-entry-reuse.html) | 新编 · 2026-12-26 |
+| 73 | [数量从 7 变成 6，为什么 RequestRefresh 没改文字？](foundations/073-list-item-notify.md) · [离线实验](../demos/advanced/073-list-item-notify.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
