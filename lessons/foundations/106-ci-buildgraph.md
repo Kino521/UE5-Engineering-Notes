@@ -72,4 +72,4 @@ UnrealEditor-Cmd.exe "D:\Lab\BagGame.uproject" -unattended -nop4 ^
 
 以 UE 5.8 为研读目标，在线资料可能显示更新版本。HTML 下载后离线打开。图与实验为教学模型，未在项目分支编译或采集真机数据。
 
-[返回目录](../README.md)
+[下一课 · 宝箱已经移动，渲染线程为什么还要一份代理？](107-primitive-scene-proxy.md) · [返回目录](../README.md)

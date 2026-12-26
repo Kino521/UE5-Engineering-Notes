@@ -93,6 +93,7 @@
 | C++ 基础续课 | [104](lessons/foundations/104-audit-commandlet.md) | 自定义 Commandlet、跨资产唯一性与退出码。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [105](lessons/foundations/105-perforce-change-scope.md) | Perforce 变更范围、构建快照与全局规则。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [106](lessons/foundations/106-ci-buildgraph.md) | 自动化报告、执行依赖和可验证的构建结论。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [107](lessons/foundations/107-primitive-scene-proxy.md) | UPrimitiveComponent、场景代理与跨线程状态。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
