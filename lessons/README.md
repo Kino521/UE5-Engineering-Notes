@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–114 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–115 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -123,6 +123,7 @@
 | 112 | [命令已经缓存，为什么每帧还在画二十只箱子？](foundations/112-mesh-draw-cache.md) · [离线实验](../demos/advanced/112-mesh-draw-cache.html) | 新编 · 2026-12-26 |
 | 113 | [手机用的是 Vulkan，怎么还要问前向还是延迟？](foundations/113-mobile-shading-path.md) · [离线实验](../demos/advanced/113-mobile-shading-path.html) | 新编 · 2026-12-26 |
 | 114 | [多写了几张 GBuffer，为什么外存带宽没翻倍？](foundations/114-tile-memory.md) · [离线实验](../demos/advanced/114-tile-memory.html) | 新编 · 2026-12-26 |
+| 115 | [宝箱没多画几个，为什么开光晕就掉帧？](foundations/115-mobile-overdraw.md) · [离线实验](../demos/advanced/115-mobile-overdraw.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
