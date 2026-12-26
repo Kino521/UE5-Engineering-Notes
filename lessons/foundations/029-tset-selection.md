@@ -86,4 +86,4 @@ static void CheckSelectionLab()
 
 以 UE 5.8 为研读目标，在线资料可能显示更新版本。HTML 下载后离线打开。图与实验为教学模型，未在项目分支编译或采集真机数据。
 
-[返回目录](../README.md)
+[下一课 · IronSword 和 ironsword，在 UE 里算同一个名字吗？](030-fname-fstring.md) · [返回目录](../README.md)
