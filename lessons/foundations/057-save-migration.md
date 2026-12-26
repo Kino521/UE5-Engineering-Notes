@@ -72,4 +72,4 @@ bool PrepareCounts(const UBagSnapshot& In, TMap<FName, int32>& Out)
 
 以 UE 5.8 为研读目标，在线资料可能显示更新版本。HTML 下载后离线打开。图与实验为教学模型，未在项目分支编译或采集真机数据。
 
-[返回目录](../README.md)
+[下一课 · 连续捡了三瓶药，为什么最后只存下一瓶？](058-save-queue.md) · [返回目录](../README.md)

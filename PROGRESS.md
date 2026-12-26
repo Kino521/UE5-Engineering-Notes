@@ -44,6 +44,7 @@
 | C++ 基础续课 | [055](lessons/foundations/055-save-game-slot.md) | USaveGame、槽位隔离和往返验证。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [056](lessons/foundations/056-async-save-load.md) | 异步存取的线程边界与过期回调。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [057](lessons/foundations/057-save-migration.md) | 存档版本、稳定物品 ID 与无损迁移。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [058](lessons/foundations/058-save-queue.md) | 快照合并、单槽串行写入与失败恢复。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
