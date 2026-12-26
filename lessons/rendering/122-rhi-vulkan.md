@@ -2,7 +2,7 @@
 
 UE5 渲染架构进阶 · 2026-12-09（北京时间） · 适用 UE 5.8 · 建议学习 75–90 分钟
 
-[返回课程目录](../README.md)
+[上一课 · Shader Compilation 与 PSO](../foundations/121-shader-compilation-pso.md) · [返回课程目录](../README.md)
 
 上一课研究 Shader Compilation 与 PSO：着色器代码准备完成，不代表设备上的完整 GPU 管线已经准备好。今天继续追问：当 Renderer 终于要提交一次绘制时，为什么它不用知道 Android 的 VkDevice 或 Windows 的 ID3D12Device？
 
