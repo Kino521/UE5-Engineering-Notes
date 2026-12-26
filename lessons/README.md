@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–35 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–36 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -44,6 +44,7 @@
 | 33 | [只显示四个格子，为什么表里的图标都来了？](foundations/033-table-icon-loading.md) · [离线实验](../demos/advanced/033-table-icon-loading.html) | 新编 · 2026-12-26 |
 | 34 | [三把传奇武器需要专属展示，要给全表加字段吗？](foundations/034-data-asset-boundary.md) · [离线实验](../demos/advanced/034-data-asset-boundary.html) | 新编 · 2026-12-26 |
 | 35 | [内容浏览器里有两把武器，为什么主资产列表为空？](foundations/035-primary-asset-id.md) · [离线实验](../demos/advanced/035-primary-asset-id.html) | 新编 · 2026-12-26 |
+| 36 | [只找传说装备，得把每件配置都加载一次吗？](foundations/036-asset-registry-tags.md) · [离线实验](../demos/advanced/036-asset-registry-tags.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
