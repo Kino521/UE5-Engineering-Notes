@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–63 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–64 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -72,6 +72,7 @@
 | 61 | [点的是第二个窗口，怎么改了第一个背包？](foundations/061-pie-world-context.md) · [离线实验](../demos/advanced/061-pie-world-context.html) | 新编 · 2026-12-26 |
 | 62 | [地牢卸载后，寻路提示怎么还指向旧宝箱？](foundations/062-world-subsystem.md) · [离线实验](../demos/advanced/062-world-subsystem.html) | 新编 · 2026-12-26 |
 | 63 | [分屏时，为什么两个人的背包一起翻页？](foundations/063-local-player-subsystem.md) · [离线实验](../demos/advanced/063-local-player-subsystem.html) | 新编 · 2026-12-26 |
+| 64 | [宝箱离场又回来，旧回调为什么还能点亮它？](foundations/064-actor-end-play.md) · [离线实验](../demos/advanced/064-actor-end-play.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
