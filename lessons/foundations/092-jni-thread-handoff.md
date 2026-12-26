@@ -73,4 +73,4 @@ static void ForwardBagResult(jlong Id, jint Code)
 
 以 UE 5.8 为研读目标，在线资料可能显示更新版本。HTML 下载后离线打开。图与实验为教学模型，未在项目分支编译或采集真机数据。
 
-[返回目录](../README.md)
+[下一课 · 弹窗一出现就停渲染，焦点能代表前后台吗？](093-android-surface-focus.md) · [返回目录](../README.md)

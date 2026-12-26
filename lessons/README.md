@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–92 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–93 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -101,6 +101,7 @@
 | 90 | [已经进了 JNI_OnLoad，为什么游戏还没开始？](foundations/090-android-native-entry.md) · [离线实验](../demos/advanced/090-android-native-entry.html) | 新编 · 2026-12-26 |
 | 91 | [Java 方法明明存在，JNI 为什么找不到？](foundations/091-jni-method-signature.md) · [离线实验](../demos/advanced/091-jni-method-signature.html) | 新编 · 2026-12-26 |
 | 92 | [Android 回调到了，为什么不能直接改背包？](foundations/092-jni-thread-handoff.md) · [离线实验](../demos/advanced/092-jni-thread-handoff.html) | 新编 · 2026-12-26 |
+| 93 | [弹窗一出现就停渲染，焦点能代表前后台吗？](foundations/093-android-surface-focus.md) · [离线实验](../demos/advanced/093-android-surface-focus.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
