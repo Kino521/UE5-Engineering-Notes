@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–20 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–22 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -29,6 +29,8 @@
 | 18 | [快速滑动背包，为什么图标会显示错位？](foundations/018-async-icon.md) · [离线实验](../demos/advanced/018-async-icon.html) | 新编 · 2026-12-24 |
 | 19 | [背包关了，为什么 C++ 数据还活着？](foundations/019-smart-pointer-ownership.md) · [离线实验](../demos/advanced/019-smart-pointer-ownership.html) | 新编 · 2026-12-24 |
 | 20 | [背包开了三次，为什么一次更新响三次？](foundations/020-delegate-lambda-lifetime.md) · [离线实验](../demos/advanced/020-delegate-lambda-lifetime.html) | 新编 · 2026-12-24 |
+| 21 | [两个线程各加一次，为什么背包只多了一件？](foundations/021-thread-safety.md) · [离线实验](../demos/advanced/021-thread-safety.html) | 新编 · 2026-12-26 |
+| 22 | [背包统计搬到后台，游戏线程为什么还在等？](foundations/022-task-dependencies.md) · [离线实验](../demos/advanced/022-task-dependencies.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
