@@ -86,6 +86,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | C++ 基础 | 62 | [地牢卸载后，寻路提示怎么还指向旧宝箱？](lessons/foundations/062-world-subsystem.md) · [离线实验](demos/advanced/062-world-subsystem.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 63 | [分屏时，为什么两个人的背包一起翻页？](lessons/foundations/063-local-player-subsystem.md) · [离线实验](demos/advanced/063-local-player-subsystem.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 64 | [宝箱离场又回来，旧回调为什么还能点亮它？](lessons/foundations/064-actor-end-play.md) · [离线实验](demos/advanced/064-actor-end-play.html) | 新编 · 2026-12-26 |
+| C++ 基础 | 65 | [箭头总慢一帧，该让谁先 Tick？](lessons/foundations/065-tick-prerequisites.md) · [离线实验](demos/advanced/065-tick-prerequisites.html) | 新编 · 2026-12-26 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
