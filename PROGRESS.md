@@ -90,6 +90,7 @@
 | C++ 基础续课 | [101](lessons/foundations/101-automation-rule-test.md) | UE Automation Test、边界值和失败对照。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [102](lessons/foundations/102-asset-data-validation.md) | IsDataValid、验证上下文与失败样本。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [103](lessons/foundations/103-editor-python-inventory.md) | 编辑器 Python、资产注册表与集合差异。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [104](lessons/foundations/104-audit-commandlet.md) | 自定义 Commandlet、跨资产唯一性与退出码。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
