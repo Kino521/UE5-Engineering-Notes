@@ -96,6 +96,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | C++ 基础 | 72 | [滚动背包后，药水怎么戴上了头盔的红点？](lessons/foundations/072-list-entry-reuse.md) · [离线实验](demos/advanced/072-list-entry-reuse.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 73 | [数量从 7 变成 6，为什么 RequestRefresh 没改文字？](lessons/foundations/073-list-item-notify.md) · [离线实验](demos/advanced/073-list-item-notify.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 74 | [只改一个数字，为什么旁边的图标也动了？](lessons/foundations/074-slate-invalidation.md) · [离线实验](demos/advanced/074-slate-invalidation.html) | 新编 · 2026-12-26 |
+| C++ 基础 | 75 | [换一张高清图标，为什么整行突然变高？](lessons/foundations/075-image-brush-size.md) · [离线实验](demos/advanced/075-image-brush-size.html) | 新编 · 2026-12-26 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
