@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–24 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–25 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -33,6 +33,7 @@
 | 22 | [背包统计搬到后台，游戏线程为什么还在等？](foundations/022-task-dependencies.md) · [离线实验](../demos/advanced/022-task-dependencies.html) | 新编 · 2026-12-26 |
 | 23 | [线程池还有工作线程，为什么图标仍在排队？](foundations/023-thread-pool.md) · [离线实验](../demos/advanced/023-thread-pool.html) | 新编 · 2026-12-26 |
 | 24 | [从 Task Graph 到 UE::Tasks，谁来等任务完成？](foundations/024-taskgraph-and-tasks.md) · [离线实验](../demos/advanced/024-taskgraph-and-tasks.html) | 新编 · 2026-12-26 |
+| 25 | [把背包评分换成 ParallelFor，为什么反而慢了？](foundations/025-parallel-for.md) · [离线实验](../demos/advanced/025-parallel-for.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 

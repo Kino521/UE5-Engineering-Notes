@@ -111,4 +111,4 @@ static void RunTypedLab()
 
 以 UE 5.8 为研读目标，在线资料可能显示更新版本。HTML 下载后离线打开。图与实验为教学模型，未在项目分支编译或采集真机数据。
 
-[返回目录](../README.md)
+[下一课 · 把背包评分换成 ParallelFor，为什么反而慢了？](025-parallel-for.md) · [返回目录](../README.md)
