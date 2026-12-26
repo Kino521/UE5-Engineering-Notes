@@ -52,6 +52,7 @@
 | C++ 基础续课 | [063](lessons/foundations/063-local-player-subsystem.md) | ULocalPlayerSubsystem 与控制器切换。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [064](lessons/foundations/064-actor-end-play.md) | EndPlay、流送重入和异步代次。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [065](lessons/foundations/065-tick-prerequisites.md) | Tick 分组、前置依赖与数据新鲜度。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [066](lessons/foundations/066-gameplay-timers.md) | FTimerManager、采样间隔与过期候选。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
