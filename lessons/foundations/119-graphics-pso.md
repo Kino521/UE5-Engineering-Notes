@@ -65,4 +65,4 @@ UE_LOG(LogTemp, Display, TEXT("samples=%d depthRef=%d"),
 
 以 UE 5.8 为研读目标，在线资料可能显示更新版本。HTML 下载后离线打开。图与实验为教学模型，未在项目分支编译或采集真机数据。
 
-[返回目录](../README.md)
+[下一课 · 预缓存开了，第一次打开宝箱为什么还会卡？](120-pso-precache-validation.md) · [返回目录](../README.md)

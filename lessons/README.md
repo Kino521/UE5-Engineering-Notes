@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–119 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–120 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -128,6 +128,7 @@
 | 117 | [只加三个开关，为什么着色器编译量突然变大？](foundations/117-shader-permutations.md) · [离线实验](../demos/advanced/117-shader-permutations.html) | 新编 · 2026-12-26 |
 | 118 | [编辑器秒开材质，为什么 Android 包还会缺 Shader？](foundations/118-shader-map-cook.md) · [离线实验](../demos/advanced/118-shader-map-cook.html) | 新编 · 2026-12-26 |
 | 119 | [顶点和像素着色器都一样，为什么还要第二条管线？](foundations/119-graphics-pso.md) · [离线实验](../demos/advanced/119-graphics-pso.html) | 新编 · 2026-12-26 |
+| 120 | [预缓存开了，第一次打开宝箱为什么还会卡？](foundations/120-pso-precache-validation.md) · [离线实验](../demos/advanced/120-pso-precache-validation.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
