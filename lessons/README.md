@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–26 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–27 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -35,6 +35,7 @@
 | 24 | [从 Task Graph 到 UE::Tasks，谁来等任务完成？](foundations/024-taskgraph-and-tasks.md) · [离线实验](../demos/advanced/024-taskgraph-and-tasks.html) | 新编 · 2026-12-26 |
 | 25 | [把背包评分换成 ParallelFor，为什么反而慢了？](foundations/025-parallel-for.md) · [离线实验](../demos/advanced/025-parallel-for.html) | 新编 · 2026-12-26 |
 | 26 | [评分只算了 2 ms，为什么背包要等 18 ms？](foundations/026-insights-task-timing.md) · [离线实验](../demos/advanced/026-insights-task-timing.html) | 新编 · 2026-12-26 |
+| 27 | [背包扩容后，保存的装备地址还能用吗？](foundations/027-tarray-storage.md) · [离线实验](../demos/advanced/027-tarray-storage.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
