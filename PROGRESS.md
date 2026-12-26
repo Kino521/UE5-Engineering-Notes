@@ -30,6 +30,7 @@
 | C++ 基础续课 | [041](lessons/foundations/041-module-boundary.md) | 模块入口、接口与编译链接的分界。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [042](lessons/foundations/042-build-cs-dependencies.md) | Public 与 Private 依赖传播、独立头文件验证和前置声明。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [043](lessons/foundations/043-target-rules.md) | TargetRules、目标类型与构建配置、编辑器依赖隔离。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [044](lessons/foundations/044-uht-generated-headers.md) | UBT 与 UHT、反射生成、清单和首次失败定位。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |

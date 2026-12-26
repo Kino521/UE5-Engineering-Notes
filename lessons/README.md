@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–43 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–44 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -52,6 +52,7 @@
 | 41 | [只搬了一个评分函数，为什么工程就编不过了？](foundations/041-module-boundary.md) · [离线实验](../demos/advanced/041-module-boundary.html) | 新编 · 2026-12-26 |
 | 42 | [依赖明明加了，为什么另一个模块仍然编不过？](foundations/042-build-cs-dependencies.md) · [离线实验](../demos/advanced/042-build-cs-dependencies.html) | 新编 · 2026-12-26 |
 | 43 | [Development Editor 能编，为什么 Development Game 报错？](foundations/043-target-rules.md) · [离线实验](../demos/advanced/043-target-rules.html) | 新编 · 2026-12-26 |
+| 44 | [找不到 generated.h，是谁忘了提交文件？](foundations/044-uht-generated-headers.md) · [离线实验](../demos/advanced/044-uht-generated-headers.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
