@@ -39,6 +39,7 @@
 | C++ 基础续课 | [050](lessons/foundations/050-plugin-content-paths.md) | 插件内容根、包名、对象路径和文件路径转换。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [051](lessons/foundations/051-runtime-dependencies.md) | RuntimeDependencies、UFS 与 NonUFS、构建收据及 Stage 排查。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [052](lessons/foundations/052-config-hierarchy.md) | 配置层级、GConfig、平台覆盖与业务缓存。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [053](lessons/foundations/053-developer-settings.md) | UDeveloperSettings、配置节和类默认对象。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
