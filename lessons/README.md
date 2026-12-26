@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–68 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–69 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -77,6 +77,7 @@
 | 66 | [附近有多少宝箱，需要每帧都查吗？](foundations/066-gameplay-timers.md) · [离线实验](../demos/advanced/066-gameplay-timers.html) | 新编 · 2026-12-26 |
 | 67 | [按一次确认，怎么把背包外的宝箱也开了？](foundations/067-input-context.md) · [离线实验](../demos/advanced/067-input-context.html) | 新编 · 2026-12-26 |
 | 68 | [按住一秒，为什么喝掉了六瓶药？](foundations/068-input-trigger-events.md) · [离线实验](../demos/advanced/068-input-trigger-events.html) | 新编 · 2026-12-26 |
+| 69 | [背包开关三次，为什么刷新回调来了三遍？](foundations/069-widget-lifetime.md) · [离线实验](../demos/advanced/069-widget-lifetime.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
