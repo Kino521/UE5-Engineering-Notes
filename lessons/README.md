@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–75 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–76 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -84,6 +84,7 @@
 | 73 | [数量从 7 变成 6，为什么 RequestRefresh 没改文字？](foundations/073-list-item-notify.md) · [离线实验](../demos/advanced/073-list-item-notify.html) | 新编 · 2026-12-26 |
 | 74 | [只改一个数字，为什么旁边的图标也动了？](foundations/074-slate-invalidation.md) · [离线实验](../demos/advanced/074-slate-invalidation.html) | 新编 · 2026-12-26 |
 | 75 | [换一张高清图标，为什么整行突然变高？](foundations/075-image-brush-size.md) · [离线实验](../demos/advanced/075-image-brush-size.html) | 新编 · 2026-12-26 |
+| 76 | [明明只要一瓶药，为什么显示了整张图集？](foundations/076-atlas-region.md) · [离线实验](../demos/advanced/076-atlas-region.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
