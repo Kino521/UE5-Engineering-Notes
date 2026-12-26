@@ -64,6 +64,7 @@
 | C++ 基础续课 | [075](lessons/foundations/075-image-brush-size.md) | UImage、FSlateBrush 与 bMatchSize。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [076](lessons/foundations/076-atlas-region.md) | ISlateTextureAtlasInterface、子区域与 UV 映射。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [077](lessons/foundations/077-frame-budget.md) | 帧预算、stat unit 与线程等待。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [078](lessons/foundations/078-frame-percentiles.md) | 帧时间分布、最近秩分位数与连续慢帧。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
