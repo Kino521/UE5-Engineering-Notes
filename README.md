@@ -61,6 +61,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | C++ 基础 | 37 | [列表只要图标，怎样让预览网格晚一点加载？](lessons/foundations/037-asset-bundles.md) · [离线实验](demos/advanced/037-asset-bundles.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 38 | [关掉详情页，为什么商店预览也没了？](lessons/foundations/038-shared-bundle-state.md) · [离线实验](demos/advanced/038-shared-bundle-state.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 39 | [商店还没点开，值得提前加载下一把剑吗？](lessons/foundations/039-preload-handle.md) · [离线实验](demos/advanced/039-preload-handle.html) | 新编 · 2026-12-26 |
+| C++ 基础 | 40 | [编辑器里能预览，为什么 Android 手机上只有占位图？](lessons/foundations/040-asset-delivery-audit.md) · [离线实验](demos/advanced/040-asset-delivery-audit.html) | 新编 · 2026-12-26 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
