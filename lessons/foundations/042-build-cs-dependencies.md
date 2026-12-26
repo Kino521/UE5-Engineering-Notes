@@ -118,4 +118,4 @@ int32 EstimateScore(const FScoreConfigLab* Config);
 
 以 UE 5.8 为研读目标，在线资料可能显示更新版本。HTML 下载后离线打开。图与实验为教学模型，未在项目分支编译或采集真机数据。
 
-[返回目录](../README.md)
+[下一课 · Development Editor 能编，为什么 Development Game 报错？](043-target-rules.md) · [返回目录](../README.md)
