@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–53 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–54 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -62,6 +62,7 @@
 | 51 | [插件里有一份文本，为什么打包后找不到了？](foundations/051-runtime-dependencies.md) · [离线实验](../demos/advanced/051-runtime-dependencies.html) | 新编 · 2026-12-26 |
 | 52 | [改了 DefaultGame.ini，为什么手机还在用旧值？](foundations/052-config-hierarchy.md) · [离线实验](../demos/advanced/052-config-hierarchy.html) | 新编 · 2026-12-26 |
 | 53 | [策划改了预览数量，为什么游戏还在读 2？](foundations/053-developer-settings.md) · [离线实验](../demos/advanced/053-developer-settings.html) | 新编 · 2026-12-26 |
+| 54 | [点了取消，为什么重开游戏还是 30 帧？](foundations/054-game-user-settings.md) · [离线实验](../demos/advanced/054-game-user-settings.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 

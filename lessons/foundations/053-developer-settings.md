@@ -86,4 +86,4 @@ Config 属性参与配置加载，EditAnywhere 让属性可编辑，DefaultConfi
 
 以 UE 5.8 为研读目标，在线资料可能显示更新版本。HTML 下载后离线打开。图与实验为教学模型，未在项目分支编译或采集真机数据。
 
-[返回目录](../README.md)
+[下一课 · 点了取消，为什么重开游戏还是 30 帧？](054-game-user-settings.md) · [返回目录](../README.md)
