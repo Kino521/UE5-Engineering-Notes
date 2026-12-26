@@ -44,6 +44,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | C++ 基础 | 20 | [背包开了三次，为什么一次更新响三次？](lessons/foundations/020-delegate-lambda-lifetime.md) · [离线实验](demos/advanced/020-delegate-lambda-lifetime.html) | 新编 · 2026-12-24 |
 | C++ 基础 | 21 | [两个线程各加一次，为什么背包只多了一件？](lessons/foundations/021-thread-safety.md) · [离线实验](demos/advanced/021-thread-safety.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 22 | [背包统计搬到后台，游戏线程为什么还在等？](lessons/foundations/022-task-dependencies.md) · [离线实验](demos/advanced/022-task-dependencies.html) | 新编 · 2026-12-26 |
+| C++ 基础 | 23 | [线程池还有工作线程，为什么图标仍在排队？](lessons/foundations/023-thread-pool.md) · [离线实验](demos/advanced/023-thread-pool.html) | 新编 · 2026-12-26 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
