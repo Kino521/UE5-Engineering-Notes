@@ -21,7 +21,7 @@
 
 ## C++ 基础续课
 
-接续第 16 课，从纹理驻留走到对象生命周期。第 17–98 课为新编练习，独立于进阶连载。
+接续第 16 课，从纹理驻留走到对象生命周期。第 17–99 课为新编练习，独立于进阶连载。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -107,6 +107,7 @@
 | 96 | [没有看到那条 UE_LOG，就能判定函数没执行吗？](foundations/096-android-logcat.md) · [离线实验](../demos/advanced/096-android-logcat.html) | 新编 · 2026-12-26 |
 | 97 | [崩溃栈只有 so 名和 pc，怎么回到自己的 C++？](foundations/097-android-native-symbols.md) · [离线实验](../demos/advanced/097-android-native-symbols.html) | 新编 · 2026-12-26 |
 | 98 | [游戏没崩，系统为什么说应用无响应？](foundations/098-android-anr.md) · [离线实验](../demos/advanced/098-android-anr.html) | 新编 · 2026-12-26 |
+| 99 | [刚进游戏很流畅，十分钟后为什么开始掉帧？](foundations/099-android-thermal.md) · [离线实验](../demos/advanced/099-android-thermal.html) | 新编 · 2026-12-26 |
 
 ## 渲染
 
