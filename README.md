@@ -106,6 +106,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | C++ 基础 | 82 | [明明配了低档，为什么手机还在用高档参数？](lessons/foundations/082-android-device-profile.md) · [离线实验](demos/advanced/082-android-device-profile.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 83 | [打包显示成功，手机上为什么还是昨天的背包？](lessons/foundations/083-uat-build-cook-run.md) · [离线实验](demos/advanced/083-uat-build-cook-run.html) | 新编 · 2026-12-26 |
 | C++ 基础 | 84 | [Android Studio 能编译，为什么 UE 说 SDK 不可用？](lessons/foundations/084-turnkey-toolchain.md) · [离线实验](demos/advanced/084-turnkey-toolchain.html) | 新编 · 2026-12-26 |
+| C++ 基础 | 85 | [提高 targetSdk，老手机就一定装不上了吗？](lessons/foundations/085-android-api-levels.md) · [离线实验](demos/advanced/085-android-api-levels.html) | 新编 · 2026-12-26 |
 | 渲染 | 122 | [RHI 与 Vulkan：为什么同一个 UE 渲染器能运行在不同图形 API 上？](lessons/rendering/122-rhi-vulkan.md) | 已发布 · 2026-12-09 |
 | 渲染 | 123 | [GPU Resource Lifetime 与 Fence：为什么 UObject 已销毁，GPU Buffer 却不能立即释放？](lessons/rendering/123-gpu-resource-lifetime-fence.md) | 已发布 · 2026-12-12 |
 | 渲染 | 124 | [GPU Upload 与动态缓冲：为什么每帧更新顶点数据需要 Ring Buffer 和资源重命名？](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | 已发布 · 2026-12-14 |
