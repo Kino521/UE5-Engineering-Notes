@@ -14,6 +14,7 @@
 | C++ 基础续课 | [025](lessons/foundations/025-parallel-for.md) | ParallelFor、分批、写入隔离与串行基线。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [026](lessons/foundations/026-insights-task-timing.md) | Unreal Insights、CPU 事件、依赖与回调等待。离线模型已测，UE 待验收 | 未确认 |
 | C++ 基础续课 | [027](lessons/foundations/027-tarray-storage.md) | TArray 容量、搬迁、索引与稳定身份。离线模型已测，UE 待验收 | 未确认 |
+| C++ 基础续课 | [028](lessons/foundations/028-tmap-instance-index.md) | TMap 的键、哈希冲突、Find 与二级索引维护。离线模型已测，UE 待验收 | 未确认 |
 | 基础架构 | [001–010](lessons/README.md#基础架构) | Actor/Component、继承、输入、GameMode、引用与资源、静态网格至屏幕像素、Vertex/Pixel Shader、Draw Call 与 PSO、Game/Render/RHI/GPU 分工、调试体系设计、日志分发、断言求值与 Insights 对照实验（第 7–10 课历史重整理） | 未确认 |
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
