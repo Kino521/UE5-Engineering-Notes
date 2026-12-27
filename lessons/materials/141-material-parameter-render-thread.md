@@ -154,7 +154,7 @@ Android Development 包固定设备、后端、分辨率、帧率目标及热状
 4. 同一次 Tick 写三种颜色，为何不保证出现三帧？
 5. 为什么在每个 setter 后强制 FlushRenderingCommands 是错误的常规优化？
 
-下一课 M08：普通参数变化为何通常不重新编译，而 Static Switch 可能产生不同的 Shader 变体？
+[下一课 M08](142-static-switch.md)：普通参数变化为何通常不重新编译，而 Static Switch 可能产生不同的 Shader 变体？
 
 <details>
 <summary>官方文档、API、视频及验证边界（2026-12-27）</summary>

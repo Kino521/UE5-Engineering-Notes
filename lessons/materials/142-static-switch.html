@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M08 静态组合实验</title>
+<style>body{color:#ecf5ff;background:#102039;max-width:720px;margin:5vh auto;padding:16px;font:17px/1.7 system-ui}section{padding:20px;background:#203550;border-radius:16px}button,input{accent-color:#65e1ce;font:inherit}button{background:#6ce2cd;border:0;border-radius:8px;padding:6px 13px;margin:6px}output{display:block;color:#77efda}#sample{height:90px;border-radius:8px;margin:16px 0}label{display:block}li{font-family:monospace}</style>
+<h1>四种组合，几次请求？</h1><p>先提交默认值，再拖动 Tint 提交一次。勾选 Dim 再提交，最后取消 Dim 提交。预测哪一步会遇到新组合。</p>
+<section><label>Tint 灰度 <input id="t" type="range" min="0" max="100" value="100"></label><label><input id="d" type="checkbox"> Dim · 亮度乘 0.25</label><label><input id="r" type="checkbox"> RedOnly · 只保留红通道（扩展题）</label>
+<div id="sample"></div><output id="preview"></output><button id="add">提交当前配置</button><button id="clear">清空记录</button><output id="stats" aria-live="polite"></output></section>
+<ol id="log"></ol><p>模拟固定目标下的静态取值去重。预览用 CSS 近似显示，不模拟曝光、DDC、编译任务或 GPU。清空只影响本页记录。</p>
+<script>
+const el=id=>document.getElementById(id), seen=new Set();
+let count=0;
+function state(){
+ const t=Number(el('t').value)/100,d=el('d').checked,r=el('r').checked;
+ const x=t*(d?0.25:1);
+ return {key:Number(d)+''+Number(r),t,rgb:[x,r?0:x,r?0:x]};
+}
+function preview(){
+ const {key,rgb}=state();
+ el('sample').style.background='rgb('+rgb.map(x=>Math.round(255*x)).join(',')+')';
+ el('preview').textContent='Dim / RedOnly = '+key+' · RGB = '+rgb.map(x=>x.toFixed(3)).join(' / ');
+}
+function stats(){el('stats').textContent='请求 '+count+' 次 · 不同组合 '+seen.size+' / 4'}
+el('add').onclick=()=>{
+ const {key,t}=state(),row=document.createElement('li');
+ row.textContent=key+'  Tint='+t+'  '+(seen.has(key)?'已见':'首次出现');
+ seen.add(key);count++;el('log').append(row);stats();
+};
+el('clear').onclick=()=>{seen.clear();count=0;el('log').textContent='';stats()};
+for(const id of ['t','d','r'])el(id).oninput=preview;
+preview();stats();
+</script></html>
