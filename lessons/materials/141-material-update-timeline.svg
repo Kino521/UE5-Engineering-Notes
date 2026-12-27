@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-labelledby="title desc">
+<title id="title">一次材质参数修改的完成边界</title><desc id="desc">游戏线程、渲染侧、RHI GPU 和显示系统依次观察更新，时间为示意。</desc>
+<rect width="1000" height="470" rx="20" fill="#f8fafc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#172334">
+<text x="32" y="42" font-size="25" font-weight="bold">写入金色 ≠ 屏幕已显示金色</text>
+<text x="32" y="70" font-size="15" fill="#475569">四条观察边界 · 相对顺序示意，不是 UE 实测帧时间</text>
+<g stroke="#cbd5e1" stroke-dasharray="4 5"><path d="M260 95 V390"/><path d="M410 95 V390"/><path d="M560 95 V390"/><path d="M780 95 V390"/><path d="M930 95 V390"/></g>
+<text x="32" y="125" font-size="18" font-weight="bold">游戏线程</text><rect x="260" y="104" width="0" height="42" rx="6" fill="#6486a9"/><rect x="260" y="104" width="330" height="42" rx="6" fill="#f5cb70" stroke="#ad7916"/><text x="268" y="129" font-size="15">Tint 写入；getter 读到金色</text><text x="32" y="202" font-size="18" font-weight="bold">渲染侧</text><rect x="260" y="181" width="150" height="42" rx="6" fill="#6486a9"/><rect x="410" y="181" width="330" height="42" rx="6" fill="#f5cb70" stroke="#ad7916"/><text x="418" y="206" font-size="15">代理参数与 uniform 缓存</text><text x="32" y="279" font-size="18" font-weight="bold">RHI / GPU</text><rect x="260" y="258" width="300" height="42" rx="6" fill="#6486a9"/><rect x="560" y="258" width="330" height="42" rx="6" fill="#f5cb70" stroke="#ad7916"/><text x="568" y="283" font-size="15">提交绘制；GPU 执行</text><text x="32" y="356" font-size="18" font-weight="bold">显示系统</text><rect x="260" y="335" width="520" height="42" rx="6" fill="#6486a9"/><rect x="780" y="335" width="150" height="42" rx="6" fill="#f5cb70" stroke="#ad7916"/><text x="788" y="360" font-size="15">进入呈现流程</text>
+<g stroke="#64748b" stroke-width="2" fill="none"><path d="M260 400 H948 l-10 -5 m10 5 l-10 5"/></g>
+<g font-size="14" fill="#475569"><text x="260" y="424">写入</text><text x="410" y="424">消费</text><text x="560" y="424">提交</text><text x="780" y="424">呈现</text><text x="32" y="449">蓝：旧状态可能仍被使用　金：新状态到达相应边界（非固定延迟）</text></g>
+</g></svg>

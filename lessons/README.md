@@ -183,7 +183,7 @@
 
 [材质加课 EX01 · 我只改了左边的颜色，为什么右边也变了？](materials/EX01-two-cubes-one-material.md)（已发布，独立实验）。
 
-[材质专项 M01–M12 · 从两个立方体到一座材质展厅](materials/MATERIAL_SERIES.md)。计划在 Pak 第 134 课后连续讲授，预计主线 135–146。M01–M06 已发布，M07–M12 待发布。
+[材质专项 M01–M12 · 从两个立方体到一座材质展厅](materials/MATERIAL_SERIES.md)。计划在 Pak 第 134 课后连续讲授，预计主线 135–146。M01–M07 已发布，M08–M12 待发布。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -193,6 +193,7 @@
 | 138 / M04 | [一根材质连线，怎样变成 Shader 里的计算？](materials/138-material-graph-to-shader.md) | 已发布 · 2026-12-24 |
 | 139 / M05 | [每种表面复制一份材质，改一次磨损效果要改几处？](materials/139-material-instance-inheritance.md) | 已发布 · 2026-12-25 |
 | 140 / M06 | [展灯持续变色，是否需要每帧创建新实例？](materials/140-mid-lifetime-and-animation.md) | 已发布 · 2026-12-26 |
+| 141 / M07 | [游戏线程已经写入金色，屏幕什么时候才能看见？](materials/141-material-parameter-render-thread.md) | 已发布 · 2026-12-27 |
 
 ## 关卡专题
 
