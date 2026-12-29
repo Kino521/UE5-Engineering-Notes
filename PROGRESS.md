@@ -2,7 +2,7 @@
 
 [主线课程目录](lessons/README.md) · 第 23–121 课共 99 篇新编讲义已逐课归档，含 SVG 图示和离线交互实验。[第 121 课](lessons/foundations/121-shader-compilation-pso.md) 接续至 [第 122 课](lessons/rendering/122-rhi-vulkan.md)。模型验证与 UE 项目验收分开记录。
 
-2026-12-29 · [Pak 构建、分包与补丁 EX02–EX11](lessons/packaging/README.md) 已发布。10 篇图文讲义、10 张示意图、[实验台](lessons/packaging/build-lab/README.md)和[项目验收表](lessons/packaging/build-lab/RECORD.md)。本地 5.7.4 分支静态阅读，Win64 UnrealPak 文本建包、补丁与解包对照实测，22 项离线测试通过。项目构建和 Android 设备验收待做。独立加课不占每日主线课号。
+2026-12-29 · [雪山集市 · Pak 构建、分包与补丁 EX02–EX11](lessons/packaging/README.md) 已发布。新增[互动练习](https://github.com/Kino521/UE5-Engineering-Notes/raw/refs/heads/main/lessons/packaging/poster-lab.html)，用大厅缩略图、进场领奖和活动返场讲解。Win64 UnrealPak 实测四个 SVG 素材包的构建、清单和解包，22 项离线测试通过。UE 工程构建、插件联网、IoStore 实包和 Android 设备[验收](lessons/packaging/build-lab/RECORD.md)待做。加课不占每日主线课号。
 
 2026-12-22 · [Pak 第 125–134 课及分包 EX01](lessons/packaging/PAK_SERIES.md) 已按设计推演、源码定位、反例实验重整。新增 11 张图，Python 教学模型 6 项、清单工具 4 项测试通过。UE/Android 实验待验证，掌握状态未确认。
 
@@ -118,16 +118,16 @@
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
 | 渲染 | [124](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | Upload、动态分配、数据版本与安全复用 | 未确认 |
 | Pak 加课 | [Pak 分包实战 01 · 大厅和活动共用一张贴图，放哪个包？](lessons/packaging/EX01-shared-asset-chunk-rules.md) | PrimaryAssetLabel、共享依赖、Cook 分组与离线首启 | 未确认 |
-| Pak 构建加课 | [EX02](lessons/packaging/EX02-uat-to-unrealpak.md) | 从 UAT 找到源文件、目标路径和 UnrealPak 响应文件 | 未确认 |
-| Pak 构建加课 | [EX03](lessons/packaging/EX03-cook-roots-and-dependencies.md) | 沿请求来源与依赖，区分漏 Cook 和漏交付 | 未确认 |
-| Pak 构建加课 | [EX04](lessons/packaging/EX04-asset-manager-chunk-ids.md) | 从 PackageName 追到管理者、已有归属和候选 Chunk | 未确认 |
-| Pak 构建加课 | [EX05](lessons/packaging/EX05-primary-asset-label-rules.md) | 拆开目录选择、依赖递归、Priority 与 CookRule 冲突 | 未确认 |
-| Pak 构建加课 | [EX06](lessons/packaging/EX06-chunk-manifests.md) | 从 ChunkManifest 到响应文件，检查去重、拆卷和规则覆盖 | 未确认 |
-| Pak 构建加课 | [EX07](lessons/packaging/EX07-delivery-layout.md) | 根据离线首屏和玩家路径选择公共包、地图包与活动包 | 未确认 |
-| Pak 构建加课 | [EX08](lessons/packaging/EX08-generate-patch.md) | 保存 Release，生成差异包，解释删除记录和同基线更新 | 未确认 |
-| Pak 构建加课 | [EX09](lessons/packaging/EX09-chunkdownloader.md) | 制作下载清单，区分缓存、挂载、加载与业务确认 | 未确认 |
-| Pak 构建加课 | [EX10](lessons/packaging/EX10-iostore-patch.md) | 对照传统 Pak 与 IoStore 的构建输入、数据寻址和差异 | 未确认 |
-| Pak 构建加课 | [EX11](lessons/packaging/EX11-android-release-lab.md) | 串起离线首启、跨版本更新、故障恢复和发布验收 | 未确认 |
+| Pak 构建加课 | [EX02](lessons/packaging/EX02-uat-to-unrealpak.md) | 把大厅缩略图和活动大图分开，再跟 UAT 看海报怎么写进 Pak | 未确认 |
+| Pak 构建加课 | [EX03](lessons/packaging/EX03-cook-roots-and-dependencies.md) | 查出哪条引用让海报进入 Cook，补上服务器才知道的图 | 未确认 |
+| Pak 构建加课 | [EX04](lessons/packaging/EX04-asset-manager-chunk-ids.md) | 用两条独立玩法追踪同一枚印章的 Chunk ID | 未确认 |
+| Pak 构建加课 | [EX05](lessons/packaging/EX05-primary-asset-label-rules.md) | 分清标签按目录、手动选择和沿引用找资源的区别 | 未确认 |
+| Pak 构建加课 | [EX06](lessons/packaging/EX06-chunk-manifests.md) | 查清单与分卷，区分下了两遍和还缺一卷 | 未确认 |
+| Pak 构建加课 | [EX07](lessons/packaging/EX07-delivery-layout.md) | 算四类玩家的下载量，检查公共包由谁先下载 | 未确认 |
+| Pak 构建加课 | [EX08](lessons/packaging/EX08-generate-patch.md) | 用 UnrealPak 做出开幕、返场两份补丁，核对海报和删除记录 | 未确认 |
+| Pak 构建加课 | [EX09](lessons/packaging/EX09-chunkdownloader.md) | 在下载中断、编号填错、未挂载时保住大厅 | 未确认 |
+| Pak 构建加课 | [EX10](lessons/packaging/EX10-iostore-patch.md) | 打开 IoStore 清单，核对哪些数据块变了 | 未确认 |
+| Pak 构建加课 | [EX11](lessons/packaging/EX11-android-release-lab.md) | 对照新装、老玩家更新和试用中断，检查海报与奖励 | 未确认 |
 | Pak 专项 | [125](lessons/packaging/125-platform-file.md) | PlatformFile、文件系统链与 Pak 边界 | 未确认 |
 | Pak 专项 | [126](lessons/packaging/126-pak-format-index.md) | FPakInfo、FPakEntry、路径索引、压缩块、目录裁剪 | 未确认 |
 | Pak 专项 | [127](lessons/packaging/127-pak-platform-file-mount.md) | FPakPlatformFile、MountPak 委托、挂载生命周期、查找与实读验证 | 未确认 |

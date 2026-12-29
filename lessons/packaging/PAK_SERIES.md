@@ -1,10 +1,8 @@
-# Pak 源码研读 · 把 Version=1 改成 Version=2
+# Pak 源码研读 · 从读文件到给手游发活动补丁
 
-[课程总目录](../README.md) · [学习进度](../../PROGRESS.md) · [从第 125 课开始](125-platform-file.md) · [直接做构建实验](EX02-uat-to-unrealpak.md)
+[课程总目录](../README.md) · [学习进度](../../PROGRESS.md) · [第 125 课](125-platform-file.md) · [直接试玩雪山集市](https://github.com/Kino521/UE5-Engineering-Notes/raw/refs/heads/main/lessons/packaging/poster-lab.html)
 
-玩家下载了更新，登录页却还显示 1。假设你负责从零设计这套系统，第一件事是找出哪一步还保留着旧值。我们从一个 19 字节的玩具容器开始，最后追到手机上的异步回调。
-
-**读法**　每课约 60–90 分钟。先遮住推演结果，画出自己的方案。带着一个反例去看引擎代码，最后做一次只改一个条件的实验。详细工具步骤可留作第二遍阅读。
+想看游戏如何找到同名文件，从第 125 课开始。想自己给游戏做一次限时活动，从 [EX02](EX02-uat-to-unrealpak.md) 开始。两条路线在 [EX08](EX08-generate-patch.md) 碰到同一个问题，补丁里没放海报，游戏从哪里读图？
 
 ## 一 · 从字节到挂载
 
@@ -42,28 +40,30 @@
 | --- | --- |
 | [EX01 · 决定共享资源随谁交付](EX01-shared-asset-chunk-rules.md) | 一张边框的三种交付成本 |
 
-## 构建和交付 · EX02–EX11
+## 五 · 给雪山集市打包、分包和更新
 
-现在反过来做一次发布。先跟着写入者准备文件，再让一张海报进入正确的分组，最后把 1.0 和 1.1 两批玩家送到同一份 1.2。**从 [EX02](EX02-uat-to-unrealpak.md) 开始**。每课约 75–90 分钟，构建等待另计。
+![开幕从蓝色改成金色，返场改回蓝色并保留礼盒](fair-poster.svg)
 
-| 课次与实验 | 学完应能做到 |
+[下载「雪山集市」互动练习](https://github.com/Kino521/UE5-Engineering-Notes/raw/refs/heads/main/lessons/packaging/poster-lab.html) · [从 EX02 开始](EX02-uat-to-unrealpak.md) · [用 UnrealPak 打一次真包](build-lab/README.md)
+
+| 你在游戏里碰到的问题 | 打开讲义能做什么 |
 | --- | --- |
-| [EX02 · 按下打包，谁把这 9 个字节写进了 Pak？](EX02-uat-to-unrealpak.md) | 从 UAT 找到源文件、目标路径和 UnrealPak 响应文件 |
-| [EX03 · 编辑器里能看到海报，为什么 Cook 没带走它？](EX03-cook-roots-and-dependencies.md) | 沿请求来源与依赖，区分漏 Cook 和漏交付 |
-| [EX04 · 同一张贴图，谁给它写上了两个 Chunk ID？](EX04-asset-manager-chunk-ids.md) | 从 PackageName 追到管理者、已有归属和候选 Chunk |
-| [EX05 · 把 Priority 调到 100，为什么还会重复？](EX05-primary-asset-label-rules.md) | 拆开目录选择、依赖递归、Priority 与 CookRule 冲突 |
-| [EX06 · 明明只分了一组，为什么磁盘上有两个 Pak？](EX06-chunk-manifests.md) | 从 ChunkManifest 到响应文件，检查去重、拆卷和规则覆盖 |
-| [EX07 · 首包要再小 8 MiB，代价由谁来付？](EX07-delivery-layout.md) | 根据离线首屏和玩家路径选择公共包、地图包与活动包 |
-| [EX08 · 只改了一个字节，补丁怎么有 484 字节？](EX08-generate-patch.md) | 保存 Release，生成差异包，解释删除记录和同基线更新 |
-| [EX09 · 下载进度已经 100%，为什么活动按钮还不能点？](EX09-chunkdownloader.md) | 制作下载清单，区分缓存、挂载、加载与业务确认 |
-| [EX10 · Pak 清单里没有海报，补丁究竟改了什么？](EX10-iostore-patch.md) | 对照传统 Pak 与 IoStore 的构建输入、数据寻址和差异 |
-| [EX11 · 把补丁发到手机上，怎样证明能升级也能回退？](EX11-android-release-lab.md) | 串起离线首启、跨版本更新、故障恢复和发布验收 |
+| [EX02 · 大厅里一个小按钮，怎么让玩家多下了 20 MB？](EX02-uat-to-unrealpak.md) | 把大厅缩略图和活动大图分开，再跟 UAT 看海报怎么写进 Pak |
+| [EX03 · 编辑器里有海报，装到手机怎么就没了？](EX03-cook-roots-and-dependencies.md) | 查出哪条引用让海报进入 Cook，补上服务器才知道的图 |
+| [EX04 · 集市和雪道都用同一枚印章，谁来带？](EX04-asset-manager-chunk-ids.md) | 用两条独立玩法追踪同一枚印章的 Chunk ID |
+| [EX05 · 优先级调到 100，怎么还打了两份？](EX05-primary-asset-label-rules.md) | 分清标签按目录、手动选择和沿引用找资源的区别 |
+| [EX06 · 只开一个活动，为什么要下两个 Pak？](EX06-chunk-manifests.md) | 查清单与分卷，区分下了两遍和还缺一卷 |
+| [EX07 · 八兆的开场动画，值得单独打包吗？](EX07-delivery-layout.md) | 算四类玩家的下载量，检查公共包由谁先下载 |
+| [EX08 · 返场换回夜景，补丁里怎么没有海报？](EX08-generate-patch.md) | 用 UnrealPak 做出开幕、返场两份补丁，核对海报和删除记录 |
+| [EX09 · 进度条满了，为什么还领不到雪币？](EX09-chunkdownloader.md) | 在下载中断、编号填错、未挂载时保住大厅 |
+| [EX10 · 游戏里有海报，翻遍 Pak 怎么找不到？](EX10-iostore-patch.md) | 打开 IoStore 清单，核对哪些数据块变了 |
+| [EX11 · 返场那天，老玩家看到的怎么还是金色？](EX11-android-release-lab.md) | 对照新装、老玩家更新和试用中断，检查海报与奖励 |
 
-[运行实验](build-lab/README.md) · [真实 UnrealPak 脚本](build-lab/real_pak.py) · [离线模型](build-lab/lab.py) · [项目验收表](build-lab/RECORD.md)
+[离线模型](build-lab/lab.py) · [真实 UnrealPak 脚本](build-lab/real_pak.py) · [项目验收表](build-lab/RECORD.md)
 
-独立 Win64 文本实验已建包、列清单并解包核对。八组离线模型与 22 项测试通过。项目 Cook、IoStore 实包、插件联网和 Android 真机仍需独立验收。源码实现以本地 5.7.4 分支静态阅读为据，API 与流程资料逐课标注版本。
+Win64 上已用普通 SVG 文件生成四个传统 Pak 并检查解包结果。八组离线模型和 22 项单元测试通过。本地 UE 5.7.4 分支用于源码对照。项目 Cook、IoStore 实包、插件联网和 Android 真机需单独验证。
 
-## 先跑一次，再进引擎
+## 第 125–134 课的配套练习
 
 在本目录用 Python 3 运行 [pak_walk.py](pak_walk.py)。只用标准库，六个测试分别验证游标、索引、半包、根目录、覆盖与旧数据、跨块边界。练习使用区分大小写的简单前缀和内存副本，省略真实 Pak 的格式版本、加密、删除记录、并发与 IoStore。
 
@@ -72,13 +72,13 @@ python pak_walk.py
 python pak_walk.py Lab.test_128_path
 ~~~
 
-把 test_128_path 里的挂载根从 Content/UI/ 改成 Content/，先别改断言。测试会报 Version=2 与 Version=1 不相等。能解释这次失败，就能把“修好了路径”与“调高了顺序”区分开。
+把 test_128_path 里的挂载根从 Content/UI/ 改成 Content/，先别改断言。这时游戏会命中另一份同名文件，原来的断言会失败。能解释这次失败，就能把“修好了路径”与“调高了顺序”区分开。
 
 ## 真实项目如何选断点
 
 | 现场现象 | 第一个观察点 | 看到什么就换方向 |
 | --- | --- | --- |
-| 包已下载，配置仍旧 | 127 的独有文件 + 128 的相对查询键 | 重读正文已经更新，去 134 查 UI 持有者 |
+| 包已下载，海报仍旧 | 127 的独有文件 + 128 的相对查询键 | 重读正文已经更新，去 134 查 UI 持有者 |
 | 活动包太大 | EX01 的管理者集合和产物清单 | 分组合理却卡顿，去 129 看解码和 132 看加载轨迹 |
 | 清单齐，地图加载失败 | 132 的包元数据及容器组合 | 仅更新后首次启动失败，去 133 看候选与确认记录 |
 
@@ -96,4 +96,4 @@ python pak_walk.py Lab.test_128_path
 | B 对照 | | | | | |
 | A 恢复 | 恢复原值 | | | | |
 
-结课时拿到“新版没有生效”的报告，能否给出第一条应采集的证据，再说出什么结果会让你换一个排查方向？例如同一路径重读已返回新版正文，就应检查业务缓存或对象更新，继续调高 PakOrder 很难解释屏幕上的旧值。
+结课时拿到“新版没有生效”的报告，能否给出第一条应采集的证据，再说出什么结果会让你换一个排查方向？例如重新读取已经拿到了夜景图，界面却还在显示日出，就该看看控件还拿着哪张贴图。

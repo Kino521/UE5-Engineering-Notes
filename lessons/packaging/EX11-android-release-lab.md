@@ -1,82 +1,89 @@
-# Pak 分包实战 11 · 把补丁发到手机上，怎样证明能升级也能回退？
+# EX11　返场那天，老玩家看到的怎么还是金色？
 
-[← EX10](EX10-iostore-patch.md) · [Pak 总路线](PAK_SERIES.md) · [实验台](build-lab/README.md) · [结课记录 →](build-lab/RECORD.md)
+周末，雪山集市返场。两位玩家都说自己更新完了，还各发了一张截图。
 
-**串起离线首启、跨版本更新、故障恢复和发布验收**　｜　约 90 分钟，构建等待另计
+小林今天刚装游戏，看见蓝色夜景。阿杰上周领过礼盒，今天看到的还是金色日出。两个人用的手机型号相同，连点进集市的时间都差不多。
 
-## 01　最后一次问，登录页到底应该显示几
+![返场当天，新玩家看到夜景。老玩家同时启用开幕补丁时看到日出。停用开幕补丁后，两人都看到夜景和礼盒。](fair-phones.svg)
 
-发行把两台手机放在桌上。甲昨天没参加测试，停在 1.0。乙昨晚已经领到 1.1。今天都装了 1.2，甲的登录页显示 1，乙显示 2。测试问哪台坏了。
+[下载试玩，选「03 活动返场」](https://github.com/Kino521/UE5-Engineering-Notes/raw/refs/heads/main/lessons/packaging/poster-lab.html)。先当小林，再切到阿杰。最后点「停用开幕补丁，重新进场」。注意，海报变了，右上角的礼盒还在。
 
-先别急着说“数字大的那台是新的”。翻开 [EX08](EX08-generate-patch.md) 的目标表。**1.2 有意把文本恢复成 1，却仍然保留活动新增内容。** 一个读到 1 的客户端可能是 1.0，也可能是 1.2。我们需要一份能区分这两种情况的验收合同。
+## 只看颜色，能宣布修好了吗？
 
-| 发布集合 | 新开文本 | 活动独有标记 | 活动地图 | 旧入口 |
-| --- | --- | --- | --- | --- |
-| 1.0 | Version=1 | 不存在 | 基线大厅可用，活动未开 | 旧入口可读 |
-| 1.1 | Version=2 | `T_Seal11` | 金色标记、地图回报 11 | 关闭 |
-| 1.2 | Version=1 | `T_Seal12` | 青色标记、地图回报 12 | 关闭 |
+不能。还有一种情况也能看到蓝色。手机根本没用上返场补丁，只打开了最初的原包。
 
-这里把文本实验扩展成游戏工程。`T_Seal12` 是新建的真实贴图，使用从未加载过的独有路径。旧入口关闭由业务规则判定，传统文件删除另查 `Old.txt`。两者没有自动绑定关系。没有活动内容的合法离线大厅，只验收 0 组的承诺，不把可选活动缺席误判成启动失败。
+| 画面 | 在这场活动里意味着什么 |
+| --- | --- |
+| 蓝色夜景和雪花 | 这是最初的画面。要查返场的礼盒有没有装好 |
+| 金色日出和礼盒 | 和开幕画面一样。先查上周的包还在不在读，再查是否复用旧贴图 |
+| 蓝色夜景和礼盒 | 两处外观都对了。再进摊位，确认能操作、领取状态正确 |
 
-![从已确认版本试用候选，探针通过后提交，故障路径回到上一个完整版本。](EX11-design.svg)
+阿杰修好以后，不该因为重装资源就能再领一次同批奖励。活动资源、游戏内的领取记录要分别核对。测试时让服务器返回这个账号的真实领取状态。
 
-## 02　先造一套你能说清楚的包
+## 给阿杰的手机做一次故障测试
 
-1. 新建可控的 Android Development 小工程，固定一个设备、引擎版本、包标识、ABI 和纹理目标，例如 Android ASTC。启动地图为 `L_Start`。放置大厅平面和边框，活动的 `L_Test` 放一张能清楚辨认颜色与图案的平面。让地图上的测试 Actor 在 BeginPlay 输出自己的固定编号。
-2. 保留 EX02 的 `Content/PakLab/Text/Version.txt`，只把 Text 目录作为 UFS 普通文件。它比[第 133 课](133-android-patch-rollback.md)多一级 `Text/`，下面的读取路径同步改变。地图、贴图走 Cook。活动入口不硬引用活动地图和海报原图。用 EX05 的规则保证候选资产确实参与 Cook。
-3. 搭建 EX07 的交付计划。0 随安装，1001 是活动，1003 是它依赖的公共内容。查两轮实际归属。若活动文件已经随安装完整到达，就不能用这一轮证明按需下载。先制作只含必需内容的受支持安装组合。
-4. 建立独立的 Android 1.0 基线，留存完整构建与版本表。分别从这份基线制作 1.1 和 1.2 的候选。保持二进制和项目序列化约定兼容。**不要把 EX08 的 Windows 文本包当 Android 资产补丁。** 若目标平台未走差异包分支，可用独立完整活动组练习版本切换，并在报告里写清本次验证的是全组替换。
-5. 先在隔离副本里验证每套完整制品。传统 Pak 查所有分卷与同路径覆盖，IoStore 查基线加候选所需的整组元数据和分区。每次只激活一个合法组合。客户端尚无受控装载点时，先用独立构建做三组冷启动对照，下载与自动回滚两栏保持待验。
+先假设上周的开幕活动仍允许使用。把它的整套资源留好。这次下载放到游戏不会自己扫描的地方，等文件齐了，再安排下一次启动试用。
 
-## 03　把版本选择放在第一次读取之前
+**就在第一次试进集市时，让测试程序中断。** 下一次启动，如果游戏只记得「下载完成」，就可能每次都选中那份一打开就崩的资源。
+
+![先记录正在试用，确认海报、礼盒与进场都正常后再认定成功。中断则恢复上一套确认过的内容。](EX11-design.svg)
+
+在这个练习里，游戏会先记下「准备试用返场」。只有集市真的能玩，才改成「返场可用」。重启时如果只看到试用记录，就先恢复上次确认过的组合。若开幕活动已经下线，退回能用的大厅，停掉活动入口，别让过期活动重新发奖。
+
+## 最后用三条路径验收
+
+1. **新玩家。** 原包直接加返场补丁。重启，检查蓝色夜景、礼盒和摊位。
+2. **老玩家。** 先参加开幕，再更新到返场。结果要和新玩家相同。若画面还旧，查第一次读海报时命中哪个包。读到的已是夜景，就去查界面还拿着哪个对象。
+3. **更新被打断的玩家。** 分别试下载一半、缺一卷、试用中断。大厅仍要能用。修复后再进场，同一次奖励只能到账一次。
+
+[打开真机记录表](build-lab/RECORD.md)把结果分开记。网页能演示为什么会出现两张海报，真实工程里是哪一次读取出了问题，还要靠设备上的证据。
+
+<details>
+<summary>在 Android 练习工程里做出这三种画面</summary>
+
+1. 用自建的 Android Development 工程，固定引擎、设备、应用标识、ABI、纹理格式和地图集。比如选择 Android ASTC。启动地图 `L_Start` 只展示边框和小图，活动地图 `L_Fair` 展示大图、奖品标识和可以点击的摊位。
+2. 大厅不要通过默认 Brush、类默认对象或预加载列表直接拿活动大图。用 EX05 的标签让活动地图和专用贴图进入 Cook。按 EX07 分好大厅 0、集市 1001、公共内容 1003。检查实际归属和首包安装内容。首次进大厅就已经装有整个集市的样本，不能用来验证按需下载。
+3. 在 Android 上独立保留最初那套活动资源。先在测试环境验证蓝色海报和雪花。再分别基于它生成开幕、返场内容。大图沿用同一路径，奖品标识分别用 `T_Snow`、`T_Gift`。入口在完成安装后再请求活动资产。EX08 的 Windows SVG 包只用于观察写包行为。
+4. 每套先验证一次完整构建，再核对分包。传统 Pak 看所有分卷和同路径覆盖。IoStore 看原容器、候选容器、索引和数据分区。目标平台若需要全组替换，就按全组做实验并写进记录。没有实现受控启动流程时可以先做三个独立构建，下载和回退留作待验。
+
+</details>
+
+<details>
+<summary>从 UE 第一次找海报的位置往回查，分清拿错文件和显示旧对象</summary>
 
 想象你把“选包”放在大厅 Actor 的 BeginPlay。此时地图、默认对象和一部分 UI 已经开始加载。你能够证明没有人读过旧海报吗？
 
-从 `Source/Runtime/PakFile/Private/IPlatformFilePak.cpp` 的 `GetPakFolders`、`MountAllPakFiles` 和 `Mount` 反向看调用者。在项目实际启动入口记录第一次扫描、第一次包查询与第一次业务读取。若自动扫描早于版本选择，先把候选、旧补丁和下载中的文件置于自动扫描范围外。只有发布状态选中的完整集合才能进入本轮。首屏之前就需要替换的内容要求更早的受控启动流程。
+从 `Source/Runtime/PakFile/Private/IPlatformFilePak.cpp` 的 `GetPakFolders`、`MountAllPakFiles` 和 `Mount` 反向看调用者。在项目实际启动入口记录第一次扫描、第一次包查询与第一次业务读取。若自动扫描早于这次选包，就把待试用的补丁、旧补丁和没下完的文件放到自动扫描范围外。只有发布状态选中的完整集合才能进入本轮。首屏之前就需要替换的内容要求更早的受控启动流程。
 
 对仅在大厅之后进入的独立活动，可以把首次活动请求推迟到安装和确认完成。若内容已经载入，回到[第 134 课](134-pak-unmount-lifecycle.md)查异步请求、持有者和流送。无法证明能安全切换时，采用隔离保存、下次启动选择的方式。
 
-### 写一条能推翻自己的日志
-
-把这个探针放在测试 Actor 的 .cpp。由上层在已选集合准备好后调用，传入候选发布表中的预期文本。它只校验文本，`Build` 是预期发布标识，不能用这个入参证明实际来源。
+在测试项目的活动控件中用 **Async Load Asset** 加载对应的贴图软引用。完成时先确认请求仍属于当前这次进场，再把实际 Image 和回调返回的贴图传给下面的诊断函数。它检查界面此刻是不是拿着刚加载的对象，适用于 Brush 直接使用贴图的例子。示例未在工程中编译。
 
 ~~~cpp
-#include "CoreMinimal.h"
-#include "Misc/FileHelper.h"
-#include "Misc/Paths.h"
+#include "Components/Image.h"
+#include "Engine/Texture2D.h"
 
-static bool ProbeEX11(const FString& Build, const FString& Expected)
+static void InspectFairPoster(UImage* Image, UTexture2D* Loaded)
 {
-    const FString Name = FPaths::ProjectContentDir() / TEXT("PakLab/Text/Version.txt");
-    TArray<uint8> Bytes;
-    const bool bRead = FFileHelper::LoadFileToArray(Bytes, *Name);
-    const FTCHARToUTF8 Want(*Expected);
-    const bool bMatch = bRead && Bytes.Num() == 9 && Want.Length() == 9
-        && FMemory::Memcmp(Bytes.GetData(), Want.Get(), 9) == 0;
-    UE_LOG(LogTemp, Display, TEXT("PakLab build=%s read=%d size=%d textOK=%d"),
-        *Build, bRead, Bytes.Num(), bMatch);
-    return bMatch;
+    if (!IsValid(Image) || !IsValid(Loaded))
+    {
+        UE_LOG(LogTemp, Warning, TEXT("PakLab poster or widget missing"));
+        return;
+    }
+    const UObject* Shown = Image->GetBrush().GetResourceObject();
+    UE_LOG(LogTemp, Display, TEXT("PakLab loaded=%s shown=%s same=%d"),
+        *Loaded->GetPathName(), *GetPathNameSafe(Shown), Shown == Loaded);
 }
 ~~~
 
-随后用标记的 Soft Object Reference 走 Blueprint 的 Async Load Asset。Completed 时核对本轮请求编号、对象有效性和实际对象路径。进入 `L_Test`，记录地图 BeginPlay 编号，再观察画面和后续流送。若 1.2 错取了 1.0，文本会通过，独有标记会失败。这正是安排第二项检查的理由。
+如果这里打印 `same=1`，也只能说明两个指针相同。开幕和返场的海报路径可以完全一样，加载系统还可能复用了已经存在的对象。冷启动后把首次命中的文件或 I/O 来源、礼盒对象、地图 BeginPlay、最终画面和交互结果放在一起看。项目若给 Brush 绑定的是材质，就要追到材质的纹理参数。
 
-## 04　谁有资格宣布版本生效
+</details>
 
-[实验台](build-lab/lab.py) 的 `python lab.py release` 把持久化记录当成一张每次可原子替换的小卡片。下面是**项目策略**，要由项目实现。下载插件不代替它。
+<details>
+<summary>用 adb 看首次启动，再模拟一次试用中断</summary>
 
-| 写入点 | 此时允许做什么 | 在这里中断并重新启动 |
-| --- | --- | --- |
-| confirmed=1.0 | 继续用上一套，下载进入隔离目录 | 半包不可见 |
-| pending=1.2 | 已验证完整集合、目标平台和兼容基线 | 可以准备试用，不能直接认定成功 |
-| trial=1.2 | 先耐久记录试用，再首次使用候选 | 未确认的试用应隔离，回到上一套已确认组合 |
-| confirmed=1.2 | 文本、独有资源、地图和业务都通过，再整体提交状态 | 重新读取记录，离线重启核对 1.2 |
-
-真实设备还要处理状态落盘失败、空间不足、进程终止和跨版本存档兼容。回退需要保留上一套完整数据并确保仍获准使用。若之前确认的是 1.1，试用 1.2 失败应恢复 1.1 对应的组合。不能总把“回退”写死成出厂版本。失败 UI 要给出能继续使用大厅的路径。
-
-## 05　让甲乙两台手机做相同的动作
-
-用 Android 打包输出配套的安装方式安装自己的测试程序。先开一个单独的 PowerShell 窗口采集探针，包名按练习工程填写。下列命令不清空设备日志。若日志未出现在相应输出，先用开发包确认日志设置和设备选择。
+用 Android 打包输出配套的安装方式安装自己的测试程序。先开一个单独的 PowerShell 窗口看测试日志。下列命令不清空设备日志。若日志未出现在相应输出，先用开发包确认日志设置和设备选择。
 
 ~~~powershell
 adb devices
@@ -84,22 +91,25 @@ $serial = 'REPLACE_WITH_SERIAL'
 adb -s $serial logcat -v threadtime | Select-String 'PakLab|LogPakFile|LogIoStore|LogChunkDownloader'
 ~~~
 
-把 `REPLACE_WITH_SERIAL` 换成设备列表里的实际序列号。分别给甲路径 1.0 → 1.2、乙路径 1.0 → 1.1 → 1.2、丙路径 1.1 → 1.2 试用失败建独立记录。只有一台机器时，用可恢复的隔离测试环境依次执行，不能让上一轮缓存混进“新装”组。
+把 `REPLACE_WITH_SERIAL` 换成设备列表里的实际序列号。分别记录新玩家、老玩家和中断重启三轮。确认后再做一次断网重启，只要求项目承诺能离线用的内容可用。
 
-- 甲与乙均应得到文本 1、`T_Seal12`、地图编号 12。乙若得到 2，先查 1.1 的容器有没有进入本轮挂载集合。新读正确而画面旧，去查对象与回调。
-- 丙在试用记录已经落盘、确认之前停止自建测试进程，重启后预期回到文本 2、`T_Seal11`、地图编号 11。再做一次缺少一卷的试验，要求在允许激活前就拒绝。
-- 最后在确认完成后断网重启。已承诺可离线进入的内容应继续可用。若候选只存在下载器临时缓存，需要另做持久可用性验证。
+在 [build-lab](build-lab/README.md) 下运行 `python lab.py release` 可以先模拟这组选择。
 
-## 06　这次真的可以交卷了吗
+| 游戏记录了什么 | 下次启动该做什么 |
+| --- | --- |
+| `confirmed=fair` | 沿用已验证的开幕组合 |
+| `pending=encore` | 已核对完整性和兼容性，先记下即将试用 |
+| `trial=encore`，没有确认 | 隔离这次试用，恢复仍允许使用的上次组合 |
+| `confirmed=encore` | 用返场组合冷启动，核对离线内容 |
 
-打开[发布验收记录](build-lab/RECORD.md)。为每一项填入同一轮的构建标识、清单、安装文件、挂载或容器来源、探针和重启结果。没有自动状态机时只能报告手工恢复。没有真机结果时保留待验。
+这是项目自己实现的策略。正式工程需要能可靠写入和恢复的记录、足够空间、独立的每次试用编号、可恢复的上一套制品，以及对存档和服务器兼容性的检查。下载器可能清理旧缓存，不能把唯一的回退副本放在那里。
 
-回到最初那个下午。发行问“版本改好了吗”。现在你可以先回答哪一份基线、哪一组候选、哪条升级路径，再用独立证据说明这次玩家能看到什么、失败后能回到哪里。那九个字节仍然有用，只是你已经知道它们证明不到哪一步。
+</details>
 
 ---
 
 **Epic 资料**　[Android 打包与纹理格式 · 5.9](https://dev.epicgames.com/documentation/unreal-engine/packaging-android-projects-in-unreal-engine?lang=en-US) · [缓存与挂载的边界 · 5.8](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ChunkDownloader/FChunkDownloader) · [平台适用性 · 5.9](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-a-patch-in-unreal-engine?lang=en-US)
 
-源码相对 `Engine/`，实现细节取自本地 UE 5.7.4 分支静态阅读。链接标注查阅时的文档版本。[验证范围与复现实验](build-lab/README.md)
+源码路径从 `Engine/` 算起。按本地 UE 5.7.4 分支核对，其他分支可按函数名搜索。[验证范围与复现实验](build-lab/README.md)
 
 [← EX10](EX10-iostore-patch.md) · [Pak 总路线](PAK_SERIES.md) · [实验台](build-lab/README.md) · [结课记录 →](build-lab/RECORD.md)

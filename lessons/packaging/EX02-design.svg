@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 562" width="1120" height="562" role="img" aria-labelledby="title desc">
-<title id="title">EX02　九个字节从哪儿进包</title><desc id="desc">文本从 Stage 进入 Pak，贴图先经 Cook。两条路径在装箱前汇合。</desc>
+<title id="title">EX02　同一张海报，两种打包方法</title><desc id="desc">在传统 Pak 项目中，普通海报文件可以按目录收集。导入的贴图要先为设备处理。两者都要有正确的包内名字。</desc>
 <rect x="0" y="0" width="1120" height="562" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
 <rect x="0" y="0" width="1120" height="100" rx="0" fill="#142f4b" stroke="none" stroke-width="1"/>
 <rect x="30" y="27" width="106" height="46" rx="9" fill="#91e4cf" stroke="none" stroke-width="1"/>
 <text x="83" y="59" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#142f4b">EX02</text>
-<text x="160" y="63" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="32" fill="#ffffff">九个字节从哪儿进包</text>
+<text x="160" y="63" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="32" fill="#ffffff">同一张海报，两种打包方法</text>
 <text x="1084" y="58" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="18" fill="#bcd1e3">PAK   /   LAB</text>
 <rect x="32" y="147" width="215" height="114" rx="14" fill="#daf3ed" stroke="none" stroke-width="1"/>
-<text x="139.5" y="199" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#006c65">Version.txt</text>
-<text x="139.5" y="230" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">普通文件</text>
+<text x="139.5" y="199" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#006c65">海报文件</text>
+<text x="139.5" y="230" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">普通 SVG</text>
 <rect x="32" y="316" width="215" height="114" rx="14" fill="#e6effd" stroke="none" stroke-width="1"/>
-<text x="139.5" y="368" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#245387">T_Frame</text>
-<text x="139.5" y="399" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">游戏资产</text>
+<text x="139.5" y="368" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#245387">T_Poster</text>
+<text x="139.5" y="399" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">UE 里的贴图</text>
 <rect x="294" y="147" width="204" height="114" rx="14" fill="#daf3ed" stroke="none" stroke-width="1"/>
 <text x="396" y="199" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#006c65">UFS</text>
-<text x="396" y="230" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">指定暂存目录</text>
+<text x="396" y="230" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">收集指定目录</text>
 <rect x="294" y="316" width="204" height="114" rx="14" fill="#e6effd" stroke="none" stroke-width="1"/>
 <text x="396" y="368" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#245387">Cook</text>
-<text x="396" y="399" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">生成平台数据</text>
+<text x="396" y="399" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">为设备处理贴图</text>
 <polyline points="247,204 294,204" stroke="#006c65" stroke-width="3" fill="none" stroke-linejoin="round"/>
 <polygon points="294,204 281,211 281,197" fill="#006c65"/>
 <polyline points="247,373 294,373" stroke="#245387" stroke-width="3" fill="none" stroke-linejoin="round"/>
@@ -28,15 +28,15 @@
 <polygon points="590,316 577,323 577,309" fill="#245387"/>
 <rect x="590" y="215" width="235" height="146" rx="14" fill="#142f4b" stroke="none" stroke-width="1"/>
 <text x="707.5" y="283" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#ffffff">Stage</text>
-<text x="707.5" y="314" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#ffffff">源路径  →  目标名</text>
+<text x="707.5" y="314" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#ffffff">来源和包内名字</text>
 <rect x="877" y="215" width="211" height="146" rx="14" fill="#ffecd9" stroke="none" stroke-width="1"/>
 <text x="982.5" y="283" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#97431b">UnrealPak</text>
-<text x="982.5" y="314" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">写入与索引</text>
+<text x="982.5" y="314" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">写文件和索引</text>
 <polyline points="825,288 877,288" stroke="#58738a" stroke-width="3" fill="none" stroke-linejoin="round"/>
 <polygon points="877,288 864,295 864,281" fill="#58738a"/>
-<text x="705" y="185" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">UAT 组织清单</text>
+<text x="705" y="185" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">UAT 列出要装的文件</text>
 <text x="983" y="402" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">传统 Pak 示例</text>
 <rect x="30" y="480" width="1060" height="60" rx="10" fill="#e9f0f5" stroke="none" stroke-width="1"/>
 <rect x="30" y="480" width="7" height="60" rx="3" fill="#05867d" stroke="none" stroke-width="1"/>
-<text x="55" y="518" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#142f4b">排查顺序　先找响应文件的目标列，再查列表里的挂载根和条目名。</text>
+<text x="55" y="518" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#142f4b">找不到图时，先在清单里看包内名字，再查成品里有没有这个名字。</text>
 </svg>

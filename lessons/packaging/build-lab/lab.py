@@ -4,7 +4,7 @@ from collections import deque
 from dataclasses import dataclass
 import re
 
-from real_pak import BASE, V11, V12
+from real_pak import BASE, FAIR, ENCORE
 
 
 def discover(roots, edges):
@@ -96,8 +96,8 @@ def overlay(old, *patches):
     return result
 
 
-SAMPLE = ("$NUM_ENTRIES = 1\n$BUILD_ID = Lab11\n"
-          "v11_P.pak\t608\tevent-v11\t1001\t/Windows/v11_P.pak\n")
+SAMPLE = ("$NUM_ENTRIES = 1\n$BUILD_ID = SnowFair\n"
+          "fair_P.pak\t13290\tsunrise\t1001\t/Windows/fair_P.pak\n")
 
 
 def check_manifest(text, build, required):
@@ -112,15 +112,15 @@ def check_manifest(text, build, required):
         fields = line.split("\t")
         if len(fields) != 5:
             raise ValueError("expected five tab-separated fields")
-        name, length, version, group, url = fields
+        name, length, edition, group, url = fields
         if not re.fullmatch(r"[A-Za-z0-9_-]+\.pak", name) or name in seen:
             raise ValueError("unexpected or duplicate filename")
         if not re.fullmatch(r"[1-9][0-9]*", length) or not group.isdecimal():
             raise ValueError("bad size or chunk number")
-        if not version.strip() or url != "/Windows/" + name:
-            raise ValueError("bad version or sample URL")
+        if not edition.strip() or url != "/Windows/" + name:
+            raise ValueError("bad edition or sample URL")
         seen.add(name)
-        chunks.setdefault(int(group), []).append((name, int(length), version))
+        chunks.setdefault(int(group), []).append((name, int(length), edition))
     missing = set(required) - set(chunks)
     if missing:
         raise ValueError(f"missing required chunks: {sorted(missing)}")
@@ -143,10 +143,10 @@ class Record:
     pending: str = ""
     trial: str = ""
 
-    def ready(self, version, complete):
-        if not complete or not version or self.pending or self.trial:
+    def ready(self, edition, complete):
+        if not complete or not edition or self.pending or self.trial:
             raise ValueError("not a complete, independent candidate")
-        return Record(self.confirmed, pending=version)
+        return Record(self.confirmed, pending=edition)
 
     def boot(self):
         if self.trial:
@@ -155,12 +155,12 @@ class Record:
             return Record(self.confirmed, trial=self.pending), self.pending
         return self, self.confirmed
 
-    def accept(self, version, *, text, marker, world, business):
-        if not self.trial or self.trial != version:
+    def accept(self, edition, *, poster, marker, world, business):
+        if not self.trial or self.trial != edition:
             raise ValueError("stale trial")
-        if not all((text, marker, world, business)):
+        if not all((poster, marker, world, business)):
             return Record(self.confirmed)
-        return Record(version)
+        return Record(edition)
 
 
 def demo_cook():
@@ -182,26 +182,30 @@ def demo_layout():
 
 
 def demo_patch():
-    a, b = diff(BASE, V11), diff(BASE, V12)
-    for name, ops in (("11", [a]), ("12", [b]), ("11+12", [a, b])):
-        print(name, overlay(BASE, *ops))
+    opening, returning = diff(BASE, FAIR), diff(BASE, ENCORE)
+    for name, ops in (("原包", []), ("开幕", [opening]), ("返场", [returning]),
+                      ("返场时旧补丁仍在", [opening, returning])):
+        visible = overlay(BASE, *ops)
+        color = "蓝色夜景" if visible["Poster.svg"] == BASE["Poster.svg"] else "金色日出"
+        icon = "礼盒" if "Gift.svg" in visible else "雪花"
+        print(name, color, icon, sorted(visible))
 
 
 def demo_manifest():
     for sample in (SAMPLE, SAMPLE.replace("1001", "1099"), SAMPLE.replace("\t", " ")):
         try:
-            print(check_manifest(sample, "Lab11", {1001}))
+            print(check_manifest(sample, "SnowFair", {1001}))
         except ValueError as error:
             print("rejected:", error)
 
 
 def demo_release():
-    pending = Record("1.1").ready("1.2", complete=True)
+    pending = Record("fair").ready("encore", complete=True)
     trial, selected = pending.boot()
     print("trial", selected, trial)
-    print("interrupted; next boot", trial.boot())
-    accepted = trial.accept("1.2", text=True, marker=True, world=True, business=True)
-    print("accepted; next boot", accepted.boot())
+    print("interrupted, next boot", trial.boot())
+    accepted = trial.accept("encore", poster=True, marker=True, world=True, business=True)
+    print("accepted, next boot", accepted.boot())
 
 
 DEMOS = {

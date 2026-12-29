@@ -1,32 +1,42 @@
-# Pak · 从打开一个文件到发布一次更新
+# UE5 的 Pak 怎么打？给手游做一次「雪山集市」
 
-[第 125 课 · 从零发明 Pak](125-platform-file.md)　｜　[完整路线与十课主线](PAK_SERIES.md)　｜　[构建实验台](build-lab/README.md)
+玩家刚进大厅，集市还没开，游戏就多下了 20 MB。你把大图移出首包，再进大厅一看，活动按钮空了。
 
-手机上明明更新到了 1.2，为什么版本号显示 1？先在第 125–134 课弄清读取、覆盖和生命周期，再从写包的方向追一遍。EX08 有一份实际生成的补丁，恰好能解释这个现象。
+[下载「雪山集市」互动练习](https://github.com/Kino521/UE5-Engineering-Notes/raw/refs/heads/main/lessons/packaging/poster-lab.html) · [从 EX02 开始](EX02-uat-to-unrealpak.md) · [用 UnrealPak 打一次真包](build-lab/README.md)
 
-| 现在想做什么 | 从这里开始 |
+![同一个大厅，三种打包方案。用独立小图既能离线显示，也不用先下整张海报。](fair-lobby.svg)
+
+## 先玩三分钟
+
+用浏览器打开下载好的 [poster-lab.html](poster-lab.html)。图片都在里面，可以离线玩。如果 GitHub 显示源码，点右上角的 **Download raw file**。
+
+1. **第一次安装。** 先试 B 再试 C。让首包不超过 41 MB，还要让玩家断网时也能看到集市入口。
+2. **开幕领奖。** 点进集市。试一次下载到一半断网，恢复后点右上角礼盒，领 100 枚雪币。
+3. **周末返场。** 在新老玩家的手机之间来回切换。两人都装了返场补丁，为什么一个看见夜景，一个看见日出？
+
+![返场当天，老玩家多启用了一份补丁，拿到的海报就变了。](fair-phones.svg)
+
+## 想弄明白哪一步，就从哪一课读
+
+前半段跟着玩家看画面，后半段点开折叠栏看 UE 源码和工程做法。第 125 课问游戏怎么读到文件。EX02 从同一个问题往回找，看看谁把文件装进去。
+
+| 你在游戏里碰到的问题 | 打开讲义能做什么 |
 | --- | --- |
-| 读懂 Pak 索引、挂载和同名覆盖 | [125 · 第一版容器](125-platform-file.md) → [128 · 两个 Version.txt](128-mount-point-path-pak-order.md) |
-| 区分读文件和加载资产 | [132 · Pak 与 IoStore](132-pak-iostore-zen-loader.md) |
-| 了解恢复版本和资源退役 | [133 · 回退](133-android-patch-rollback.md) → [134 · 卸载](134-pak-unmount-lifecycle.md) |
-| 追踪打包和分组 | [EX01 · 一张共享边框](EX01-shared-asset-chunk-rules.md) → [EX02 · 从 UAT 到 UnrealPak](EX02-uat-to-unrealpak.md) |
-| 马上动手 | [复现一个字节的补丁](build-lab/README.md) · [填写发布验收表](build-lab/RECORD.md) |
+| [EX02 · 大厅里一个小按钮，怎么让玩家多下了 20 MB？](EX02-uat-to-unrealpak.md) | 把大厅缩略图和活动大图分开，再跟 UAT 看海报怎么写进 Pak |
+| [EX03 · 编辑器里有海报，装到手机怎么就没了？](EX03-cook-roots-and-dependencies.md) | 查出哪条引用让海报进入 Cook，补上服务器才知道的图 |
+| [EX04 · 集市和雪道都用同一枚印章，谁来带？](EX04-asset-manager-chunk-ids.md) | 用两条独立玩法追踪同一枚印章的 Chunk ID |
+| [EX05 · 优先级调到 100，怎么还打了两份？](EX05-primary-asset-label-rules.md) | 分清标签按目录、手动选择和沿引用找资源的区别 |
+| [EX06 · 只开一个活动，为什么要下两个 Pak？](EX06-chunk-manifests.md) | 查清单与分卷，区分下了两遍和还缺一卷 |
+| [EX07 · 八兆的开场动画，值得单独打包吗？](EX07-delivery-layout.md) | 算四类玩家的下载量，检查公共包由谁先下载 |
+| [EX08 · 返场换回夜景，补丁里怎么没有海报？](EX08-generate-patch.md) | 用 UnrealPak 做出开幕、返场两份补丁，核对海报和删除记录 |
+| [EX09 · 进度条满了，为什么还领不到雪币？](EX09-chunkdownloader.md) | 在下载中断、编号填错、未挂载时保住大厅 |
+| [EX10 · 游戏里有海报，翻遍 Pak 怎么找不到？](EX10-iostore-patch.md) | 打开 IoStore 清单，核对哪些数据块变了 |
+| [EX11 · 返场那天，老玩家看到的怎么还是金色？](EX11-android-release-lab.md) | 对照新装、老玩家更新和试用中断，检查海报与奖励 |
 
-## 构建、分包和补丁生成
+## 想接着读源码
 
-![同一份基线分别生成 1.1 和 1.2 补丁](EX08-design.svg)
+[第 125 课 · 游戏怎么读到文件](125-platform-file.md) · [EX01 · 共享边框](EX01-shared-asset-chunk-rules.md) · [Pak 完整路线](PAK_SERIES.md) · [Android 验收表](build-lab/RECORD.md)
 
-| 图文课 | 在实验里要观察什么 |
-| --- | --- |
-| [EX02 · 按下打包，谁把这 9 个字节写进了 Pak？](EX02-uat-to-unrealpak.md) | 从 UAT 找到源文件、目标路径和 UnrealPak 响应文件 |
-| [EX03 · 编辑器里能看到海报，为什么 Cook 没带走它？](EX03-cook-roots-and-dependencies.md) | 沿请求来源与依赖，区分漏 Cook 和漏交付 |
-| [EX04 · 同一张贴图，谁给它写上了两个 Chunk ID？](EX04-asset-manager-chunk-ids.md) | 从 PackageName 追到管理者、已有归属和候选 Chunk |
-| [EX05 · 把 Priority 调到 100，为什么还会重复？](EX05-primary-asset-label-rules.md) | 拆开目录选择、依赖递归、Priority 与 CookRule 冲突 |
-| [EX06 · 明明只分了一组，为什么磁盘上有两个 Pak？](EX06-chunk-manifests.md) | 从 ChunkManifest 到响应文件，检查去重、拆卷和规则覆盖 |
-| [EX07 · 首包要再小 8 MiB，代价由谁来付？](EX07-delivery-layout.md) | 根据离线首屏和玩家路径选择公共包、地图包与活动包 |
-| [EX08 · 只改了一个字节，补丁怎么有 484 字节？](EX08-generate-patch.md) | 保存 Release，生成差异包，解释删除记录和同基线更新 |
-| [EX09 · 下载进度已经 100%，为什么活动按钮还不能点？](EX09-chunkdownloader.md) | 制作下载清单，区分缓存、挂载、加载与业务确认 |
-| [EX10 · Pak 清单里没有海报，补丁究竟改了什么？](EX10-iostore-patch.md) | 对照传统 Pak 与 IoStore 的构建输入、数据寻址和差异 |
-| [EX11 · 把补丁发到手机上，怎样证明能升级也能回退？](EX11-android-release-lab.md) | 串起离线首启、跨版本更新、故障恢复和发布验收 |
+互动页里的安装大小、网络和奖励是教学模拟。EX08 的四个 Pak 来自本地 UE 5.7.4 工具实际建包、列清单和解包的结果。完整 UE 工程和 Android 真机实验留有单独的验收表。
 
 [课程总目录](../README.md) · [进度与验证范围](../../PROGRESS.md)

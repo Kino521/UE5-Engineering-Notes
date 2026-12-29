@@ -4,7 +4,7 @@ import unittest
 
 from lab import (Record, SAMPLE, check_manifest, compare_io, diff, discover,
                  groups, overlay, plan, traffic, volumes)
-from real_pak import BASE, V11, V12, ONLY
+from real_pak import BASE, FAIR, ENCORE, ONLY
 
 
 class Grouping(unittest.TestCase):
@@ -51,8 +51,8 @@ class Grouping(unittest.TestCase):
 
 
 class Delivery(unittest.TestCase):
-    def test_one_byte_change(self):
-        self.assertEqual(diff(BASE, ONLY), ({"Version.txt": b"Version=2"}, set()))
+    def test_only_poster_changes(self):
+        self.assertEqual(diff(BASE, ONLY), ({"Poster.svg": FAIR["Poster.svg"]}, set()))
 
     def test_empty_file_is_not_a_deletion(self):
         self.assertEqual(diff({"a": b""}, {"b": b""}), ({"b": b""}, {"a"}))
@@ -63,26 +63,26 @@ class Delivery(unittest.TestCase):
         for old, new in product(states, repeat=2):
             self.assertEqual(overlay(old, diff(old, new)), new)
 
-    def test_same_base_stale_overlay(self):
-        p11, p12 = diff(BASE, V11), diff(BASE, V12)
-        self.assertEqual(overlay(BASE, p12), V12)
-        self.assertEqual(overlay(BASE, p11, p12), V11)
-        self.assertNotEqual(overlay(BASE, p11, p12), V12)
+    def test_former_poster_still_visible(self):
+        opening, returning = diff(BASE, FAIR), diff(BASE, ENCORE)
+        self.assertEqual(overlay(BASE, returning), ENCORE)
+        self.assertEqual(overlay(BASE, opening, returning), FAIR)
+        self.assertNotEqual(overlay(BASE, opening, returning), ENCORE)
 
     def test_manifest(self):
-        self.assertEqual(check_manifest(SAMPLE, "Lab11", [1001])[1001],
-                         [("v11_P.pak", 608, "event-v11")])
+        self.assertEqual(check_manifest(SAMPLE, "SnowFair", [1001])[1001],
+                         [("fair_P.pak", 13290, "sunrise")])
 
     def test_wrong_group_stale_build_tabs_size_and_count(self):
-        for src, dst in (("1001", "1099"), ("Lab11", "Lab10"), ("\t", "  "),
-                         ("608", "0"), ("ENTRIES = 1", "ENTRIES = 2")):
+        for src, dst in (("1001", "1099"), ("SnowFair", "OtherFair"), ("\t", "  "),
+                         ("13290", "0"), ("ENTRIES = 1", "ENTRIES = 2")):
             with self.subTest(src=src), self.assertRaises(ValueError):
-                check_manifest(SAMPLE.replace(src, dst), "Lab11", [1001])
+                check_manifest(SAMPLE.replace(src, dst), "SnowFair", [1001])
 
     def test_duplicate_filename(self):
         twice = SAMPLE.replace("ENTRIES = 1", "ENTRIES = 2") + SAMPLE.splitlines()[-1] + "\n"
         with self.assertRaises(ValueError):
-            check_manifest(twice, "Lab11", [1001])
+            check_manifest(twice, "SnowFair", [1001])
 
     def test_chunk_tokens(self):
         self.assertEqual(compare_io({"A": "a", "B": "b", "D": "d"},
@@ -92,25 +92,25 @@ class Delivery(unittest.TestCase):
 
 class Recovery(unittest.TestCase):
     def setUp(self):
-        self.last = Record("1.1")
-        self.trial, self.selection = self.last.ready("1.2", complete=True).boot()
+        self.last = Record("fair")
+        self.trial, self.selection = self.last.ready("encore", complete=True).boot()
 
     def test_missing_volume(self):
         with self.assertRaises(ValueError):
-            self.last.ready("1.2", complete=False)
+            self.last.ready("encore", complete=False)
 
     def test_crash_before_confirm(self):
-        self.assertEqual(self.selection, "1.2")
-        self.assertEqual(self.trial.boot(), (self.last, "1.1"))
+        self.assertEqual(self.selection, "encore")
+        self.assertEqual(self.trial.boot(), (self.last, "fair"))
 
     def test_health_matrix_and_restart(self):
         for t, m, w, b in product((True, False), repeat=4):
-            saved = self.trial.accept("1.2", text=t, marker=m, world=w, business=b)
-            self.assertEqual(saved.boot()[1], "1.2" if all((t, m, w, b)) else "1.1")
+            saved = self.trial.accept("encore", poster=t, marker=m, world=w, business=b)
+            self.assertEqual(saved.boot()[1], "encore" if all((t, m, w, b)) else "fair")
 
     def test_stale_callback(self):
         with self.assertRaises(ValueError):
-            self.trial.accept("1.0", text=True, marker=True, world=True, business=True)
+            self.trial.accept("base", poster=True, marker=True, world=True, business=True)
 
 
 if __name__ == "__main__":

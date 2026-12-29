@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 562" width="1120" height="562" role="img" aria-labelledby="title desc">
-<title id="title">EX10　交付组仍是 1001，里面的哪些块变了</title><desc id="desc">交付组 1001 可以装下多个不同的 I/O 数据块，变化按标识与内容分别比较。</desc>
+<title id="title">EX10　活动编号没变，里面哪些数据换了？</title><desc id="desc">示例中 B 变了，C 是新增项。只在之前出现的 D 需要另外核对。</desc>
 <rect x="0" y="0" width="1120" height="562" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
 <rect x="0" y="0" width="1120" height="100" rx="0" fill="#142f4b" stroke="none" stroke-width="1"/>
 <rect x="30" y="27" width="106" height="46" rx="9" fill="#91e4cf" stroke="none" stroke-width="1"/>
 <text x="83" y="59" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#142f4b">EX10</text>
-<text x="160" y="63" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="32" fill="#ffffff">交付组仍是 1001，里面的哪些块变了</text>
+<text x="160" y="63" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="32" fill="#ffffff">活动编号没变，里面哪些数据换了？</text>
 <text x="1084" y="58" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="18" fill="#bcd1e3">PAK   /   LAB</text>
-<text x="39" y="155" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#425c71">教学数据</text>
+<text x="39" y="155" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#425c71">示意</text>
 <text x="325" y="155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">I/O  块 A</text>
 <text x="539" y="155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">I/O  块 B</text>
 <text x="753" y="155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">I/O  块 C</text>
 <text x="967" y="155" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">I/O  块 D</text>
-<text x="38" y="227" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#425c71">基线 I0</text>
+<text x="38" y="227" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#425c71">换图前</text>
 <rect x="223" y="180" width="201" height="76" rx="14" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text x="323.5" y="226" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">a1</text>
 <rect x="437" y="180" width="201" height="76" rx="14" fill="#ffffff" stroke="none" stroke-width="1"/>
@@ -20,7 +20,7 @@
 <text x="751.5" y="226" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#53677b">缺席</text>
 <rect x="865" y="180" width="201" height="76" rx="14" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text x="965.5" y="226" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">d1</text>
-<text x="38" y="321" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#425c71">完整 I1</text>
+<text x="38" y="321" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#425c71">换图后</text>
 <rect x="223" y="274" width="201" height="76" rx="14" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text x="323.5" y="320" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">a1</text>
 <rect x="437" y="274" width="201" height="76" rx="14" fill="#ffecd9" stroke="none" stroke-width="1"/>
@@ -29,7 +29,7 @@
 <text x="751.5" y="320" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#006c65">c1</text>
 <rect x="865" y="274" width="201" height="76" rx="14" fill="#eef2f6" stroke="none" stroke-width="1"/>
 <text x="965.5" y="320" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#53677b">缺席</text>
-<text x="38" y="415" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#006c65">比较结论</text>
+<text x="38" y="415" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#006c65">对照</text>
 <rect x="223" y="368" width="201" height="76" rx="14" fill="#eef2f6" stroke="none" stroke-width="1"/>
 <text x="323.5" y="414" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#53677b">相同</text>
 <rect x="437" y="368" width="201" height="76" rx="14" fill="#ffecd9" stroke="none" stroke-width="1"/>
@@ -37,8 +37,8 @@
 <rect x="651" y="368" width="201" height="76" rx="14" fill="#daf3ed" stroke="none" stroke-width="1"/>
 <text x="751.5" y="414" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#006c65">新增</text>
 <rect x="865" y="368" width="201" height="76" rx="14" fill="#e6effd" stroke="none" stroke-width="1"/>
-<text x="965.5" y="414" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#245387">旧集独有</text>
+<text x="965.5" y="414" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#245387">只在原包</text>
 <rect x="30" y="480" width="1060" height="60" rx="10" fill="#e9f0f5" stroke="none" stroke-width="1"/>
 <rect x="30" y="480" width="7" height="60" rx="3" fill="#05867d" stroke="none" stroke-width="1"/>
-<text x="55" y="518" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#142f4b">先看同一 ID 的内容，再核对实际容器。旧集独有的 D 需要另查可见性。</text>
+<text x="55" y="518" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#142f4b">A 没变，B 要换，C 要加。D 只出现在旧清单里，还得查游戏现在能否读到它。</text>
 </svg>

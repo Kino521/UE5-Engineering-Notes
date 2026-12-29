@@ -14,7 +14,7 @@
 
 [Pak 分包实战 01 · 大厅和活动共用一张贴图，放哪个包？](lessons/packaging/EX01-shared-asset-chunk-rules.md)
 
-[Pak 构建系列 EX02–EX11](lessons/packaging/README.md) · [从 UAT 到 UnrealPak](lessons/packaging/EX02-uat-to-unrealpak.md) · [生成与验证补丁](lessons/packaging/EX08-generate-patch.md) · [实验台](lessons/packaging/build-lab/README.md)
+[雪山集市 · Pak 构建、分包与补丁 EX02–EX11](lessons/packaging/README.md) · [下载互动练习](https://github.com/Kino521/UE5-Engineering-Notes/raw/refs/heads/main/lessons/packaging/poster-lab.html) · [大厅按钮让首包多了 20 MB](lessons/packaging/EX02-uat-to-unrealpak.md) · [返场补丁里怎么没有海报？](lessons/packaging/EX08-generate-patch.md)
 
 [Pak 源码研读 · 第 125–134 课、EX01–EX11 与实验](lessons/packaging/PAK_SERIES.md)
 
@@ -153,7 +153,7 @@ Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座�
 | Pak 专项 | 125 | [假如让你从零发明 Pak](lessons/packaging/125-platform-file.md) | 已发布 · 2026-12-14 · 源码推演版 |
 | Pak 专项 | 126 | [30 万个文件，怎么找到那 9 个字节？](lessons/packaging/126-pak-format-index.md) | 已发布 · 2026-12-15 · 源码推演版 |
 | Pak 专项 | 127 | [游戏没重启，新下载的文件怎么就能读了？](lessons/packaging/127-pak-platform-file-mount.md) | 已发布 · 2026-12-15 · 源码推演版 |
-| Pak 专项 | 128 | [两个 Version.txt，谁说了算？](lessons/packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15 · 源码推演版 |
+| Pak 专项 | 128 | [两个包里有同名文件，游戏读哪份？](lessons/packaging/128-mount-point-path-pak-order.md) | 已发布 · 2026-12-15 · 源码推演版 |
 | Pak 专项 | 129 | [补丁变小了，进地图怎么反而更卡了？](lessons/packaging/129-pak-file-read-compression.md) | 已发布 · 2026-12-16 · 源码推演版 |
 | Pak 专项 | 130 | [加密了，为什么还要签名？](lessons/packaging/130-pak-encryption-signing.md) | 已发布 · 2026-12-17 · 源码推演版 |
 | Pak 专项 | 131 | [从零写一个自己的 Pak 分析工具](lessons/packaging/131-pak-list-audit.md) · [Python 工具](lessons/packaging/131-tool/pak_audit.py) | 已发布 · 2026-12-18 · 源码推演版 |

@@ -4,11 +4,20 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-BASE = {"Version.txt": b"Version=1", "Stable.txt": b"OK", "Old.txt": b"legacy"}
-V11 = {"Version.txt": b"Version=2", "Stable.txt": b"OK", "New.txt": b"event"}
-V12 = {**V11, "Version.txt": b"Version=1"}
-ONLY = {**BASE, "Version.txt": b"Version=2"}
-PREFIX = "../../../PakLab/Content/PakLab/"
+ART = Path(__file__).resolve().parent / "art"
+
+
+def art(name):
+    return (ART / name).read_bytes().replace(b"\r\n", b"\n")
+
+
+BASE = {"Poster.svg": art("night.svg"), "Frame.svg": art("frame.svg"),
+        "Snow.svg": art("snow.svg")}
+ONLY = {**BASE, "Poster.svg": art("sunrise.svg")}
+FAIR = {"Poster.svg": art("sunrise.svg"), "Frame.svg": art("frame.svg"),
+        "Gift.svg": art("gift.svg")}
+ENCORE = {**FAIR, "Poster.svg": art("night.svg")}
+PREFIX = "../../../PakLab/Content/Fair/"
 
 
 def run_lab(exe, root):
@@ -44,8 +53,8 @@ def run_lab(exe, root):
             raise RuntimeError(f"No pak produced for {label}")
         listing = run(label + "-list", pak, "-List")
         live = run(label + "-live", pak, "-List", "-ExcludeDeleted")
-        if deleted != ("Old.txt" in listing and "Old.txt" not in live):
-            raise RuntimeError(f"Unexpected deletion flag for Old.txt in {label}")
+        if deleted != ("Snow.svg" in listing and "Snow.svg" not in live):
+            raise RuntimeError(f"Unexpected deletion flag for Snow.svg in {label}")
         for name in set(BASE) | set(data):
             if (name in live) != (name in expected):
                 raise RuntimeError(f"Unexpected live listing for {label}/{name}")
@@ -56,14 +65,15 @@ def run_lab(exe, root):
         actual = {p.name: p.read_bytes() for p in paths}
         if len(paths) != len(expected) or actual != expected:
             raise RuntimeError(f"{label} live entries differ: {actual!r}")
-        print(label, "bytes=", pak.stat().st_size, "live=", actual,
-              "deleted=", ["Old.txt"] if deleted else [])
+        print(label, "bytes=", pak.stat().st_size, "live=", sorted(actual),
+              "deleted=", ["Snow.svg"] if deleted else [])
         return pak
 
     original = build("base", BASE, BASE)
-    build("only_P", ONLY, {"Version.txt": b"Version=2"}, original)
-    build("v11_P", V11, {"New.txt": b"event", "Version.txt": b"Version=2"}, original, deleted=True)
-    build("v12_P", V12, {"New.txt": b"event"}, original, deleted=True)
+    build("poster_P", ONLY, {"Poster.svg": ONLY["Poster.svg"]}, original)
+    build("fair_P", FAIR, {"Gift.svg": FAIR["Gift.svg"], "Poster.svg": FAIR["Poster.svg"]},
+          original, deleted=True)
+    build("encore_P", ENCORE, {"Gift.svg": ENCORE["Gift.svg"]}, original, deleted=True)
 
 
 if __name__ == "__main__":

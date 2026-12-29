@@ -1,36 +1,63 @@
-# Pak 分包实战 04 · 同一张贴图，谁给它写上了两个 Chunk ID？
+# EX04　集市和雪道都用同一枚印章，谁来带？
 
-[← EX03](EX03-cook-roots-and-dependencies.md) · [Pak 总路线](PAK_SERIES.md) · [实验台](build-lab/README.md) · [EX05 →](EX05-primary-asset-label-rules.md)
+雪山集市里有个集章摊位。玩家逛完三个摊位，可以往手册上盖一枚雪花印章。隔壁滑雪赛道的终点也能盖同一枚章。
 
-**从 PackageName 追到管理者、已有归属和候选 Chunk**　｜　约 80 分钟，构建等待另计
+你打开两份资源清单，居然都看到了 `T_Seal`。同事说「重复了，把雪道那份删掉吧」。
 
-## 01　试着给文件名加一列
+**先换一台刚装好的手机。跳过集市，直接滑到终点。印章从哪里拿？**
 
-昨天我们做出一张很短的已 Cook 名单。今天发行同事说，大厅随安装提供，活动等玩家点开再下。你在名单右侧加了一列。
+## 先决定玩家可以怎么玩
 
-| 包名省略 `/Game/PakLab/` | 第一次分配 | 理由 |
+假设我们把大厅随安装发出，集市和雪道让玩家自己挑。给这三组内容起三个编号，UE 把这种编号叫 **Chunk ID**。
+
+| 手机上已经有什么 | 玩家接下来想做什么 | 印章必须能从哪里拿到 |
 | --- | --- | --- |
-| Lobby/M_Lobby | 0 | 进大厅就要画 |
-| Event/M_Event | 1001 | 点活动才用 |
-| Shared/T_Frame | ？ | 上面两个材质都要画 |
+| 大厅 0、集市 1001 | 逛摊位 | 大厅或集市 |
+| 大厅 0、雪道 1002 | 滑到终点 | 大厅或雪道 |
+| 只有大厅 0 | 看排行榜 | 暂时用不着印章 |
 
-如果写 1001，没下载活动的玩家可能在大厅就丢边框。写 0 能解决眼前的问题。于是你准备给每张贴图加一个整数属性。现在再给你两套可以独立下载的活动，谁先安装都行，共享一段只在活动里用的语音。你还坚持一个整数吗？
+所以，如果首包里没放印章，两个活动又必须能单独玩，各带一份就有道理。编号是我们在项目里约定的，编号本身不会让下载器替你安装任何东西。
 
-可以复制到两组，也可以抽成独立公共组，再要求两组都先取得它。**一个资源的使用者可以有多个，交付策略可以改变，资源的逻辑名字却应当保持稳定。** 先把“谁要求带它”保留下来，再讨论能否去重。
+## UE 怎么给一张图记下两个号？
 
-![两名管理者与一条已有分配汇入同一个数组，再检查父子关系。](EX04-design.svg)
+想象集市和雪道各交了一张用图清单。两边都勾了印章。UE 先看这张图原来有没有编号，再把管理它的规则给出的编号补上。同一个号只记一次。
 
-图中 1001、1002 是为了让你看清多重归属而设置的兄弟组。已有分配 1001 被去重。若另有一个已分配的父组，结果还可能缩短。图里的数组是手算，不是某个项目的断点截图。
+![集市和雪道各要一枚章。如果雪道依赖集市，并且集市已经带了章，才有条件去掉雪道里的副本。](EX04-design.svg)
 
-## 02　换三个名字问同一个问题
+右下角是假设玩法改了，必须先逛集市才能进雪道。我们把这层依赖告诉 UE，下载器也确实先装好集市，那么雪道就能用集市的印章。
 
-- `/Game/PakLab/Shared/T_Frame.T_Frame` 是对象路径。适合向加载系统说明想要哪个对象。
-- `/Game/PakLab/Shared/T_Frame` 是长包名。用它在分组函数里筛选。一个 Package 可以包含多个对象。
-- `../../../PakLab/Content/PakLab/Shared/T_Frame.uasset` 是传统 Pak 路径示例。它可能另有导出、批量数据文件。开启 IoStore 后，不能靠这条路径列举所有包数据。
+注意两个活动都依赖大厅的情况。**印章不会自己搬到大厅。**只有大厅也被分到了这张图，UE 才有机会去掉下面两份。
+
+如果你决定只留一份，先在新装手机上列出每种玩法能拿到的文件，再去改规则。
+
+<details>
+<summary>自己动手让印章出现一次、两次，再合并为同一个编号</summary>
+
+在练习工程里单独放一张印章图 `/Game/ChunkProbe/T_Seal`。为集市和雪道各新建一个 PrimaryAssetLabel（用来指定资源和打包规则的标签）。按下面的表在 Explicit Assets 中勾选印章。固定 Always Cook，关闭目录选择和递归。确保 Label 能被扫描，没有其他启动引用，目标平台使用分包清单。先查两个分组间是否存在父子关系。
+
+| 批次 | 只变一件事 | 在去冗余前预测 | 看到什么就换方向 |
+| --- | --- | --- | --- |
+| A | 只让集市选中印章，ID 1001 | 1001 | 多了 0，查已有输入与启动集合 |
+| B | 雪道也直接选中它，ID 1002 | 1001、1002 | 只剩一项，查两个管理者和观察位置 |
+| C | 将雪道的编号改成 1001 | 1001 | 两个管理者仍可存在，编号合并 |
+
+每次保存后重新 Cook，抄下 `Existing → Managers → Before/After → Manifest`。把最终的文件列表另记一栏。若 B 中两个候选在返回时还在，成品里却只有一份，去 [EX06](EX06-chunk-manifests.md) 查后续分组。别在错误的阶段调参数。
+
+</details>
+
+<details>
+<summary>调试时，为什么复制了资产路径却停不下来？</summary>
+
+- `/Game/ChunkProbe/T_Seal.T_Seal` 是对象路径。适合向加载系统说明想要哪个对象。
+- `/Game/ChunkProbe/T_Seal` 是长包名。用它在分组函数里筛选。一个 Package 可以包含多个对象。
+- `../../../PakLab/Content/ChunkProbe/T_Seal.uasset` 是传统 Pak 路径示例。它可能另有导出、批量数据文件。开启 IoStore 后，不能靠这条路径列举所有包数据。
 
 试着把第一种名字直接拿去筛选第二种。断点不命中，你可能白白花一个下午研究标签优先级。
 
-## 03　调试时，先停在调用者
+</details>
+
+<details>
+<summary>读源码，找出 0、1001、1002 分别从哪里来</summary>
 
 打开 `Source/Editor/UnrealEd/Private/Commandlets/AssetRegistryGenerator.cpp`，再开 `Source/Runtime/Engine/Private/AssetManager.cpp`。下面走普通、非生成的游戏包分支。
 
@@ -39,7 +66,7 @@
 3. 进入 `UAssetManager::GetPackageChunkIds`。看 `ExistingChunkList` 如何进入输出，再看 `GetPackageManagers(PackageName, true, …)` 找到哪些 Primary Asset ID。这里有一条对 `/Engine/` 的特殊处理，本课用 `/Game/` 免得混在一起。
 4. 在 `GetPrimaryAssetSetChunkIds` 里看实际带循环的重载。每个管理者通过 `GetPrimaryAssetRules` 取得规则，指定了 Chunk 的就加入候选，重复编号只加一次。观察 `UChunkDependencyInfo::RemoveRedundantChunks` **前后**。最后退回调用者，看 `AddPackageToManifest` 被调用了几次。
 
-把四个停点压成下面这个教具。只模拟已有编号、管理者和已知祖先，省略平台特例与项目重载。运行 `python lab.py chunks` 可改输入重算。
+拿这几行代码手算一次。只模拟已有编号、管理者和已知祖先，省略平台特例与项目重载。运行 `python lab.py chunks` 可改输入重算。
 
 ~~~python
 candidates = set(existing)
@@ -47,7 +74,7 @@ candidates.update(i for i in manager_ids if i >= 0)
 kept = {i for i in candidates if not (ancestors.get(i, set()) & candidates)}
 ~~~
 
-### 为什么没有给兄弟组自动发明一个新家
+### 两个活动都依赖大厅，印章就会自动进大厅吗？
 
 打开本地 5.7.4 的 `Source/Editor/UnrealEd/Private/Commandlets/ChunkDependencyInfo.cpp`。在 `BuildChunkDependencyGraph` 观察未明确指定父级的普通非零组如何补入以 0 为父组的关系。跟进 `AddChildrenRecursive`，查看 `ChildToParentMap` 缓存的祖先。最后进入 `RemoveRedundantChunks`，它检查**候选数组里是否已有祖先**。如果有，就能去掉这个后代。
 
@@ -57,28 +84,12 @@ kept = {i for i in candidates if not (ancestors.get(i, set()) & candidates)}
 
 在本地这个普通路径里，内部布尔值记录是否从管理者规则找到有效分配。假设已有分配为 `[1001]`，管理者都没有指定编号。函数可能返回 `false`，数组里却仍然有 1001。若你写的诊断工具见到 `false` 就打印“没分包”，这次会误报。也不要把可选的 `OutOverrideChunkList` 当成全量来源表。
 
-## 04　拿同一张图做三次预测
-
-回到 EX01。先看原来的边框，再复制一个隔离样本 `/Game/ChunkProbe/T_Seal`，用独立目录的两个 PrimaryAssetLabel 在 Explicit Assets 中直接选中它。固定 Always Cook，关闭目录选择和递归。确保 Label 能被扫描，没有其他启动引用，目标平台使用分包清单。先查两个分组间是否存在父子关系。
-
-| 批次 | 只变一件事 | 在去冗余前预测 | 看到什么就换方向 |
-| --- | --- | --- | --- |
-| A | 只让活动甲选中印章，ID 1001 | 1001 | 多了 0，查已有输入与启动集合 |
-| B | 活动乙也直接选中它，ID 1002 | 1001、1002 | 只剩一项，查两个管理者和观察位置 |
-| C | 将乙的编号改成 1001 | 1001 | 两个管理者仍可存在，编号合并 |
-
-每次保存后重新 Cook，抄下 `Existing → Managers → Before/After → Manifest`。把最终的文件列表另记一栏。若 B 中两个候选在返回时还在，成品里却只有一份，去 [EX06](EX06-chunk-manifests.md) 查后续分组。别在错误的阶段调参数。
-
-## 05　想清楚谁应该负责
-
-假设技术美术把所有 Label 的 Priority 都改成 10。两个直接选中印章的管理者还在，函数又逐个收集有效编号，究竟是哪一行会替你删掉第二个？
-
-在这段收集逻辑里找不到这样的通用裁决。要弄清为什么有些项目提高优先级确实有效，得再往前走一步，看看**管理者名单是怎么形成的**。
+</details>
 
 ---
 
 **Epic 资料**　[包的输入与输出 · 5.8](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UAssetManager/GetPackageChunkIds?application_version=5.8) · [管理者到分组 · 5.8](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UAssetManager/GetPrimaryAssetSetChunkIds?lang=en-US) · [Cook 结束时的分组 · 5.8](https://dev.epicgames.com/documentation/unreal-engine/API/Editor/UnrealEd/FAssetRegistryGenerator/FinalizeChunkIDs?application_version=5.8)
 
-源码相对 `Engine/`，实现细节取自本地 UE 5.7.4 分支静态阅读。链接标注查阅时的文档版本。[验证范围与复现实验](build-lab/README.md)
+源码路径从 `Engine/` 算起。按本地 UE 5.7.4 分支核对，其他分支可按函数名搜索。[验证范围与复现实验](build-lab/README.md)
 
 [← EX03](EX03-cook-roots-and-dependencies.md) · [Pak 总路线](PAK_SERIES.md) · [实验台](build-lab/README.md) · [EX05 →](EX05-primary-asset-label-rules.md)

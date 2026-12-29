@@ -1,31 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 562" width="1120" height="562" role="img" aria-labelledby="title desc">
-<title id="title">EX05　同一个“递归”，沿着两条不同的路</title><desc id="desc">目录子项可以被直接选中，目录外的引用需要另一条管理路径。</desc>
+<title id="title">EX05　按目录找图，和顺着材质找图</title><desc id="desc">A 目录内有一张无人使用的贴图。目录外的印章被材质引用，也可以手动选取。</desc>
 <rect x="0" y="0" width="1120" height="562" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
 <rect x="0" y="0" width="1120" height="100" rx="0" fill="#142f4b" stroke="none" stroke-width="1"/>
 <rect x="30" y="27" width="106" height="46" rx="9" fill="#91e4cf" stroke="none" stroke-width="1"/>
 <text x="83" y="59" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#142f4b">EX05</text>
-<text x="160" y="63" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="32" fill="#ffffff">同一个“递归”，沿着两条不同的路</text>
+<text x="160" y="63" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="32" fill="#ffffff">按目录找图，和顺着材质找图</text>
 <text x="1084" y="58" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="18" fill="#bcd1e3">PAK   /   LAB</text>
 <rect x="36" y="138" width="578" height="304" rx="18" fill="#e6effd" stroke="none" stroke-width="1"/>
-<text x="64" y="181" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#245387">目录 A  /  Label Assets in My Directory</text>
+<text x="64" y="181" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#245387">A  /  标签勾选了整个目录</text>
 <rect x="66" y="202" width="516" height="90" rx="14" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text x="324" y="242" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#142f4b">A/M_A</text>
-<text x="324" y="273" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">标签直接选中</text>
+<text x="324" y="273" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">集市摊位材质</text>
 <rect x="66" y="314" width="516" height="99" rx="14" fill="#ffffff" stroke="none" stroke-width="1"/>
 <text x="324" y="358.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#142f4b">A/Sub/T_Unused</text>
-<text x="324" y="389.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">子目录也在直接集合里</text>
+<text x="324" y="389.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">子目录也被选中</text>
 <rect x="763" y="201" width="323" height="92" rx="14" fill="#daf3ed" stroke="none" stroke-width="1"/>
 <text x="924.5" y="242" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#006c65">Outside/T_Seal</text>
 <text x="924.5" y="273" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">目录外的印章</text>
 <polyline points="582,247 763,247" stroke="#006c65" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="8 6"/>
 <polygon points="763,247 750,254 750,240" fill="#006c65"/>
 <text x="687" y="229" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="19" fill="#006c65">材质引用</text>
-<text x="919" y="165" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#006c65">Apply Recursively</text>
+<text x="919" y="165" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#006c65">沿着引用继续找</text>
 <polyline points="760,333 918,333 918,294" stroke="#97431b" stroke-width="3" fill="none" stroke-linejoin="round"/>
 <polygon points="918,294 925,307 911,307" fill="#97431b"/>
 <text x="921" y="378" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#97431b">Explicit Assets</text>
-<text x="921" y="411" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">也能直接指定此图</text>
+<text x="921" y="411" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">手动点名这张图</text>
 <rect x="30" y="480" width="1060" height="60" rx="10" fill="#e9f0f5" stroke="none" stroke-width="1"/>
 <rect x="30" y="480" width="7" height="60" rx="3" fill="#05867d" stroke="none" stroke-width="1"/>
-<text x="55" y="518" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#142f4b">关闭依赖递归后，目录里的子项仍可能被直接选中。</text>
+<text x="55" y="518" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#142f4b">关掉沿引用查找后，子目录里的图仍在目录范围里。</text>
 </svg>
