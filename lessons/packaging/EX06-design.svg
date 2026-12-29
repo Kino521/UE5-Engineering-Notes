@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 562" width="1120" height="562" role="img" aria-labelledby="title desc">
+<title id="title">EX06　一个交付组，两个物理卷</title><desc id="desc">同一组清单可以拆成多个物理文件，跨组重复要按完整目标路径核查。</desc>
+<rect x="0" y="0" width="1120" height="562" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1120" height="100" rx="0" fill="#142f4b" stroke="none" stroke-width="1"/>
+<rect x="30" y="27" width="106" height="46" rx="9" fill="#91e4cf" stroke="none" stroke-width="1"/>
+<text x="83" y="59" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#142f4b">EX06</text>
+<text x="160" y="63" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="32" fill="#ffffff">一个交付组，两个物理卷</text>
+<text x="1084" y="58" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="18" fill="#bcd1e3">PAK   /   LAB</text>
+<text x="36" y="155" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#006c65">逻辑分组 1001</text>
+<text x="36" y="192" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="22" fill="#425c71">共 17 MiB</text>
+<rect x="275" y="141" width="282" height="75" rx="5" fill="#006c65" stroke="none" stroke-width="1"/>
+<text x="416" y="186.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#ffffff">A   6 MiB</text>
+<rect x="562" y="141" width="188" height="75" rx="5" fill="#245387" stroke="none" stroke-width="1"/>
+<text x="656" y="186.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#ffffff">B   4 MiB</text>
+<rect x="755" y="141" width="329" height="75" rx="5" fill="#97431b" stroke="none" stroke-width="1"/>
+<text x="919.5" y="186.5" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#ffffff">C   7 MiB</text>
+<polyline points="410,218 410,268 218,268 218,322" stroke="#006c65" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<polygon points="218,322 211,309 225,309" fill="#006c65"/>
+<polyline points="661,218 661,286 461,286 461,322" stroke="#245387" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<polygon points="461,322 454,309 468,309" fill="#245387"/>
+<polyline points="919,218 919,268 812,268 812,322" stroke="#97431b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<polygon points="812,322 805,309 819,309" fill="#97431b"/>
+<rect x="36" y="323" width="496" height="86" rx="7" fill="#d2dee7" stroke="none" stroke-width="1"/>
+<rect x="588" y="323" width="496" height="86" rx="7" fill="#d2dee7" stroke="none" stroke-width="1"/>
+<rect x="41" y="328" width="290" height="76" rx="5" fill="#006c65" stroke="none" stroke-width="1"/>
+<text x="186" y="374" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#ffffff">A   6</text>
+<rect x="335" y="328" width="192" height="76" rx="5" fill="#245387" stroke="none" stroke-width="1"/>
+<text x="431" y="374" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#ffffff">B   4</text>
+<rect x="593" y="328" width="340" height="76" rx="5" fill="#97431b" stroke="none" stroke-width="1"/>
+<text x="763" y="374" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#ffffff">C   7</text>
+<text x="1008" y="374" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#425c71">余 3</text>
+<text x="283" y="449" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="21" fill="#425c71">卷 0　用量 10 / 10 MiB</text>
+<text x="836" y="449" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="21" fill="#425c71">卷 1　用量 7 / 10 MiB</text>
+<rect x="30" y="480" width="1060" height="60" rx="10" fill="#e9f0f5" stroke="none" stroke-width="1"/>
+<rect x="30" y="480" width="7" height="60" rx="3" fill="#05867d" stroke="none" stroke-width="1"/>
+<text x="55" y="518" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#142f4b">同组拆卷后不一定有重复条目。单个条目超过上限时要单独处理。</text>
+</svg>

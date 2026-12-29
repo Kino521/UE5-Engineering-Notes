@@ -1,6 +1,6 @@
 # Pak 分包实战 01 · 大厅和活动共用一张贴图，放哪个包？
 
-[Pak 路线](PAK_SERIES.md) · [← 134](134-pak-unmount-lifecycle.md) · [回到第一课](125-platform-file.md)
+[Pak 路线](PAK_SERIES.md) · [← 134](134-pak-unmount-lifecycle.md) · [EX02 · 从 UAT 到 UnrealPak →](EX02-uat-to-unrealpak.md) · [回到第一课](125-platform-file.md)
 
 建议 70 分钟 · 先修 125、126
 
@@ -139,6 +139,8 @@ foreach ($pak in $containers) {
 
 没有。软引用可以改变引用方式，首屏仍然立即请求那张图。可以单独做一张小缩略图随首包交付，活动安装完成后再请求原图。验证时把设备断网，记录首次请求原图的时间，确认它发生在活动可用之后。若缩略图本身又引用了原图，回到 Reference Viewer 重新检查。
 
+这次我们先选了边框随谁交付。[下一课](EX02-uat-to-unrealpak.md)把第 125 课的九个字节交给打包机，看看 UE 怎样把一次配置变成一行真正的写包指令。
+
 ## 源码与资料
 
 按 UE5.8 的接口研读，Epic 在线页可能默认显示更新版本。本文根据公开 API 与配置说明编写，未在你的引擎分支逐行核对，未执行 UE 构建与真机测试。
@@ -152,4 +154,4 @@ foreach ($pak in $containers) {
 
 **带走一个问题**　用一台没有活动包的设备离线启动，验证首屏的每一张图。
 
-[Pak 路线](PAK_SERIES.md) · [← 134](134-pak-unmount-lifecycle.md) · [回到第一课](125-platform-file.md)
+[Pak 路线](PAK_SERIES.md) · [← 134](134-pak-unmount-lifecycle.md) · [EX02 · 从 UAT 到 UnrealPak →](EX02-uat-to-unrealpak.md) · [回到第一课](125-platform-file.md)

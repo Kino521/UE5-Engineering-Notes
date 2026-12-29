@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 562" width="1120" height="562" role="img" aria-labelledby="title desc">
+<title id="title">EX07　8 MiB 的过场动画，谁多下载了一次</title><desc id="desc">把共享内容放进首包、两份可选包或按需公共包，三类玩家的下载量不同。</desc>
+<rect x="0" y="0" width="1120" height="562" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1120" height="100" rx="0" fill="#142f4b" stroke="none" stroke-width="1"/>
+<rect x="30" y="27" width="106" height="46" rx="9" fill="#91e4cf" stroke="none" stroke-width="1"/>
+<text x="83" y="59" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#142f4b">EX07</text>
+<text x="160" y="63" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="32" fill="#ffffff">8 MiB 的过场动画，谁多下载了一次</text>
+<text x="1084" y="58" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="18" fill="#bcd1e3">PAK   /   LAB</text>
+<text x="42" y="163" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#425c71">交付方式</text>
+<text x="42" y="194" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="19" fill="#425c71">从零安装一次</text>
+<text x="300" y="162" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">仅大厅</text>
+<text x="300" y="193" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="19" fill="#425c71">50%</text>
+<text x="470" y="162" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">仅地图</text>
+<text x="470" y="193" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="19" fill="#425c71">20%</text>
+<text x="640" y="162" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">仅活动</text>
+<text x="640" y="193" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="19" fill="#425c71">20%</text>
+<text x="810" y="162" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">两边都进</text>
+<text x="810" y="193" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="19" fill="#425c71">10%</text>
+<text x="980" y="162" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">均值</text>
+<text x="980" y="193" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="19" fill="#425c71">MiB</text>
+<rect x="31" y="211" width="1058" height="72" rx="9" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="48" y="256" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">A　放首包</text>
+<rect x="230" y="218" width="140" height="58" rx="7" fill="#ffecd9" stroke="none" stroke-width="1"/>
+<text x="300" y="256" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#97431b">58</text>
+<rect x="400" y="218" width="140" height="58" rx="7" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="470" y="256" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#425c71">94</text>
+<rect x="570" y="218" width="140" height="58" rx="7" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="640" y="256" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#425c71">78</text>
+<rect x="740" y="218" width="140" height="58" rx="7" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="810" y="256" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#425c71">114</text>
+<rect x="910" y="218" width="140" height="58" rx="7" fill="#e6effd" stroke="none" stroke-width="1"/>
+<text x="980" y="256" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#245387">74.8</text>
+<rect x="31" y="293" width="1058" height="72" rx="9" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="48" y="338" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">B　各一份</text>
+<rect x="230" y="300" width="140" height="58" rx="7" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="300" y="338" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#425c71">50</text>
+<rect x="400" y="300" width="140" height="58" rx="7" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="470" y="338" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#425c71">94</text>
+<rect x="570" y="300" width="140" height="58" rx="7" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="640" y="338" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#425c71">78</text>
+<rect x="740" y="300" width="140" height="58" rx="7" fill="#ffecd9" stroke="none" stroke-width="1"/>
+<text x="810" y="338" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#97431b">122</text>
+<rect x="910" y="300" width="140" height="58" rx="7" fill="#e6effd" stroke="none" stroke-width="1"/>
+<text x="980" y="338" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#245387">71.6</text>
+<rect x="31" y="375" width="1058" height="72" rx="9" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="48" y="420" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="23" fill="#142f4b">C　公共组</text>
+<rect x="230" y="382" width="140" height="58" rx="7" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="300" y="420" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#425c71">50</text>
+<rect x="400" y="382" width="140" height="58" rx="7" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="470" y="420" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#425c71">94</text>
+<rect x="570" y="382" width="140" height="58" rx="7" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="640" y="420" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#425c71">78</text>
+<rect x="740" y="382" width="140" height="58" rx="7" fill="#f0f4f8" stroke="none" stroke-width="1"/>
+<text x="810" y="420" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#425c71">114</text>
+<rect x="910" y="382" width="140" height="58" rx="7" fill="#daf3ed" stroke="none" stroke-width="1"/>
+<text x="980" y="420" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#006c65">70.8</text>
+<rect x="30" y="480" width="1060" height="60" rx="10" fill="#e9f0f5" stroke="none" stroke-width="1"/>
+<rect x="30" y="480" width="7" height="60" rx="3" fill="#05867d" stroke="none" stroke-width="1"/>
+<text x="55" y="518" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#142f4b">只有两边都进的玩家能从 B 改 C 省下 8 MiB，本例平均每人省 0.8 MiB。</text>
+</svg>

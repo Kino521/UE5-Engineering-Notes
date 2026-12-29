@@ -162,7 +162,9 @@
 
 [Pak 分包实战 01 · 大厅和活动共用一张贴图，放哪个包？](packaging/EX01-shared-asset-chunk-rules.md)
 
-[Pak 源码研读 · 第 125–134 课、分包加课与 Python 实验](packaging/PAK_SERIES.md)
+[Pak 构建系列 EX02–EX11](packaging/README.md) · [从 UAT 到 UnrealPak](packaging/EX02-uat-to-unrealpak.md) · [生成与验证补丁](packaging/EX08-generate-patch.md) · [实验台](packaging/build-lab/README.md)
+
+[Pak 源码研读 · 第 125–134 课、EX01–EX11 与实验](packaging/PAK_SERIES.md)
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -176,6 +178,21 @@
 | 132 | [有了 Pak，为什么还要引入 IoStore？](packaging/132-pak-iostore-zen-loader.md) | 已发布 · 2026-12-18 · 源码推演版 |
 | 133 | [给手游设计一套能回退的热更新系统](packaging/133-android-patch-rollback.md) · [实验记录](packaging/133-lab-record.md) | 已发布 · 2026-12-19 · 源码推演版 |
 | 134 | [玩家还在游戏里，怎么安全地换掉旧资源？](packaging/134-pak-unmount-lifecycle.md) · [实验记录](packaging/134-lab-record.md) | 已发布 · 2026-12-20 · 源码推演版 |
+
+### Pak 构建加课
+
+| 课次与实验 | 目标 |
+| --- | --- |
+| [EX02 · 按下打包，谁把这 9 个字节写进了 Pak？](packaging/EX02-uat-to-unrealpak.md) | 从 UAT 找到源文件、目标路径和 UnrealPak 响应文件 |
+| [EX03 · 编辑器里能看到海报，为什么 Cook 没带走它？](packaging/EX03-cook-roots-and-dependencies.md) | 沿请求来源与依赖，区分漏 Cook 和漏交付 |
+| [EX04 · 同一张贴图，谁给它写上了两个 Chunk ID？](packaging/EX04-asset-manager-chunk-ids.md) | 从 PackageName 追到管理者、已有归属和候选 Chunk |
+| [EX05 · 把 Priority 调到 100，为什么还会重复？](packaging/EX05-primary-asset-label-rules.md) | 拆开目录选择、依赖递归、Priority 与 CookRule 冲突 |
+| [EX06 · 明明只分了一组，为什么磁盘上有两个 Pak？](packaging/EX06-chunk-manifests.md) | 从 ChunkManifest 到响应文件，检查去重、拆卷和规则覆盖 |
+| [EX07 · 首包要再小 8 MiB，代价由谁来付？](packaging/EX07-delivery-layout.md) | 根据离线首屏和玩家路径选择公共包、地图包与活动包 |
+| [EX08 · 只改了一个字节，补丁怎么有 484 字节？](packaging/EX08-generate-patch.md) | 保存 Release，生成差异包，解释删除记录和同基线更新 |
+| [EX09 · 下载进度已经 100%，为什么活动按钮还不能点？](packaging/EX09-chunkdownloader.md) | 制作下载清单，区分缓存、挂载、加载与业务确认 |
+| [EX10 · Pak 清单里没有海报，补丁究竟改了什么？](packaging/EX10-iostore-patch.md) | 对照传统 Pak 与 IoStore 的构建输入、数据寻址和差异 |
+| [EX11 · 把补丁发到手机上，怎样证明能升级也能回退？](packaging/EX11-android-release-lab.md) | 串起离线首启、跨版本更新、故障恢复和发布验收 |
 
 ## 材质专项
 

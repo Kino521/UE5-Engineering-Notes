@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 562" width="1120" height="562" role="img" aria-labelledby="title desc">
+<title id="title">EX03　从地图出发，哪些资源有来路</title><desc id="desc">大厅引用边框，服务器下发的字符串没有在本例中形成指向海报的资产边。</desc>
+<rect x="0" y="0" width="1120" height="562" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1120" height="100" rx="0" fill="#142f4b" stroke="none" stroke-width="1"/>
+<rect x="30" y="27" width="106" height="46" rx="9" fill="#91e4cf" stroke="none" stroke-width="1"/>
+<text x="83" y="59" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="25" fill="#142f4b">EX03</text>
+<text x="160" y="63" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="32" fill="#ffffff">从地图出发，哪些资源有来路</text>
+<text x="1084" y="58" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="18" fill="#bcd1e3">PAK   /   LAB</text>
+<text x="34" y="150" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#006c65">A   /   从地图可达的资源</text>
+<rect x="33" y="176" width="256" height="102" rx="14" fill="#daf3ed" stroke="none" stroke-width="1"/>
+<text x="161" y="222" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#006c65">L_Start</text>
+<text x="161" y="253" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">启动地图</text>
+<rect x="426" y="176" width="258" height="102" rx="14" fill="#daf3ed" stroke="none" stroke-width="1"/>
+<text x="555" y="222" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#006c65">M_Lobby</text>
+<text x="555" y="253" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">大厅材质</text>
+<rect x="814" y="176" width="274" height="102" rx="14" fill="#daf3ed" stroke="none" stroke-width="1"/>
+<text x="951" y="222" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="24" fill="#006c65">T_Frame</text>
+<text x="951" y="253" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">共享边框</text>
+<polyline points="289,227 426,227" stroke="#006c65" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<polygon points="426,227 413,234 413,220" fill="#006c65"/>
+<polyline points="684,227 814,227" stroke="#006c65" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<polygon points="814,227 801,234 801,220" fill="#006c65"/>
+<text x="355" y="210" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">使用</text>
+<text x="750" y="210" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">采样</text>
+<text x="34" y="332" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#97431b">B   /   将原本孤立的海报显式加入</text>
+<rect x="33" y="355" width="321" height="94" rx="14" fill="#eef2f6" stroke="none" stroke-width="1"/>
+<text x="193.5" y="397" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#53677b">未来的服务器消息</text>
+<text x="193.5" y="428" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">本次构建不可见</text>
+<rect x="425" y="355" width="261" height="94" rx="14" fill="#ffecd9" stroke="none" stroke-width="1"/>
+<text x="555.5" y="397" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#97431b">目录或标签</text>
+<text x="555.5" y="428" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">提供新的入口</text>
+<rect x="814" y="355" width="274" height="94" rx="14" fill="#ffecd9" stroke="none" stroke-width="1"/>
+<text x="951" y="397" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#97431b">T_Poster</text>
+<text x="951" y="428" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">进入候选集合</text>
+<polyline points="686,402 814,402" stroke="#97431b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<polygon points="814,402 801,409 801,395" fill="#97431b"/>
+<text x="750" y="386" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="normal" font-size="20" fill="#425c71">请求</text>
+<rect x="30" y="480" width="1060" height="60" rx="10" fill="#e9f0f5" stroke="none" stroke-width="1"/>
+<rect x="30" y="480" width="7" height="60" rx="3" fill="#05867d" stroke="none" stroke-width="1"/>
+<text x="55" y="518" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, PingFang SC, Arial, sans-serif" font-weight="bold" font-size="22" fill="#142f4b">只在服务器出现的路径，需要构建阶段能看见的入口或依赖。</text>
+</svg>

@@ -1,6 +1,6 @@
 # Pak 源码研读 · 把 Version=1 改成 Version=2
 
-[课程总目录](../README.md) · [学习进度](../../PROGRESS.md) · [从第 125 课开始](125-platform-file.md)
+[课程总目录](../README.md) · [学习进度](../../PROGRESS.md) · [从第 125 课开始](125-platform-file.md) · [直接做构建实验](EX02-uat-to-unrealpak.md)
 
 玩家下载了更新，登录页却还显示 1。假设你负责从零设计这套系统，第一件事是找出哪一步还保留着旧值。我们从一个 19 字节的玩具容器开始，最后追到手机上的异步回调。
 
@@ -36,11 +36,32 @@
 | [133 · 在崩溃后恢复版本](133-android-patch-rollback.md) | 在哪一次写入之后才算更新成功？ |
 | [134 · 让旧资源安全退出](134-pak-unmount-lifecycle.md) | 最后到达的回调，应该更新谁？ |
 
-## 分包加课 · 回到构建端
+## 分包加课 · 从共享贴图开始
 
 | 课程 | 亲手解决的问题 |
 | --- | --- |
 | [EX01 · 决定共享资源随谁交付](EX01-shared-asset-chunk-rules.md) | 一张边框的三种交付成本 |
+
+## 构建和交付 · EX02–EX11
+
+现在反过来做一次发布。先跟着写入者准备文件，再让一张海报进入正确的分组，最后把 1.0 和 1.1 两批玩家送到同一份 1.2。**从 [EX02](EX02-uat-to-unrealpak.md) 开始**。每课约 75–90 分钟，构建等待另计。
+
+| 课次与实验 | 学完应能做到 |
+| --- | --- |
+| [EX02 · 按下打包，谁把这 9 个字节写进了 Pak？](EX02-uat-to-unrealpak.md) | 从 UAT 找到源文件、目标路径和 UnrealPak 响应文件 |
+| [EX03 · 编辑器里能看到海报，为什么 Cook 没带走它？](EX03-cook-roots-and-dependencies.md) | 沿请求来源与依赖，区分漏 Cook 和漏交付 |
+| [EX04 · 同一张贴图，谁给它写上了两个 Chunk ID？](EX04-asset-manager-chunk-ids.md) | 从 PackageName 追到管理者、已有归属和候选 Chunk |
+| [EX05 · 把 Priority 调到 100，为什么还会重复？](EX05-primary-asset-label-rules.md) | 拆开目录选择、依赖递归、Priority 与 CookRule 冲突 |
+| [EX06 · 明明只分了一组，为什么磁盘上有两个 Pak？](EX06-chunk-manifests.md) | 从 ChunkManifest 到响应文件，检查去重、拆卷和规则覆盖 |
+| [EX07 · 首包要再小 8 MiB，代价由谁来付？](EX07-delivery-layout.md) | 根据离线首屏和玩家路径选择公共包、地图包与活动包 |
+| [EX08 · 只改了一个字节，补丁怎么有 484 字节？](EX08-generate-patch.md) | 保存 Release，生成差异包，解释删除记录和同基线更新 |
+| [EX09 · 下载进度已经 100%，为什么活动按钮还不能点？](EX09-chunkdownloader.md) | 制作下载清单，区分缓存、挂载、加载与业务确认 |
+| [EX10 · Pak 清单里没有海报，补丁究竟改了什么？](EX10-iostore-patch.md) | 对照传统 Pak 与 IoStore 的构建输入、数据寻址和差异 |
+| [EX11 · 把补丁发到手机上，怎样证明能升级也能回退？](EX11-android-release-lab.md) | 串起离线首启、跨版本更新、故障恢复和发布验收 |
+
+[运行实验](build-lab/README.md) · [真实 UnrealPak 脚本](build-lab/real_pak.py) · [离线模型](build-lab/lab.py) · [项目验收表](build-lab/RECORD.md)
+
+独立 Win64 文本实验已建包、列清单并解包核对。八组离线模型与 22 项测试通过。项目 Cook、IoStore 实包、插件联网和 Android 真机仍需独立验收。源码实现以本地 5.7.4 分支静态阅读为据，API 与流程资料逐课标注版本。
 
 ## 先跑一次，再进引擎
 
@@ -63,9 +84,9 @@ python pak_walk.py Lab.test_128_path
 
 [131 清单工具](131-tool/pak_audit.py) · [132 双构建记录](132-lab-record.md) · [133 故障记录](133-lab-record.md) · [134 生命周期记录](134-lab-record.md)
 
-按 UE 5.8 公开接口与源码路径组织阅读。配图为教学示意，私有实现、实际调用顺序及定制分支差异需用本地源码和断点核对。Python 模型与清单工具的合成测试不能替代 UE 构建、性能采样或 Android 真机实验。
+第 125–134 课按 UE 5.8 公开接口与源码路径组织阅读。配图为教学示意，私有实现、实际调用顺序及定制分支差异需用本地源码和断点核对。Python 模型与清单工具的合成测试不能替代 UE 构建、性能采样或 Android 真机实验。
 
-## 十课共用的实验记录
+## 第 125–134 课共用的实验记录
 
 每次固定构建版本、设备、测试文件与测试轮次。先记录预测，再改变一个条件。若某项不可测，写明原因。不要把预测填进实测列。
 
