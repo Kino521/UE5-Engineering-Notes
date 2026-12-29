@@ -12,7 +12,7 @@
 
 [从第 125 课开始 · 假如让你从零发明 Pak](lessons/packaging/125-platform-file.md)
 
-[Pak 分包实战 01 · 大厅和活动共用一张贴图，放哪个包？](lessons/packaging/EX01-shared-asset-chunk-rules.md)
+[Pak EX01 · 雪山集市分包八课](lessons/packaging/EX01-shared-asset-chunk-rules.md)
 
 [雪山集市 · Pak 构建、分包与补丁 EX02–EX11](lessons/packaging/README.md) · [下载互动练习](https://github.com/Kino521/UE5-Engineering-Notes/raw/refs/heads/main/lessons/packaging/poster-lab.html) · [大厅按钮让首包多了 20 MB](lessons/packaging/EX02-uat-to-unrealpak.md) · [返场补丁里怎么没有海报？](lessons/packaging/EX08-generate-patch.md)
 

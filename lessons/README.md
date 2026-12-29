@@ -160,7 +160,7 @@
 
 ## Pak 专项
 
-[Pak 分包实战 01 · 大厅和活动共用一张贴图，放哪个包？](packaging/EX01-shared-asset-chunk-rules.md)
+[Pak EX01 · 雪山集市分包八课](packaging/EX01-shared-asset-chunk-rules.md)
 
 [雪山集市 · Pak 构建、分包与补丁 EX02–EX11](packaging/README.md) · [下载互动练习](https://github.com/Kino521/UE5-Engineering-Notes/raw/refs/heads/main/lessons/packaging/poster-lab.html) · [大厅按钮让首包多了 20 MB](packaging/EX02-uat-to-unrealpak.md) · [返场补丁里怎么没有海报？](packaging/EX08-generate-patch.md)
 

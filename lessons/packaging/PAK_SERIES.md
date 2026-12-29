@@ -36,9 +36,18 @@
 
 ## 分包加课 · 从共享贴图开始
 
+[EX01 八课目录](EX01-shared-asset-chunk-rules.md) · [配套视频](EX01-shared-asset-chunk-rules.md#配套视频) · [源码位置](EX01-shared-asset-chunk-rules.md#源码位置)
+
 | 课程 | 亲手解决的问题 |
 | --- | --- |
-| [EX01 · 大厅和集市都要金框，为什么只打一次？](EX01-shared-asset-chunk-rules.md) | [单步看数组怎么变](https://github.com/Kino521/UE5-Engineering-Notes/raw/refs/heads/main/lessons/packaging/ex01-chunk-walk.html) · [UE 操作](EX01-shared-asset-chunk-rules.md#在-ue-里做一遍) · [源码位置](EX01-shared-asset-chunk-rules.md#源码位置) · [视频](EX01-shared-asset-chunk-rules.md#配套视频) |
+| [EX01-01　假如让你设计一个游戏分包系统](EX01/01-design.md) | 同一张图放一份还是两份？用断网首启和下载量选方案。 |
+| [EX01-02　为什么 UE 需要 Asset Manager 和 Asset Registry](EX01/02-manager-and-registry.md) | 能搜到贴图，为什么还不知道该随哪个活动发？ |
+| [EX01-03　PrimaryAssetLabel 怎么创建、保存和读取](EX01/03-primary-asset-label.md) | 在两个标签里手选同一张图。跟着 Save 看路径和组号如何记下来。 |
+| [EX01-04　UE 如何建立资源之间的管理关系](EX01/04-management-database.md) | 拿着金框，为什么能查到两张需求单？动手取消一次勾选。 |
+| [EX01-05　从 Cook 入口追踪分包源码](EX01/05-cook-to-manifest.md) | 海报根本没做出来，还是做出来去了 0？找对 Cook 进程和断点。 |
+| [EX01-06　GetPackageChunkIds 逐行源码分析](EX01/06-get-package-chunk-ids.md) | 沿着一个数组单步，看两个函数怎样把名字变成组号。 |
+| [EX01-07　共享资源、优先级和父子分包规则](EX01/07-shared-rules.md) | 保持图片不动，改一个编号，再改变前置关系，比较三种结果。 |
+| [EX01-08　完整 UE 工程打包与结果验证](EX01/08-package-and-verify.md) | 打两次包，查明细和成品，最后让缺活动包的大厅真正跑起来。 |
 
 ## 五 · 给雪山集市打包、分包和更新
 

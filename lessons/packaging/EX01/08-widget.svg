@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-label="蓝图逻辑示意。点开集市后异步读取，完成后判断结果，成功才显示活动面板。">
+<title>只拿走集市包，大厅还能用吗？</title><desc>蓝图逻辑示意。点开集市后异步读取，完成后判断结果，成功才显示活动面板。</desc>
+<defs><marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3" viewBox="0 0 6 6"><path d="M0 0L6 3L0 6Z" fill="#667e90"/></marker></defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="560" rx="19" fill="#f2f6f8" stroke="none" stroke-width="1.5"/>
+<rect x="34" y="27" width="155" height="42" rx="21" fill="#122b42" stroke="none" stroke-width="1.5"/>
+<text x="111.5" y="56" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">EX01  /  08</text>
+<text x="213" y="60" font-size="32" fill="#122b42" font-weight="700" text-anchor="start">只拿走集市包，大厅还能用吗？</text>
+<rect x="35" y="109" width="271" height="339" rx="14" fill="#122b42" stroke="none" stroke-width="1.5"/>
+<text x="170" y="153" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">雪山大厅</text>
+<g transform="translate(120,184) scale(1.7)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="171" y="243" font-size="21" fill="#865009" font-weight="700" text-anchor="middle">头像</text>
+<rect x="58" y="324" width="224" height="72" rx="14" fill="#fff1ce" stroke="none" stroke-width="1.5"/>
+<text x="170" y="369" font-size="24" fill="#865009" font-weight="700" text-anchor="middle">打开雪山集市</text>
+<rect x="376" y="111" width="324" height="106" rx="14" fill="#e8f1fd" stroke="none" stroke-width="1.5"/>
+<text x="538" y="159" font-size="25" fill="#275ca0" font-weight="700" text-anchor="middle">Async Load Asset</text>
+<text x="538" y="191" font-size="20" fill="#275ca0" font-weight="500" text-anchor="middle">软引用指向 T_Poster</text>
+<path d="M306 355H338V163H366" stroke="#667e90" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M537 218V286" stroke="#667e90" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="620" y="258" font-size="22" fill="#465f72" font-weight="600" text-anchor="middle">Completed</text>
+<rect x="376" y="298" width="324" height="120" rx="14" fill="#ffffff" stroke="#cbdae3" stroke-width="1.5"/>
+<text x="538" y="353" font-size="25" fill="#122b42" font-weight="700" text-anchor="middle">拿到可用的纹理了吗？</text>
+<text x="538" y="385" font-size="20" fill="#122b42" font-weight="500" text-anchor="middle">检查加载结果与类型</text>
+<path d="M700 337H736V195H780" stroke="#667e90" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="700" y="231" width="71" height="42" rx="21" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="735.5" y="260" font-size="21" fill="#086856" font-weight="700" text-anchor="middle">是</text>
+<path d="M700 387H780" stroke="#667e90" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="706" y="363" width="65" height="42" rx="21" fill="#ffe8df" stroke="none" stroke-width="1.5"/>
+<text x="738.5" y="392" font-size="21" fill="#963c36" font-weight="700" text-anchor="middle">否</text>
+<rect x="792" y="111" width="251" height="167" rx="14" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<g transform="translate(887,130) scale(0.9833333333333333)">
+<rect x="0" y="0" width="60" height="60" rx="9" fill="#203f73" stroke="none" stroke-width="1.5"/>
+<circle cx="43" cy="15" r="8" fill="#ffeab2"/>
+<path d="M1 43L20 14L38 36L45 28L59 47V51H1Z" stroke="none" stroke-width="1" fill="#88b5df" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 29L20 14L31 28L22 25L18 30L17 25Z" stroke="none" stroke-width="1" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2 50L23 40L35 43L58 40V50Q58 58 52 58H8Q2 58 2 50Z" stroke="none" stroke-width="1" fill="#e4f5ff" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="917" y="226" font-size="23" fill="#086856" font-weight="700" text-anchor="middle">显示海报和金框</text>
+<text x="917" y="255" font-size="20" fill="#086856" font-weight="500" text-anchor="middle">打开活动面板</text>
+<rect x="792" y="316" width="251" height="132" rx="14" fill="#ffe8df" stroke="none" stroke-width="1.5"/>
+<text x="917" y="372" font-size="23" fill="#963c36" font-weight="700" text-anchor="middle">提示资源未就绪</text>
+<text x="917" y="412" font-size="21" fill="#963c36" font-weight="500" text-anchor="middle">留在大厅</text>
+<rect x="34" y="483" width="1012" height="56" rx="11" fill="#122b42" stroke="none" stroke-width="1.5"/>
+<text x="540" y="520" font-size="24" fill="#ffffff" font-weight="600" text-anchor="middle">关游戏后再换包，分别冷启动。只断开网络无法排除海报已在本地。</text>
+</g></svg>

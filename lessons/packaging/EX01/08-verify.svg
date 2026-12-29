@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="528" viewBox="0 0 1080 528" role="img" aria-label="分组结果对照示意。A 的零组放金框，B 在 1001 与 1002 都有金框。海报一直随 1001。">
+<title>两次打包，只改大厅单上的编号</title><desc>分组结果对照示意。A 的零组放金框，B 在 1001 与 1002 都有金框。海报一直随 1001。</desc>
+<defs><marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3" viewBox="0 0 6 6"><path d="M0 0L6 3L0 6Z" fill="#667e90"/></marker></defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="528" rx="19" fill="#f2f6f8" stroke="none" stroke-width="1.5"/>
+<rect x="34" y="27" width="155" height="42" rx="21" fill="#122b42" stroke="none" stroke-width="1.5"/>
+<text x="111.5" y="56" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">EX01  /  08</text>
+<text x="213" y="60" font-size="32" fill="#122b42" font-weight="700" text-anchor="start">两次打包，只改大厅单上的编号</text>
+<text x="38" y="114" font-size="21" fill="#465f72" font-weight="500" text-anchor="start">预期清单   /   只列实验的两张图，其他文件省略。</text>
+<rect x="34" y="143" width="1012" height="138" rx="14" fill="#ffffff" stroke="#cbdae3" stroke-width="1.5"/>
+<rect x="57" y="165" width="210" height="42" rx="21" fill="#fff1ce" stroke="none" stroke-width="1.5"/>
+<text x="162" y="194" font-size="22" fill="#865009" font-weight="700" text-anchor="middle">A　大厅 0</text>
+<text x="65" y="245" font-size="22" fill="#465f72" font-weight="500" text-anchor="start">集市依赖 0</text>
+<path d="M297 163v98" stroke="#cbdae3" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="410" y="186" font-size="22" fill="#122b42" font-weight="700" text-anchor="middle">pakchunk0</text>
+<g transform="translate(386,206) scale(0.8666666666666667)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M540 163v98" stroke="#cbdae3" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="653" y="186" font-size="22" fill="#122b42" font-weight="700" text-anchor="middle">pakchunk1001</text>
+<g transform="translate(629,206) scale(0.8666666666666667)">
+<rect x="0" y="0" width="60" height="60" rx="9" fill="#203f73" stroke="none" stroke-width="1.5"/>
+<circle cx="43" cy="15" r="8" fill="#ffeab2"/>
+<path d="M1 43L20 14L38 36L45 28L59 47V51H1Z" stroke="none" stroke-width="1" fill="#88b5df" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 29L20 14L31 28L22 25L18 30L17 25Z" stroke="none" stroke-width="1" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2 50L23 40L35 43L58 40V50Q58 58 52 58H8Q2 58 2 50Z" stroke="none" stroke-width="1" fill="#e4f5ff" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M783 163v98" stroke="#cbdae3" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="896" y="186" font-size="22" fill="#122b42" font-weight="700" text-anchor="middle">pakchunk1002</text>
+<text x="896" y="243" font-size="21" fill="#465f72" font-weight="500" text-anchor="middle">无此组</text>
+<rect x="34" y="300" width="1012" height="138" rx="14" fill="#ffffff" stroke="#cbdae3" stroke-width="1.5"/>
+<rect x="57" y="322" width="210" height="42" rx="21" fill="#e8f1fd" stroke="none" stroke-width="1.5"/>
+<text x="162" y="351" font-size="22" fill="#275ca0" font-weight="700" text-anchor="middle">B　大厅 1002</text>
+<text x="65" y="402" font-size="22" fill="#465f72" font-weight="500" text-anchor="start">可各自安装</text>
+<path d="M297 320v98" stroke="#cbdae3" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="410" y="343" font-size="22" fill="#122b42" font-weight="700" text-anchor="middle">pakchunk0</text>
+<text x="410" y="400" font-size="21" fill="#465f72" font-weight="500" text-anchor="middle">无实验图</text>
+<path d="M540 320v98" stroke="#cbdae3" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="653" y="343" font-size="22" fill="#122b42" font-weight="700" text-anchor="middle">pakchunk1001</text>
+<g transform="translate(672,363) scale(0.8666666666666667)">
+<rect x="0" y="0" width="60" height="60" rx="9" fill="#203f73" stroke="none" stroke-width="1.5"/>
+<circle cx="43" cy="15" r="8" fill="#ffeab2"/>
+<path d="M1 43L20 14L38 36L45 28L59 47V51H1Z" stroke="none" stroke-width="1" fill="#88b5df" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 29L20 14L31 28L22 25L18 30L17 25Z" stroke="none" stroke-width="1" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2 50L23 40L35 43L58 40V50Q58 58 52 58H8Q2 58 2 50Z" stroke="none" stroke-width="1" fill="#e4f5ff" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(588,363) scale(0.8666666666666667)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M783 320v98" stroke="#cbdae3" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="896" y="343" font-size="22" fill="#122b42" font-weight="700" text-anchor="middle">pakchunk1002</text>
+<g transform="translate(872,363) scale(0.8666666666666667)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="34" y="451" width="1012" height="56" rx="11" fill="#122b42" stroke="none" stroke-width="1.5"/>
+<text x="540" y="488" font-size="24" fill="#ffffff" font-weight="600" text-anchor="middle">两次都在 1001 找到海报。金框的份数变化，来自交付条件的变化。</text>
+</g></svg>

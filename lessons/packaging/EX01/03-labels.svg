@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="635" viewBox="0 0 1080 635" role="img" aria-label="标签详情字段示意。大厅 0，集市 1001，都明确选择同一路径的 T_Frame。">
+<title>在两张标签上选中同一个金框</title><desc>标签详情字段示意。大厅 0，集市 1001，都明确选择同一路径的 T_Frame。</desc>
+<defs><marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3" viewBox="0 0 6 6"><path d="M0 0L6 3L0 6Z" fill="#667e90"/></marker></defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="635" rx="19" fill="#f2f6f8" stroke="none" stroke-width="1.5"/>
+<rect x="34" y="27" width="155" height="42" rx="21" fill="#122b42" stroke="none" stroke-width="1.5"/>
+<text x="111.5" y="56" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">EX01  /  03</text>
+<text x="213" y="60" font-size="32" fill="#122b42" font-weight="700" text-anchor="start">在两张标签上选中同一个金框</text>
+<text x="37" y="106" font-size="21" fill="#465f72" font-weight="500" text-anchor="start">字段示意图   /   Rules 下填写组号和优先级，在 Explicit Assets 右侧点 + 选图。</text>
+<rect x="34" y="130" width="493" height="403" rx="14" fill="#ffffff" stroke="#cbdae3" stroke-width="1.5"/>
+<rect x="53" y="147" width="260" height="42" rx="21" fill="#fff1ce" stroke="none" stroke-width="1.5"/>
+<text x="183" y="176" font-size="23" fill="#865009" font-weight="700" text-anchor="middle">PAL_Lobby   大厅</text>
+<text x="58" y="232" font-size="24" fill="#122b42" font-weight="500" text-anchor="start">Chunk ID</text>
+<rect x="280" y="200" width="220" height="44" rx="14" fill="#fff1ce" stroke="none" stroke-width="1.5"/>
+<text x="390" y="230" font-size="26" fill="#865009" font-weight="700" text-anchor="middle">0</text>
+<text x="58" y="279" font-size="22" fill="#465f72" font-weight="500" text-anchor="start">Priority</text>
+<text x="389" y="279" font-size="23" fill="#122b42" font-weight="600" text-anchor="middle">1</text>
+<text x="58" y="319" font-size="22" fill="#465f72" font-weight="500" text-anchor="start">Apply Recursively</text>
+<text x="389" y="319" font-size="21" fill="#122b42" font-weight="600" text-anchor="middle">关闭</text>
+<path d="M57 340h449" stroke="#cbdae3" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="58" y="378" font-size="24" fill="#122b42" font-weight="700" text-anchor="start">Explicit Assets</text>
+<text x="464" y="378" font-size="21" fill="#465f72" font-weight="600" text-anchor="middle">1 项</text>
+<g transform="translate(66,398) scale(0.7666666666666667)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="137" y="430" font-size="24" fill="#865009" font-weight="700" text-anchor="start">T_Frame</text>
+<rect x="553" y="130" width="493" height="403" rx="14" fill="#ffffff" stroke="#cbdae3" stroke-width="1.5"/>
+<rect x="572" y="147" width="260" height="42" rx="21" fill="#e8f1fd" stroke="none" stroke-width="1.5"/>
+<text x="702" y="176" font-size="23" fill="#275ca0" font-weight="700" text-anchor="middle">PAL_Fair   集市</text>
+<text x="577" y="232" font-size="24" fill="#122b42" font-weight="500" text-anchor="start">Chunk ID</text>
+<rect x="799" y="200" width="220" height="44" rx="14" fill="#e8f1fd" stroke="none" stroke-width="1.5"/>
+<text x="909" y="230" font-size="26" fill="#275ca0" font-weight="700" text-anchor="middle">1001</text>
+<text x="577" y="279" font-size="22" fill="#465f72" font-weight="500" text-anchor="start">Priority</text>
+<text x="908" y="279" font-size="23" fill="#122b42" font-weight="600" text-anchor="middle">1</text>
+<text x="577" y="319" font-size="22" fill="#465f72" font-weight="500" text-anchor="start">Apply Recursively</text>
+<text x="908" y="319" font-size="21" fill="#122b42" font-weight="600" text-anchor="middle">关闭</text>
+<path d="M576 340h449" stroke="#cbdae3" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="577" y="378" font-size="24" fill="#122b42" font-weight="700" text-anchor="start">Explicit Assets</text>
+<text x="983" y="378" font-size="21" fill="#465f72" font-weight="600" text-anchor="middle">2 项</text>
+<g transform="translate(585,398) scale(0.7666666666666667)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="656" y="430" font-size="24" fill="#865009" font-weight="700" text-anchor="start">T_Frame</text>
+<g transform="translate(585,466) scale(0.7666666666666667)">
+<rect x="0" y="0" width="60" height="60" rx="9" fill="#203f73" stroke="none" stroke-width="1.5"/>
+<circle cx="43" cy="15" r="8" fill="#ffeab2"/>
+<path d="M1 43L20 14L38 36L45 28L59 47V51H1Z" stroke="none" stroke-width="1" fill="#88b5df" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 29L20 14L31 28L22 25L18 30L17 25Z" stroke="none" stroke-width="1" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2 50L23 40L35 43L58 40V50Q58 58 52 58H8Q2 58 2 50Z" stroke="none" stroke-width="1" fill="#e4f5ff" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="656" y="499" font-size="24" fill="#275ca0" font-weight="700" text-anchor="start">T_Poster</text>
+<rect x="34" y="558" width="1012" height="56" rx="11" fill="#122b42" stroke="none" stroke-width="1.5"/>
+<text x="540" y="595" font-size="24" fill="#ffffff" font-weight="600" text-anchor="middle">两张单都要选  /Game/PakLab/Art/T_Frame  这一份资产，不需要复制贴图。</text>
+</g></svg>

@@ -18,7 +18,7 @@
 
 ## 想弄明白哪一步，就从哪一课读
 
-第一次接触分包，先读 [EX01 · 大厅和集市共用一张金框](EX01-shared-asset-chunk-rules.md)。[单步演示](https://github.com/Kino521/UE5-Engineering-Notes/raw/refs/heads/main/lessons/packaging/ex01-chunk-walk.html) 能让你看到同一张图的组号为什么先有两个，最后只留一个。也可以对照 [UE 操作](EX01-shared-asset-chunk-rules.md#在-ue-里做一遍) 和 [官方视频时间点](EX01-shared-asset-chunk-rules.md#配套视频)。
+第一次接触分包，先读 [EX01 · 雪山集市分包八课](EX01-shared-asset-chunk-rules.md)。从 [设计两份需求单](EX01/01-design.md) 开始，亲手试试 [金框归谁管](https://github.com/Kino521/UE5-Engineering-Notes/raw/refs/heads/main/lessons/packaging/EX01/04-lab.html)，再 [逐行追两个函数](EX01/06-get-package-chunk-ids.md)，最后 [打两次包并做大厅验收](EX01/08-package-and-verify.md)。每课都附有[配套视频](EX01-shared-asset-chunk-rules.md#配套视频)。
 
 第 125 课问游戏怎么读到文件。EX02 从同一个问题往回找，看看谁把文件装进去。
 

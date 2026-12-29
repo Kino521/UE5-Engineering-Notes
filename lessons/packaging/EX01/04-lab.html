@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EX01-04　谁把金框写进了需求单？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#f1f5f8;color:#152f43}
+main{width:min(100% - 32px,1000px);margin:24px auto 38px}
+header{background:#132e46;border-radius:18px;color:white;padding:24px 28px}
+header small{color:#ffd990;font-weight:bold;letter-spacing:1.2px}
+h1{font-size:clamp(23px,4vw,34px);margin:8px 0 6px;line-height:1.35}
+p{margin:6px 0}
+header p{color:#dfebf3}
+h2{font-size:20px;margin:2px 0 14px}
+h3{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+section{border:1px solid #cfdee7;border-radius:16px;background:white;padding:20px;min-width:0}
+form,.controls{margin:0;display:flex;flex-wrap:wrap;gap:10px}
+button,select,input{font:inherit;accent-color:#086856;color:inherit;cursor:pointer}
+button,select{border:1px solid #b3c9d7;border-radius:9px;background:#fff;padding:8px 12px;font-weight:600;max-width:100%}
+button:hover,button:focus-visible{border-color:#096856;background:#e1f4ee}
+input{width:20px;height:20px;margin:0}
+button:first-child{background:#086856;color:#fff;border-color:#086856}
+label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:7px 0}
+.order{padding:15px;border-radius:12px;background:#fff4da}
+.fair{background:#e9f1ff;margin-top:14px}
+.muted,footer{color:#50667a;font-size:14px}
+label.mode{margin-top:8px;flex-wrap:wrap}
+.rule{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+hr{border:none;border-top:1px solid #dbe4ec;margin:14px 0}
+strong{font-size:18px}
+.frame,.snow{display:inline-block;width:32px;height:32px;flex-shrink:0;border-radius:8px;vertical-align:middle}
+.frame{border:5px double #b57613;background:#fff7e5;box-shadow:inset 0 0 0 1px #ffdfa6}
+.snow{background:radial-gradient(circle at 70% 27%,#fff4ce 0 12%,transparent 13%),linear-gradient(135deg,transparent 48%,#a2c9e8 49%) 0 100%/56% 74% no-repeat,linear-gradient(45deg,#e5f5ff 44%,transparent 45%) 100% 100%/46% 76% no-repeat,#254574}
+.row{display:grid;grid-template-columns:106px 1fr;gap:8px;margin:5px 0;font-size:15px}
+.row span{color:#546d81}
+output,code{overflow-wrap:anywhere;font-weight:600}
+output.ids{color:#076853;font-size:17px}
+#explain{padding:14px 16px;border-left:4px solid #0e7a66;background:#e4f5f0;border-radius:7px;margin:16px 0 8px}
+footer{margin:12px 2px;overflow-wrap:anywhere}
+a{color:#185d97}
+@media(max-width:715px){.grid{grid-template-columns:minmax(0,1fr)}section,header{padding:16px}main{width:calc(100% - 20px);margin-top:10px}.row{grid-template-columns:87px minmax(0,1fr)}.controls{gap:6px}button{font-size:14px;padding:8px}}
+</style>
+<main>
+<header><small>雪山集市　/　EX01-04　管理关系实验</small>
+<h1>谁把金框写进了需求单？</h1>
+<p>先猜一下。取消集市对金框的勾选，哪些数值会变？哪些会留在原地？</p></header>
+<div class="grid">
+<section>
+<h2>①　编辑两张需求单</h2>
+<div class="order">
+<div class="rule"><strong>大厅 · PAL_Lobby</strong><span id="lobbyId"></span></div>
+<label><input type="checkbox" id="lFrame" checked><i class="frame"></i>金框　T_Frame</label>
+<label><input type="checkbox" id="lPoster"><i class="snow"></i>海报　T_Poster</label>
+</div>
+<div class="order fair">
+<div class="rule"><strong>集市 · PAL_Fair</strong><span>1001 组</span></div>
+<label><input type="checkbox" id="fFrame" checked><i class="frame"></i>金框　T_Frame</label>
+<label><input type="checkbox" id="fPoster" checked><i class="snow"></i>海报　T_Poster</label>
+</div>
+<label class="mode">分组条件
+<select id="mode">
+<option value="A">A　大厅随首包发</option>
+<option value="B">B　两张单互相独立</option>
+<option value="C">C　集市依赖 1002</option>
+</select></label>
+<p id="rule" class="muted"></p>
+</section>
+<section aria-live="polite">
+<h2>②　换到仓库，按图反查</h2>
+<div id="out"></div>
+<div id="explain"></div>
+<p class="muted">本页算到分组函数结束。空数组表示这一步没有给号，后续 Cook 清单还有兜底处理。</p>
+</section></div>
+<section>
+<h2>③　试试只改一个条件</h2>
+<div class="controls"><button id="reset">恢复两张单</button><button id="one">集市取消金框</button><button id="both">两个活动各带一份</button><button id="parent">改成前后依赖</button></div>
+<p id="compare" role="status"></p>
+</section>
+<footer>离线教学模拟。假设只有这两张直接点名的标签，入口没有已有组号，不处理递归、启动分配、编号映射或文件规则。不会读取或修改 UE 工程。
+<a href="https://github.com/Kino521/UE5-Engineering-Notes/blob/main/lessons/packaging/EX01/04-management-database.md">回到第 4 课</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const fmt=list=>'['+list.join(', ')+']';
+const fields=['lFrame','lPoster','fFrame','fPoster'];
+function calc(asset,mode){
+ const lobby=mode==='A'?0:1002;
+ const refs=[['l','PAL_Lobby',lobby],['f','PAL_Fair',1001]].filter(r=>el(r[0]+asset).checked);
+ const ids=Array.from(new Set(refs.map(r=>r[2]))).sort((a,b)=>a-b);
+ const parents={0:[],1002:[0],1001:mode==='C'?[1002,0]:[0]};
+ const kept=ids.filter(id=>!parents[id].some(p=>ids.includes(p)));
+ return {names:refs.map(r=>r[1]),ids,kept};
+}
+function render(){
+ const mode=el('mode').value;
+ el('lobbyId').textContent=(mode==='A'?'0':'1002')+' 组';
+ el('rule').textContent={A:'1001 依赖 0。只有 0 已经带的物品，集市才能省。',B:'把大厅单当作滑雪场单。1001 和 1002 都依赖 0，彼此没有先后要求。',C:'现在规定先有 1002 才能安装 1001。只有在实际交付时做到这一点，才可复用。'}[mode];
+ const values=['Frame','Poster'].map(a=>calc(a,mode));
+ el('out').innerHTML=values.map((v,i)=>{
+  const rows=[['管理者',v.names.join('、')||'无'],['取出组号',fmt(v.ids)],['去重后',fmt(v.kept)]];
+  return '<h3><i class="'+(i?'snow':'frame')+'"></i>'+(i?'海报 T_Poster':'金框 T_Frame')+'</h3>'+
+   rows.map(([k,s],j)=>'<div class="row"><span>'+k+'</span><output data-key="'+i+'-'+j+'" class="'+(j===2?'ids':'')+'">'+s+'</output></div>').join('')+(i?'':'<hr>');
+ }).join('');
+ const v=values[0];
+ el('explain').textContent=v.ids.length===0?'没人手选金框，函数这一步没有给号。':v.ids.length===1?'只有一张单写了金框。保留它的编号，不会自动补进父组。':v.kept.length===2?'两边都点名要金框，谁也不能保证另一边先到，所以两份都留。':'两边都点名要金框，前置组 '+v.kept[0]+' 保证先到且已带金框，所以可以省掉 1001 中的副本。';
+ el('compare').textContent='金框有 '+v.names.length+' 位管理者，保留 '+v.kept.length+' 个组号。海报有 '+values[1].names.length+' 位管理者，保留 '+values[1].kept.length+' 个组号。';
+}
+function preset(mode,include=true){
+ fields.forEach((id,i)=>el(id).checked=[true,false,include,true][i]);el('mode').value=mode;render();
+}
+[...fields,'mode'].forEach(id=>el(id).addEventListener('change',render));
+el('reset').onclick=()=>preset('A');el('one').onclick=()=>preset('A',false);
+el('both').onclick=()=>preset('B');el('parent').onclick=()=>preset('C');render();
+</script></html>

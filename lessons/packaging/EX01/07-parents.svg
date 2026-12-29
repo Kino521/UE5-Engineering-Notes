@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="607" viewBox="0 0 1080 607" role="img" aria-label="三个条件对照。首包提供时保留零，兄弟组都要，指定 1002 为前置时保留 1002。">
+<title>省掉一份金框，靠的是谁先到</title><desc>三个条件对照。首包提供时保留零，兄弟组都要，指定 1002 为前置时保留 1002。</desc>
+<defs><marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3" viewBox="0 0 6 6"><path d="M0 0L6 3L0 6Z" fill="#667e90"/></marker></defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="607" rx="19" fill="#f2f6f8" stroke="none" stroke-width="1.5"/>
+<rect x="34" y="27" width="155" height="42" rx="21" fill="#122b42" stroke="none" stroke-width="1.5"/>
+<text x="111.5" y="56" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">EX01  /  07</text>
+<text x="213" y="60" font-size="32" fill="#122b42" font-weight="700" text-anchor="start">省掉一份金框，靠的是谁先到</text>
+<rect x="32" y="101" width="330" height="411" rx="14" fill="#ffffff" stroke="#cbdae3" stroke-width="1.5"/>
+<text x="197" y="146" font-size="25" fill="#122b42" font-weight="700" text-anchor="middle">A    首包提供</text>
+<path d="M197 226V285" stroke="#8195a3" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="136" y="182" width="122" height="50" rx="10" fill="#fff1ce" stroke="#dfb25c" stroke-width="1.5"/>
+<g transform="translate(152,191) scale(0.5166666666666667)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="218" y="215" font-size="22" fill="#865009" font-weight="700" text-anchor="middle">0</text>
+<rect x="136" y="281" width="122" height="50" rx="10" fill="#fff1ce" stroke="#dfb25c" stroke-width="1.5"/>
+<g transform="translate(152,290) scale(0.5166666666666667)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="218" y="314" font-size="22" fill="#865009" font-weight="700" text-anchor="middle">1001</text>
+<text x="197" y="415" font-size="21" fill="#465f72" font-weight="500" text-anchor="middle">0 已有，所以集市省一份</text>
+<rect x="55" y="442" width="284" height="42" rx="21" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="197" y="471" font-size="22" fill="#086856" font-weight="700" text-anchor="middle">留下  [0]</text>
+<rect x="374" y="101" width="330" height="411" rx="14" fill="#ffffff" stroke="#cbdae3" stroke-width="1.5"/>
+<text x="539" y="146" font-size="25" fill="#122b42" font-weight="700" text-anchor="middle">B    两边独立</text>
+<path d="M539 226V253H461V285M539 253H617V285" stroke="#8195a3" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="478" y="182" width="122" height="50" rx="10" fill="#eef2f6" stroke="#cbdae3" stroke-width="1.5"/>
+<text x="539" y="215" font-size="22" fill="#465f72" font-weight="700" text-anchor="middle">0</text>
+<rect x="400" y="281" width="122" height="50" rx="10" fill="#fff1ce" stroke="#dfb25c" stroke-width="1.5"/>
+<g transform="translate(416,290) scale(0.5166666666666667)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="482" y="314" font-size="22" fill="#865009" font-weight="700" text-anchor="middle">1001</text>
+<rect x="556" y="281" width="122" height="50" rx="10" fill="#fff1ce" stroke="#dfb25c" stroke-width="1.5"/>
+<g transform="translate(572,290) scale(0.5166666666666667)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="638" y="314" font-size="22" fill="#865009" font-weight="700" text-anchor="middle">1002</text>
+<text x="539" y="415" font-size="21" fill="#465f72" font-weight="500" text-anchor="middle">只有共同的父组还不够</text>
+<rect x="397" y="442" width="284" height="42" rx="21" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="539" y="471" font-size="22" fill="#086856" font-weight="700" text-anchor="middle">留下  [1001, 1002]</text>
+<rect x="716" y="101" width="330" height="411" rx="14" fill="#ffffff" stroke="#cbdae3" stroke-width="1.5"/>
+<text x="881" y="146" font-size="25" fill="#122b42" font-weight="700" text-anchor="middle">C    滑雪场先到</text>
+<path d="M881 213v126" stroke="#8195a3" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="820" y="167" width="122" height="50" rx="10" fill="#eef2f6" stroke="#cbdae3" stroke-width="1.5"/>
+<text x="881" y="200" font-size="22" fill="#465f72" font-weight="700" text-anchor="middle">0</text>
+<rect x="820" y="246" width="122" height="50" rx="10" fill="#fff1ce" stroke="#dfb25c" stroke-width="1.5"/>
+<g transform="translate(836,255) scale(0.5166666666666667)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="902" y="279" font-size="22" fill="#865009" font-weight="700" text-anchor="middle">1002</text>
+<rect x="820" y="325" width="122" height="50" rx="10" fill="#fff1ce" stroke="#dfb25c" stroke-width="1.5"/>
+<g transform="translate(836,334) scale(0.5166666666666667)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="902" y="358" font-size="22" fill="#865009" font-weight="700" text-anchor="middle">1001</text>
+<text x="881" y="415" font-size="21" fill="#465f72" font-weight="500" text-anchor="middle">1001 依赖 1002</text>
+<rect x="739" y="442" width="284" height="42" rx="21" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="881" y="471" font-size="22" fill="#086856" font-weight="700" text-anchor="middle">留下  [1002]</text>
+<rect x="34" y="530" width="1012" height="56" rx="11" fill="#122b42" stroke="none" stroke-width="1.5"/>
+<text x="540" y="567" font-size="24" fill="#ffffff" font-weight="600" text-anchor="middle">上方是前置组。小金框标出哪些组提出了需求，底部是去重后的名单。</text>
+</g></svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="547" viewBox="0 0 1080 547" role="img" aria-label="大厅标签点名金框。集市标签点名金框和海报，反过来金框找到两个管理者，海报找到一个。">
+<title>同样三条记录，调过头来查</title><desc>大厅标签点名金框。集市标签点名金框和海报，反过来金框找到两个管理者，海报找到一个。</desc>
+<defs><marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3" viewBox="0 0 6 6"><path d="M0 0L6 3L0 6Z" fill="#667e90"/></marker></defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="547" rx="19" fill="#f2f6f8" stroke="none" stroke-width="1.5"/>
+<rect x="34" y="27" width="155" height="42" rx="21" fill="#122b42" stroke="none" stroke-width="1.5"/>
+<text x="111.5" y="56" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">EX01  /  04</text>
+<text x="213" y="60" font-size="32" fill="#122b42" font-weight="700" text-anchor="start">同样三条记录，调过头来查</text>
+<text x="41" y="127" font-size="25" fill="#465f72" font-weight="700" text-anchor="start">拿着标签找资产</text>
+<text x="435" y="127" font-size="25" fill="#465f72" font-weight="700" text-anchor="start">登记三对关系</text>
+<text x="730" y="127" font-size="25" fill="#465f72" font-weight="700" text-anchor="start">拿着资产找管理者</text>
+<rect x="34" y="157" width="305" height="100" rx="14" fill="#fff1ce" stroke="none" stroke-width="1.5"/>
+<text x="58" y="201" font-size="25" fill="#865009" font-weight="700" text-anchor="start">PAL_Lobby</text>
+<text x="58" y="234" font-size="21" fill="#865009" font-weight="500" text-anchor="start">大厅需要金框</text>
+<rect x="34" y="283" width="305" height="151" rx="14" fill="#e8f1fd" stroke="none" stroke-width="1.5"/>
+<text x="58" y="329" font-size="25" fill="#275ca0" font-weight="700" text-anchor="start">PAL_Fair</text>
+<text x="58" y="365" font-size="21" fill="#275ca0" font-weight="500" text-anchor="start">集市需要金框</text>
+<text x="58" y="402" font-size="21" fill="#275ca0" font-weight="500" text-anchor="start">还需要一张海报</text>
+<rect x="720" y="157" width="325" height="152" rx="14" fill="#ffffff" stroke="#cbdae3" stroke-width="1.5"/>
+<g transform="translate(742,177) scale(0.9166666666666666)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="822" y="213" font-size="27" fill="#122b42" font-weight="700" text-anchor="start">T_Frame</text>
+<text x="742" y="278" font-size="24" fill="#865009" font-weight="700" text-anchor="start">大厅</text>
+<text x="814" y="278" font-size="24" fill="#465f72" font-weight="500" text-anchor="start">＋</text>
+<text x="859" y="278" font-size="24" fill="#275ca0" font-weight="700" text-anchor="start">集市</text>
+<rect x="720" y="334" width="325" height="100" rx="14" fill="#ffffff" stroke="#cbdae3" stroke-width="1.5"/>
+<g transform="translate(742,357) scale(0.9166666666666666)">
+<rect x="0" y="0" width="60" height="60" rx="9" fill="#203f73" stroke="none" stroke-width="1.5"/>
+<circle cx="43" cy="15" r="8" fill="#ffeab2"/>
+<path d="M1 43L20 14L38 36L45 28L59 47V51H1Z" stroke="none" stroke-width="1" fill="#88b5df" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 29L20 14L31 28L22 25L18 30L17 25Z" stroke="none" stroke-width="1" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2 50L23 40L35 43L58 40V50Q58 58 52 58H8Q2 58 2 50Z" stroke="none" stroke-width="1" fill="#e4f5ff" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="822" y="377" font-size="24" fill="#122b42" font-weight="700" text-anchor="start">T_Poster</text>
+<text x="822" y="411" font-size="22" fill="#275ca0" font-weight="700" text-anchor="start">集市</text>
+<path d="M342 205H707" stroke="#667e90" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M342 320H410C444 320 441 265 479 265H707" stroke="#667e90" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M342 392H707" stroke="#667e90" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="442" y="184" width="173" height="42" rx="21" fill="#fff1ce" stroke="none" stroke-width="1.5"/>
+<text x="528.5" y="213" font-size="21" fill="#865009" font-weight="700" text-anchor="middle">大厅 · 金框</text>
+<rect x="479" y="244" width="173" height="42" rx="21" fill="#e8f1fd" stroke="none" stroke-width="1.5"/>
+<text x="565.5" y="273" font-size="21" fill="#275ca0" font-weight="700" text-anchor="middle">集市 · 金框</text>
+<rect x="442" y="371" width="173" height="42" rx="21" fill="#e8f1fd" stroke="none" stroke-width="1.5"/>
+<text x="528.5" y="400" font-size="21" fill="#275ca0" font-weight="700" text-anchor="middle">集市 · 海报</text>
+<rect x="34" y="470" width="1012" height="56" rx="11" fill="#122b42" stroke="none" stroke-width="1.5"/>
+<text x="540" y="507" font-size="24" fill="#ffffff" font-weight="600" text-anchor="middle">反查金框时找到了两张订单。订单上的组号，要到下一次查询才会读。</text>
+</g></svg>

@@ -117,7 +117,7 @@
 | 渲染 | [122](lessons/rendering/122-rhi-vulkan.md) | RHI、Vulkan、提交与同步 | 未确认 |
 | 渲染 | [123](lessons/rendering/123-gpu-resource-lifetime-fence.md) | Render Fence、GPU Fence、资源回收 | 未确认 |
 | 渲染 | [124](lessons/rendering/124-gpu-upload-dynamic-buffer.md) | Upload、动态分配、数据版本与安全复用 | 未确认 |
-| Pak 加课 | [Pak 分包实战 01 · 大厅和活动共用一张贴图，放哪个包？](lessons/packaging/EX01-shared-asset-chunk-rules.md) | PrimaryAssetLabel、共享依赖、Cook 分组与离线首启 | 未确认 |
+| Pak 加课 | [Pak EX01 · 雪山集市分包八课](lessons/packaging/EX01-shared-asset-chunk-rules.md) | EX01-01 至 08 已发布 · 标签、管理关系、分组源码与打包对照，UE 工程验收待实测 | 未确认 |
 | Pak 构建加课 | [EX02](lessons/packaging/EX02-uat-to-unrealpak.md) | 把大厅缩略图和活动大图分开，再跟 UAT 看海报怎么写进 Pak | 未确认 |
 | Pak 构建加课 | [EX03](lessons/packaging/EX03-cook-roots-and-dependencies.md) | 查出哪条引用让海报进入 Cook，补上服务器才知道的图 | 未确认 |
 | Pak 构建加课 | [EX04](lessons/packaging/EX04-asset-manager-chunk-ids.md) | 用两条独立玩法追踪同一枚印章的 Chunk ID | 未确认 |

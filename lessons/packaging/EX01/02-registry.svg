@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="505" viewBox="0 0 1080 505" role="img" aria-label="登记表记录资产，活动清单描述谁需要它。海报只在集市单上。">
+<title>找到海报以后，还差一条发放规则</title><desc>登记表记录资产，活动清单描述谁需要它。海报只在集市单上。</desc>
+<defs><marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3" viewBox="0 0 6 6"><path d="M0 0L6 3L0 6Z" fill="#667e90"/></marker></defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="505" rx="19" fill="#f2f6f8" stroke="none" stroke-width="1.5"/>
+<rect x="34" y="27" width="155" height="42" rx="21" fill="#122b42" stroke="none" stroke-width="1.5"/>
+<text x="111.5" y="56" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">EX01  /  02</text>
+<text x="213" y="60" font-size="32" fill="#122b42" font-weight="700" text-anchor="start">找到海报以后，还差一条发放规则</text>
+<rect x="34" y="102" width="493" height="317" rx="14" fill="#ffffff" stroke="#cbdae3" stroke-width="1.5"/>
+<rect x="35" y="103" width="491" height="73" rx="14" fill="#e8f1fd" stroke="none" stroke-width="1.5"/>
+<text x="57" y="150" font-size="26" fill="#275ca0" font-weight="700" text-anchor="start">资产目录  ·  Asset Registry</text>
+<rect x="553" y="102" width="493" height="317" rx="14" fill="#ffffff" stroke="#cbdae3" stroke-width="1.5"/>
+<rect x="554" y="103" width="491" height="73" rx="14" fill="#dff5ef" stroke="none" stroke-width="1.5"/>
+<text x="576" y="150" font-size="26" fill="#086856" font-weight="700" text-anchor="start">活动需求  ·  Asset Manager</text>
+<g transform="translate(60,202) scale(1.0666666666666667)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(60,316) scale(1.0666666666666667)">
+<rect x="0" y="0" width="60" height="60" rx="9" fill="#203f73" stroke="none" stroke-width="1.5"/>
+<circle cx="43" cy="15" r="8" fill="#ffeab2"/>
+<path d="M1 43L20 14L38 36L45 28L59 47V51H1Z" stroke="none" stroke-width="1" fill="#88b5df" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 29L20 14L31 28L22 25L18 30L17 25Z" stroke="none" stroke-width="1" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2 50L23 40L35 43L58 40V50Q58 58 52 58H8Q2 58 2 50Z" stroke="none" stroke-width="1" fill="#e4f5ff" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="148" y="226" font-size="26" fill="#122b42" font-weight="700" text-anchor="start">T_Frame    金框</text>
+<text x="148" y="263" font-size="21" fill="#465f72" font-weight="500" text-anchor="start">Texture2D     /Game/PakLab/Art</text>
+<rect x="579" y="205" width="156" height="42" rx="21" fill="#fff1ce" stroke="none" stroke-width="1.5"/>
+<text x="657" y="234" font-size="22" fill="#865009" font-weight="700" text-anchor="middle">大厅  0</text>
+<g transform="translate(791,194) scale(1.0333333333333334)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="791" y="282" font-size="21" fill="#465f72" font-weight="500" text-anchor="start">金框</text>
+<text x="148" y="344" font-size="26" fill="#122b42" font-weight="700" text-anchor="start">T_Poster    海报</text>
+<text x="148" y="381" font-size="21" fill="#465f72" font-weight="500" text-anchor="start">Texture2D     /Game/PakLab/Art</text>
+<rect x="579" y="329" width="156" height="42" rx="21" fill="#e8f1fd" stroke="none" stroke-width="1.5"/>
+<text x="657" y="358" font-size="22" fill="#275ca0" font-weight="700" text-anchor="middle">集市  1001</text>
+<g transform="translate(791,310) scale(1.0333333333333334)">
+<rect x="2" y="2" width="56" height="56" rx="12" fill="#fff9ec" stroke="#b37614" stroke-width="4"/>
+<rect x="7" y="7" width="46" height="46" rx="9" fill="#fff9ec" stroke="#ecb449" stroke-width="3"/>
+<path d="M30 0L36 7L30 14L24 7Z" stroke="#b37614" stroke-width="2" fill="#ffd77b" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(890,310) scale(1.0333333333333334)">
+<rect x="0" y="0" width="60" height="60" rx="9" fill="#203f73" stroke="none" stroke-width="1.5"/>
+<circle cx="43" cy="15" r="8" fill="#ffeab2"/>
+<path d="M1 43L20 14L38 36L45 28L59 47V51H1Z" stroke="none" stroke-width="1" fill="#88b5df" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 29L20 14L31 28L22 25L18 30L17 25Z" stroke="none" stroke-width="1" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2 50L23 40L35 43L58 40V50Q58 58 52 58H8Q2 58 2 50Z" stroke="none" stroke-width="1" fill="#e4f5ff" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="791" y="400" font-size="21" fill="#465f72" font-weight="500" text-anchor="start">金框  ＋  海报</text>
+<path d="M57 294H502M576 294H1018" stroke="#cbdae3" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="34" y="428" width="1012" height="56" rx="11" fill="#122b42" stroke="none" stroke-width="1.5"/>
+<text x="540" y="465" font-size="24" fill="#ffffff" font-weight="600" text-anchor="middle">两张图可以放在同一个文件夹，发给玩家的时机由游戏需求决定。</text>
+</g></svg>
