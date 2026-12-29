@@ -38,7 +38,7 @@
 
 | 课程 | 亲手解决的问题 |
 | --- | --- |
-| [EX01 · 决定共享资源随谁交付](EX01-shared-asset-chunk-rules.md) | 一张边框的三种交付成本 |
+| [EX01 · 大厅和集市都要金框，为什么只打一次？](EX01-shared-asset-chunk-rules.md) | [单步看数组怎么变](https://github.com/Kino521/UE5-Engineering-Notes/raw/refs/heads/main/lessons/packaging/ex01-chunk-walk.html) · [UE 操作](EX01-shared-asset-chunk-rules.md#在-ue-里做一遍) · [源码位置](EX01-shared-asset-chunk-rules.md#源码位置) · [视频](EX01-shared-asset-chunk-rules.md#配套视频) |
 
 ## 五 · 给雪山集市打包、分包和更新
 

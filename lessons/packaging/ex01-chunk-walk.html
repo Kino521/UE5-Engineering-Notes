@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EX01｜一张金框，两个标签</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#17364a;font:16px/1.6 "Microsoft YaHei",system-ui,sans-serif}main{max-width:1070px;margin:auto;padding:23px 28px}button{font:inherit;cursor:pointer;color:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;background:#e6ebe9}button:hover:enabled{filter:brightness(.96)}button:focus-visible{outline:3px solid #bc592d;outline-offset:2px}button:disabled{opacity:.46;cursor:default}header,.row,.actions,footer,.choices,.crumb{display:flex;align-items:center;gap:12px;justify-content:space-between}.brand{font-weight:bold;color:#166453;display:flex;align-items:center;gap:12px}.brand svg{width:39px;height:39px}.brand b{color:#23404c}.quiet{color:#5b6a70;font-size:14px}#reset{background:transparent;padding:5px;font-size:14px;text-decoration:underline}header{border-bottom:1px solid #ced6d0;padding-bottom:12px}h1{margin:19px 0 5px;font-size:clamp(24px,3.8vw,35px);line-height:1.35}p{margin:0}#intro{color:#526471;margin-bottom:15px}.choices{gap:6px;display:grid;grid-template-columns:repeat(4,1fr)}.choices button{background:#e5e9e3;font-size:15px}.choices [aria-pressed=true],.primary{color:white;background:#156953}.board{display:grid;grid-template-columns: 0.97fr 1.1fr;gap:16px;margin-top:16px;align-items:start}.card{min-width:0;padding:19px;border:1px solid #d6ded8;border-radius:18px;background:#fffefa}.panel{background:#163548;color:#fff;border-radius:14px;padding:16px 19px}.card h2{margin:0 0 6px;font-size:21px;line-height:1.4}code{font-family:Consolas,monospace;overflow-wrap:anywhere}.panel p{color:#c6deda;font-size:14px}.panel output{display:block;color:#ffe19f;font:700 38px/1.55 Consolas,monospace}.asset{font-size:15px;background:#e7efe9;color:#196857;border-radius:6px;padding:4px 9px}.manager{background:#f2f4ef;color:#354d56;display:flex;justify-content:space-between;align-items:center;gap:7px;padding:8px 12px;border-left:4px solid transparent;border-radius:8px;font-size:14px;margin-top:6px}.manager strong{font-size:15px}.manager.live{color:#914016;border-color:#d18a48;background:#fff0dc}.manager.done{color:#18634f;background:#e7f3ed}.manager .id{font:bold 19px/1.3 Consolas,monospace}.smallhead{font-size:14px;font-weight:700;margin:15px 0 6px}.call{padding:11px 12px;border:1px solid #e2e7df;border-radius:10px;background:#f9f9f4;word-break:break-word;font-size:14px}.call code{display:block;color:#135d4e;font-size:16px;font-weight:bold}.source{font-size:13px;color:#596875;overflow-wrap:anywhere}.why{border-left:4px solid #d99743;margin:15px 0 0;padding:0 0 0 12px;font-size:15px;color:#455967}.why b{display:block;color:#81431c}.crumb{margin:0 0 10px;color:#166453;font-size:14px;font-weight:bold}.dots{height:6px;background:#e4ebe3;flex:1;border-radius:7px;overflow:hidden}.dots div{height:100%;background:#1a7964}#stepTitle{font-size:23px}.explain{margin:10px 0 16px;min-height:77px}.actions{gap:10px;margin-top:19px}.actions button{font-size:15px;min-height:47px}.primary{flex:1}.files{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0;color:#455867;font-size:14px}.files span{display:inline-block;background:#edf1ed;padding:6px 9px;border-radius:7px}.files span.yes{background:#156953;color:white}.files i{font-style:normal}.watch{font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:7px;margin-top:11px}#existing{font-weight:700}.note{margin-top:9px;font-size:14px;color:#52636d}footer{border-top:1px solid #d1d9d2;padding-top:11px;margin-top:14px;color:#5b6a70;font-size:13px}footer a{color:#155f4e;white-space:nowrap}.visually{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.caseTitle{margin:0;font-size:16px}#flag{font-family:Consolas,monospace;color:#ffd58a;font-weight:bold}
+@media(max-width:730px){main{padding:15px 12px}.board{grid-template-columns:1fr;gap:10px}.card{padding:13px}.choices{grid-template-columns:1fr 1fr}.choices button{font-size:14px;padding:7px 4px}header{gap:6px}.brand{font-size:14px;gap:5px}.brand svg{width:30px;height:30px}#intro{font-size:14px}#stepTitle{font-size:19px}.explain{min-height:0;font-size:15px}.manager{padding:7px}.smallhead{margin-top:9px}.panel{padding:12px 14px}.panel output{font-size:32px}.card h2{font-size:18px}.source,.quiet{font-size:12px}.actions button{padding:8px 10px}.actions{margin-top:14px}.why{font-size:14px}.call code{font-size:14px}footer{flex-wrap:wrap}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#daa55c" stroke-width="7"/><rect x="11" y="11" width="42" height="42" rx="6" fill="none" stroke="#c49352" stroke-width="2"/></svg><span>雪山集市　<b>EX01 · 看懂分包</b></span></div><button id="reset">从头看</button></header>
+<h1 id="question"></h1><p id="intro"></p>
+<div class="choices" aria-label="选择要跟踪的资源"><button>大厅和集市的金框</button><button>集市海报</button><button>两个活动的印章</button><button>已有编号的特例</button></div>
+<div class="board">
+<section class="card">
+<div class="row"><h2>这次只看一张图</h2><code class="asset" id="name"></code></div>
+<div class="panel"><p>调用者的 TargetChunks</p><output id="array" aria-live="polite"></output><p id="alias"></p><div class="row"><p>函数返回的 bool</p><span id="flag"></span></div></div>
+<div class="watch"><span>调用前已有的编号</span><code id="existing"></code></div>
+<div class="smallhead">哪些标签选了它？</div><div id="labels"></div>
+<div class="smallhead">Cook 这一步把它记进哪份清单？</div>
+<div class="files" id="files"></div><p class="note" id="manifest"></p>
+</section>
+<section class="card" aria-live="polite">
+<div class="crumb"><span id="counter"></span><div class="dots"><div id="bar"></div></div><span id="part"></span></div>
+<h2 id="stepTitle"></h2><p class="explain" id="what"></p>
+<div class="call"><div class="quiet">对应源码 · UE 5.7.4</div><code id="fn"></code><div class="source" id="loc"></div></div>
+<div class="why"><b id="whyTitle">为什么要这一步？</b><p id="why"></p></div>
+<div class="actions"><button id="prev">上一步</button><button class="primary" id="next">下一步</button></div>
+</section>
+</div>
+<footer><span>教学模拟 · 用左右方向键也能走。为方便观察，固定标签顺序。默认 0 是两个活动的父组。</span><a href="https://github.com/Kino521/UE5-Engineering-Notes/blob/main/lessons/packaging/EX01-shared-asset-chunk-rules.md" target="_blank" rel="noopener noreferrer">回到讲义</a></footer>
+</main>
+<script>
+const $=s=>document.getElementById(s);
+const choices=[...document.querySelectorAll('.choices button')];
+const cases=[
+ {file:'T_Frame',label:'金框',question:'两处都画金框，手机要下几份？',intro:'大厅一启动就要显示头像框。进入集市领奖时，还要用同一张图。按「下一步」看数组是怎么填的。',known:[],rules:[['PAL_Lobby','大厅',0],['PAL_Fair','集市',1001]],result:'大厅先带上金框，之后集市直接用它。划掉 1001 只影响这张图，整个集市依然要打包。'},
+ {file:'T_Poster',label:'海报',question:'海报只在活动里出现，还会进首包吗？',intro:'只有集市的标签指定了这张图。这里没有启动引用，也没有其他分配。',known:[],rules:[['PAL_Fair','集市',1001]],result:'首包的名单上没有海报。要是大厅也想画它，得改需求或先准备缩略图。'},
+ {file:'T_Seal',label:'印章',question:'集市和雪道都能单独玩，印章怎么分？',intro:'有的玩家只去滑雪，有的玩家只逛集市。两个活动都需要印章，大厅没有这张图。',known:[],rules:[['PAL_Fair','集市',1001],['PAL_Ski','雪道',1002]],result:'谁都不能假设玩家已经装了另一个活动。这个例子中两份清单会各写一次印章。'},
+ {file:'T_Preassigned',label:'贴图',question:'返回 false，怎么还有一个编号？',intro:'假设在调用之前，Cook 已经查到这张图分给 1001。管理它的标签没有指定新的编号。',known:[1001],rules:[['PAL_Unset','未指定',-1]],result:'函数没从管理者规则里读到有效编号，返回 false。已有的 1001 仍留在数组里，调用者照样登记。'}
+];
+const fmt=xs=>'['+xs.join(', ')+']';
+function trace(c){
+ const out=[],steps=[],am='AssetManager.cpp',gen='AssetRegistryGenerator.cpp',dep='ChunkDependencyInfo.cpp';
+ let found=false;
+ const add=(phase,title,what,fn,loc,why,live=-1,ret=null,posted=false)=>steps.push({phase,title,what,fn,loc,why,live,ret,posted,values:[...out]});
+ add('准备','Cook 拿出一张空表','轮到处理'+c.file+'。调用者新建 TargetChunks，留着记录这张图会去哪几组。','CalculateChunkIdsAndAssignToManifest',gen+' · 929、968–971','一个活动要用很多张图，一张图也可能被好几个活动用。每处理一张图，都要重新记一次。');
+ out.push(...c.known);
+ add('第一个函数','先抄下已经有的编号',c.known.length?'传进来的 ExistingChunkList 里已经有 1001。把它写进 OutChunkList。':'ExistingChunkList 为空，没有要抄的编号。现在表还是空的。','GetPackageChunkIds',am+' · 5095–5098','调用者可能已经查到手工分配或启动包的编号。这里的 & 表示引用，OutChunkList 和 TargetChunks 指同一张表。');
+ add('第一个函数','反过来找，谁选了这张图？','查到 '+c.rules.map(r=>r[0]).join(' 和 ')+'。现在拿到的是标签的名字，还没读它们的分组编号。','GetPackageManagers',am+' · 5119–5122、4097–4098','标签上写着它选了哪些图。处理具体一张图时要反向查，资产注册表事先记下的管理关系正好派上用场。');
+ c.rules.forEach(([r,where,id],i)=>{
+  const before=fmt(out);
+  if(id!==-1){if(!out.includes(id))out.push(id);found=true}
+  add('第二个函数',id<0?'标签没有填编号':'读'+where+'标签，看到 '+id,r+' 的 Chunk ID 是 '+id+'。'+(id<0?'跳过这条规则，已经写过的编号还在。':'把这个号记下来。数组从 '+before+' 变成 '+fmt(out)+'。'),'GetPrimaryAssetSetChunkIds',am+' · 5130–5154',id<0?'−1 表示这张标签没有指定组。它不会清空别人已经做好的分配。':'一个标签负责一组内容。只要读标签的规则，就能知道整组准备放在哪儿。碰到同一个编号时只记一次。',i);
+ });
+ const before=fmt(out);
+ if(out.includes(0))for(let i=out.length-1;i>=0;i--)if(out[i]!==0)out.splice(i,1);
+ const removed=fmt(out)!==before;
+ add('第二个函数',removed?'已有首包那一份，可以划掉 1001':'没有可以划掉的编号',removed?'这里 1001 依赖 0。因为 0 已经在这张图的分组名单里，'+before+' 变成 '+fmt(out)+'。':'0 不在这张图的名单里。'+(out.length>1?'1001 和 1002 也不互相依赖。':'')+'保留 '+fmt(out)+'。','RemoveRedundantChunks',am+' · 5160 → '+dep+' · 146–159','有共同的父组，和父组已经带了这张图，是两件不同的事。这个函数只去掉多余的编号。');
+ add('检查输出','回到调用者，看看两个结果','函数返回 '+String(found)+'。原来的 TargetChunks 现在是 '+fmt(out)+'。数组在函数里已经被改好了。','GetPackageChunkIds → 调用方',am+' · 5162、5122 → '+gen+' · 971',found?'这里的 true 表明从管理者的规则中找到了编号。实际分给哪几组，还得看数组。':'这里的 false 表明管理者没有给出有效编号。它不会抹掉调用前已经有的 1001。',-1,found);
+ add('填写清单','逐个读编号，登记'+c.label,'Cook 遍历 '+fmt(out)+'，把 '+c.file+' 记进 '+out.join('、')+' 号组。一共登记 '+out.length+' 次。','AddPackageToManifest',gen+' · 976–978、2497–2512',c.result,-1,found,true);
+ return steps
+}
+let mode=0,idx=0,frames=[];
+function put(k,v){$(k).textContent=v}
+function render(){
+ const c=cases[mode],s=frames[idx];
+ choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)));
+ put('name',c.file);put('question',c.question);put('intro',c.intro);
+ put('array',fmt(s.values));put('alias',idx===0?'刚创建，现在还没有填编号。':s.ret===null?'函数里用的名字是 OutChunkList':'回到调用方，名字仍叫 TargetChunks');
+ put('flag',s.ret===null?'还没返回':String(s.ret));put('existing',fmt(c.known));
+ $('labels').innerHTML=c.rules.map(([r,w,id],i)=>'<div class="manager '+(i===s.live?'live':(idx>2+i?'done':''))+'"><span><strong>'+w+'</strong>　<code>'+r+'</code></span><span class="id">'+id+'</span></div>').join('');
+ $('files').innerHTML=[0,1001,1002].map(id=>'<span class="'+(s.posted&&s.values.includes(id)?'yes':'')+'">'+id+' 组'+(s.posted&&s.values.includes(id)?' ✓':'')+'</span>').join('');
+ put('manifest',s.posted?'登记完毕。接下来还要核对最终产物。':'当前只算编号，还没填清单。');
+ put('counter','第 '+(idx+1)+' / '+frames.length+' 步');$('bar').style.width=((idx+1)/frames.length*100)+'%';put('part',s.phase);
+ put('stepTitle',s.title);put('what',s.what);put('fn',s.fn);put('loc',s.loc);put('why',s.why);
+ put('whyTitle',s.posted?'回到游戏里':'为什么要这一步？');
+ $('prev').disabled=idx===0;put('next',s.posted?'切换到'+cases[(mode+1)%cases.length].label+' →':'下一步 →');
+}
+function choose(i){mode=i;idx=0;frames=trace(cases[i]);render()}
+function move(n){if(idx+n===frames.length){choose((mode+1)%cases.length);return}idx=Math.max(idx+n,0);render()}
+choices.forEach((b,i)=>b.onclick=()=>choose(i));$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('reset').onclick=()=>choose(mode);
+document.addEventListener('keydown',e=>{if(e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
+choose(0);
+</script>
+</body></html>

@@ -18,7 +18,9 @@
 
 ## 想弄明白哪一步，就从哪一课读
 
-前半段跟着玩家看画面，后半段点开折叠栏看 UE 源码和工程做法。第 125 课问游戏怎么读到文件。EX02 从同一个问题往回找，看看谁把文件装进去。
+第一次接触分包，先读 [EX01 · 大厅和集市共用一张金框](EX01-shared-asset-chunk-rules.md)。[单步演示](https://github.com/Kino521/UE5-Engineering-Notes/raw/refs/heads/main/lessons/packaging/ex01-chunk-walk.html) 能让你看到同一张图的组号为什么先有两个，最后只留一个。也可以对照 [UE 操作](EX01-shared-asset-chunk-rules.md#在-ue-里做一遍) 和 [官方视频时间点](EX01-shared-asset-chunk-rules.md#配套视频)。
+
+第 125 课问游戏怎么读到文件。EX02 从同一个问题往回找，看看谁把文件装进去。
 
 | 你在游戏里碰到的问题 | 打开讲义能做什么 |
 | --- | --- |
