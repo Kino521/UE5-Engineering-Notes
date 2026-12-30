@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="510" viewBox="0 0 900 510" role="img" aria-label="圆环坐标与UI绘制职责示意">
+<rect width="900" height="510" rx="14" fill="#152233"/>
+<g font-family="sans-serif" fill="#e2e8f0" font-size="18"><text x="30" y="36" font-size="24">圆环不是101张图片：一个规则 + 一个进度</text>
+<rect x="36" y="64" width="320" height="320" fill="#1e293b" stroke="#64748b"/><circle cx="196" cy="224" r="123" fill="none" stroke="#475569" stroke-width="36"/><path d="M196 101 A123 123 0 0 1 196 347" fill="none" stroke="#eab84d" stroke-width="36"/><path d="M36 224 H356 M196 64 V384" stroke="#94a3b8" stroke-dasharray="5 6"/><circle cx="196" cy="224" r="4" fill="white"/><text x="207" y="219" font-size="15">中心</text><text x="205" y="86" font-size="16">0 / 12点</text><text x="292" y="218" font-size="16">0.25</text><text x="204" y="374" font-size="16">0.5</text><text x="45" y="218" font-size="16">0.75</text><text x="38" y="411">Progress = 0.5 → 右半圈亮</text>
+<rect x="430" y="63" width="425" height="62" rx="9" fill="#274561"/><text x="642" y="89" text-anchor="middle">UMG：Slider → MID.Progress</text><text x="642" y="110" text-anchor="middle" font-size="15">业务数值更新，不重编 Shader</text>
+<rect x="430" y="155" width="425" height="62" rx="9" fill="#334155"/><text x="642" y="181" text-anchor="middle">UImage / Brush → SImage</text><text x="642" y="202" text-anchor="middle" font-size="15">资源引用、布局、绘制描述</text>
+<rect x="430" y="247" width="425" height="62" rx="9" fill="#334155"/><text x="642" y="273" text-anchor="middle">Slate 元素 → 批次与绑定</text><text x="642" y="294" text-anchor="middle" font-size="15">组织绘制，而不是业务逻辑</text>
+<rect x="430" y="339" width="425" height="62" rx="9" fill="#3c4232"/><text x="642" y="365" text-anchor="middle">GPU：UI Shader</text><text x="642" y="386" text-anchor="middle" font-size="15">距离决定环，角度决定亮暗</text>
+<g stroke="#cbd5e1" stroke-width="2" fill="none"><path d="M642 217 V247 M636 239 L642 247 L648 239 M642 309 V339 M636 331 L642 339 L648 331"/><path d="M855 94 H877 V370 H855" stroke-dasharray="5 4"/></g>
+<text x="30" y="474" font-size="16" fill="#94a3b8">中文自绘教学示意，非真实截图；虚线表示参数数据路径，不是固定调用栈。</text></g></svg>

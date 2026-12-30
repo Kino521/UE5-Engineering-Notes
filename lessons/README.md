@@ -200,7 +200,7 @@
 
 [材质加课 EX01 · 我只改了左边的颜色，为什么右边也变了？](materials/EX01-two-cubes-one-material.md)（已发布，独立实验）。
 
-[材质专项 M01–M12 · 从两个立方体到一座材质展厅](materials/MATERIAL_SERIES.md)。计划在 Pak 第 134 课后连续讲授，预计主线 135–146。M01–M10 已发布，M11–M12 待发布。
+[材质专项 M01–M12 · 从两个立方体到一座材质展厅](materials/MATERIAL_SERIES.md)。计划在 Pak 第 134 课后连续讲授，预计主线 135–146。M01–M11 已发布，M12 待发布。
 
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
@@ -214,6 +214,7 @@
 | 142 / M08 | [调颜色很快，换个开关怎么开始编译了？](materials/142-static-switch.md) | 已发布 · 2026-12-27 |
 | 143 / M09 | [一千个立方体共用材质，绘制次数会是多少？](materials/143-material-instancing-draw-calls.md) | 已发布 · 2026-12-28 |
 | 144 / M10 | [电脑上流畅，手机进入展厅却掉帧，先查哪一层？](materials/144-mobile-material-performance.md) | 已发布 · 2026-12-29 |
+| 145 / M11 | [怎样把展厅调光旋钮画成一圈会变化的刻度？](materials/145-ui-material-radial-progress.md) | 已发布 · 2026-12-30 |
 
 ## 关卡专题
 
