@@ -6,7 +6,7 @@
 
 2026-12-22 · [Pak 第 125–134 课及分包 EX01](lessons/packaging/PAK_SERIES.md) 已按设计推演、源码定位、反例实验重整。新增 11 张图，Python 教学模型 6 项、清单工具 4 项测试通过。UE/Android 实验待验证，掌握状态未确认。
 
-更新：2026-12-30。课程发布不等于学习完成或掌握；未收到用户验收结果的课程统一标记「未确认」。
+更新：2026-12-31。课程发布不等于学习完成或掌握；未收到用户验收结果的课程统一标记「未确认」。
 
 | 模块 | 已归档课程 | 知识点 | 学习完成 |
 | --- | --- | --- | --- |
@@ -155,6 +155,7 @@
 | 材质专项 | [143](lessons/materials/143-material-instancing-draw-calls.md) | M09：Mesh Draw Command、绑定兼容性、ISM 与逐 Pass 测量 | 未确认 |
 | 材质专项 | [144](lessons/materials/144-mobile-material-performance.md) | M10：移动材质覆盖成本、首次进入与稳定帧、PSO 归因 | 未确认 |
 | 材质专项 | [145](lessons/materials/145-ui-material-radial-progress.md) | M11：UI Domain、圆环 UV/角度、Brush、MID 与 Slate 绘制 | 未确认 |
+| 材质专项 | [146](lessons/materials/146-material-cook-and-runtime-validation.md) | M12：Cook、Shader Library、PSO 与 Android 材质交付验收 | 未确认 |
 
 [Pak 十课主线与 EX01–EX11](lessons/packaging/PAK_SERIES.md) · 125–134 已发布连续案例，实际发布与学习验收分别记录。
 
@@ -162,7 +163,7 @@
 
 [材质加课 EX01 · 我只改了左边的颜色，为什么右边也变了？](lessons/materials/EX01-two-cubes-one-material.md) 已发布，学习状态未确认，不占用主线课号。
 
-当前已发布进阶最新课号：145。下一课计划：146，材质 M12。第145课 UE/Blueprint/C++、Slate 与 Android 实验待验收。第144课 UE/Blueprint/C++、Insights、GPU 捕获及 Android 实验待验收。第143课 UE/Blueprint/C++、逐 Pass 捕获、Insights 与 Android 实验待验收。第142课 UE/Shader 编译、DDC 与 Android 实验待验收。第141课 UE/Blueprint/C++、Insights、GPU 与 Android 实验待验收。第140课 UE/Blueprint/C++、GC、Insights 与 Android 实验待验收。第139课 UE/Blueprint/C++ 与 Android 实验待验收。第138课 UE/Blueprint/C++、Shader 统计与 Android 实验待验收。第137课 UE/Blueprint/C++、GPU 捕获及真机实验待验收。第136课 C++、Blueprint、shader 源码和真机实验待验收。第135课 C++、Blueprint、Android 和 Insights 实验待验收。第134课 C++、Blueprint、容器和真机实验待验收。第133课 C++ 与故障注入实验未验收。第132课引擎实验未验收。第131课 Python 合成日志单测通过，实际 UE 验收未确认。Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座材质展厅](lessons/materials/MATERIAL_SERIES.md)，预计主线 135–146，M01–M11 已发布，M12 待发布，学习状态未确认。其余渲染专题暂缓。
+当前已发布进阶最新课号：146。下一课计划：147，开放式主线（Insights 首次使用卡顿归因）。第146课 UE/C++/Blueprint、Cook、Shader Library、PSO 与 Android 验收待测。第145课 UE/Blueprint/C++、Slate 与 Android 实验待验收。第144课 UE/Blueprint/C++、Insights、GPU 捕获及 Android 实验待验收。第143课 UE/Blueprint/C++、逐 Pass 捕获、Insights 与 Android 实验待验收。第142课 UE/Shader 编译、DDC 与 Android 实验待验收。第141课 UE/Blueprint/C++、Insights、GPU 与 Android 实验待验收。第140课 UE/Blueprint/C++、GC、Insights 与 Android 实验待验收。第139课 UE/Blueprint/C++ 与 Android 实验待验收。第138课 UE/Blueprint/C++、Shader 统计与 Android 实验待验收。第137课 UE/Blueprint/C++、GPU 捕获及真机实验待验收。第136课 C++、Blueprint、shader 源码和真机实验待验收。第135课 C++、Blueprint、Android 和 Insights 实验待验收。第134课 C++、Blueprint、容器和真机实验待验收。第133课 C++ 与故障注入实验未验收。第132课引擎实验未验收。第131课 Python 合成日志单测通过，实际 UE 验收未确认。Pak 第 134 课后接续[材质专项 M01–M12 · 从两个立方体到一座材质展厅](lessons/materials/MATERIAL_SERIES.md)，预计主线 135–146，M01–M12 已发布，学习状态未确认。其余渲染专题暂缓。
 
 独立关卡专题：W01–W06 六课讲义均已发布，均附 UE 编辑器操作路径与验证练习；用户实际完成及掌握尚未确认。建议按 W01 → W06 依次完成实验，后续回到 Pak 专项主线，不占用进阶主线课号。
 
@@ -175,4 +176,4 @@
 
 第 13–16 课：Global Shader / GPU Readback / Texture Streaming / Streaming Virtual Texturing 为新编衔接课程，**原历史主题与原稿未经确认**；配套中文 SVG 与离线交互 HTML 已同步归位。上述各课学习掌握状态均为**未确认**。
 
-第 130–134 课为正式 Pak 连载，已发布；第 135 课（材质 M01）已发布；第 136 课（材质 M02）已发布；第 137 课（材质 M03）已发布；第 138 课（材质 M04）已发布；第 139 课（材质 M05）已发布；第 140 课（材质 M06）已发布；第 141 课（材质 M07）已发布；第 142 课（材质 M08）已发布；第 143 课（材质 M09）已发布；第 144 课（材质 M10）已发布；第 145 课（材质 M11）已发布；下一课第 146 课（材质 M12）。第 131 课的 Python 合成日志测试结果不能代替 UE5.8 真实 Pak/Android 验收。唯一日常上传仓库为此仓库的 main 分支，见[归位记录](MIGRATION_STATUS.md)。
+第 130–134 课为正式 Pak 连载，已发布；第 135 课（材质 M01）已发布；第 136 课（材质 M02）已发布；第 137 课（材质 M03）已发布；第 138 课（材质 M04）已发布；第 139 课（材质 M05）已发布；第 140 课（材质 M06）已发布；第 141 课（材质 M07）已发布；第 142 课（材质 M08）已发布；第 143 课（材质 M09）已发布；第 144 课（材质 M10）已发布；第 145 课（材质 M11）已发布；第 146 课（材质 M12）已发布；下一课第 147 课（开放式主线）。第 131 课的 Python 合成日志测试结果不能代替 UE5.8 真实 Pak/Android 验收。唯一日常上传仓库为此仓库的 main 分支，见[归位记录](MIGRATION_STATUS.md)。
