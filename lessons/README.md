@@ -217,6 +217,12 @@
 | 145 / M11 | [怎样把展厅调光旋钮画成一圈会变化的刻度？](materials/145-ui-material-radial-progress.md) | 已发布 · 2026-12-30 |
 | 146 / M12 | [展厅打包后，怎样验证每种表面都正确显示？](materials/146-material-cook-and-runtime-validation.md) | 已发布 · 2026-12-31 |
 
+## 开放式进阶 · 性能分析
+
+| 课次 | 主题 | 状态 |
+| --- | --- | --- |
+| 147 | [玩家第一次打开背包卡了200ms，这200ms究竟花在哪里？](foundations/147-insights-first-use-hitch.md) | 已发布 · 2027-01-01 |
+
 ## 关卡专题
 
 独立于每日进阶主线的 W01–W06 课程，先理解 World/Level，再研读切关、流式加载、World Partition 与移动端地图资源。
