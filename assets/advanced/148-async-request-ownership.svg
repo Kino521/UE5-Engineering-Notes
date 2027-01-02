@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img" aria-labelledby="title desc">
+<title id="title">背包会话与异步结果</title><desc id="desc">请求A在旧会话，关闭使代次失效；请求B属于新会话，B的结果可提交；独立派发的旧结果A即使对象有效也必须拒绝。</desc>
+<rect width="1000" height="540" rx="18" fill="#f8fafc"/>
+<g font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#172b42">
+<text x="35" y="46" font-size="25" font-weight="bold">背包关闭再打开：请求凭证与会话所有权</text>
+<text x="35" y="78" font-size="16" fill="#52667c">教学时序（假设时间，非等比例），非 UE / Insights 真实截图</text>
+<g stroke="#cbd5e1" stroke-dasharray="4 5"><path d="M170 100V390 M280 100V390 M350 100V390 M455 100V390 M930 100V390"/></g>
+<g font-size="15" text-anchor="middle"><text x="170" y="116">0ms</text><text x="280" y="116">20ms</text><text x="350" y="116">30ms</text><text x="455" y="116">45ms</text><text x="930" y="116">160ms</text></g>
+<text x="30" y="168" font-size="17">业务会话</text>
+<rect x="170" y="140" width="110" height="43" rx="6" fill="#f4d28c"/><text x="225" y="167" text-anchor="middle" font-size="16">A / #1</text>
+<rect x="280" y="140" width="70" height="43" rx="6" fill="#e2e8f0"/><text x="315" y="167" text-anchor="middle" font-size="14">关闭 #2</text>
+<rect x="350" y="140" width="580" height="43" rx="6" fill="#c6def9"/><text x="640" y="167" text-anchor="middle" font-size="17">B / #3（同一 Widget 仍可存活）</text>
+<text x="30" y="235" font-size="17">请求 A</text><path d="M170 230H280" stroke="#ad741a" stroke-width="8"/><circle cx="280" cy="230" r="7" fill="#b91c1c"/><text x="296" y="223" font-size="16" fill="#991b1b">Cancel A：阻止本 Handle 未执行的完成通知</text>
+<text x="30" y="303" font-size="17">请求 B</text><path d="M350 298H455" stroke="#2563eb" stroke-width="8"/><circle cx="455" cy="298" r="8" fill="#13765b"/><text x="475" y="304" font-size="16" fill="#13765b">编号 #3 匹配 → 保存强引用、更新 Brush</text>
+<text x="30" y="371" font-size="17">旧下游任务</text><path d="M170 365H930" stroke="#ad741a" stroke-width="3" stroke-dasharray="7 7"/><circle cx="930" cy="365" r="8" fill="#b91c1c"/><text x="920" y="350" text-anchor="end" font-size="16" fill="#991b1b">独立排队的旧结果 #1 → 拒绝（不是已取消 Handle 回调）</text>
+<rect x="35" y="412" width="930" height="93" rx="10" fill="#eaf2fa" stroke="#b8cce1"/>
+<text x="55" y="445" font-size="19" font-weight="bold">提交的三个条件：接收者仍有效 + 当前会话匹配 + 资产成功取得</text>
+<text x="55" y="477" font-size="16">取消只影响本请求；业务代次保护下游工作；释放引用不等于立即回收 GPU 资源。</text>
+</g></svg>

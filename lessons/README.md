@@ -222,6 +222,7 @@
 | 课次 | 主题 | 状态 |
 | --- | --- | --- |
 | 147 | [玩家第一次打开背包卡了200ms，这200ms究竟花在哪里？](foundations/147-insights-first-use-hitch.md) | 已发布 · 2027-01-01 |
+| 148 | [背包还没加载完，玩家就关闭了界面，异步回调应该交给谁？](foundations/148-async-load-cancel-lifetime.md) | 已发布 · 2027-01-02 |
 
 ## 关卡专题
 
